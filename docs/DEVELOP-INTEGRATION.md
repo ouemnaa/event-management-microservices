@@ -53,6 +53,6 @@ Full distributed runtime behavior requires MySQL and the infrastructure services
 - Root Maven verify: 170 tests, no failures/errors; executable JAR packaged.
 - Config Server Maven verify: passed, including context test.
 - Eureka, Gateway, logistics-client and logistics-service: package passed with tests skipped because runtime dependencies are not provisioned by this integration.
-- Primary Angular build and tests: see final integration verification results.
+- Primary Angular production build: passed. Frontend tests: 14 passed across 3 files.
 
 No remote branches were pushed, deleted or rewritten. Deployment infrastructure was not applied.
