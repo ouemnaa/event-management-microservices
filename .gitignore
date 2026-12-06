@@ -69,3 +69,8 @@ platform/ansible/.vault_pass
 platform/ansible/roles/sonar_config/tasks/main.yml.bak
 # Copies chiffrées du Vault faites par platform/scripts/vault-set.sh
 platform/ansible/.vault-backups/
+
+# Frontend generated files
+**/node_modules/
+**/.angular/
+**/dist/

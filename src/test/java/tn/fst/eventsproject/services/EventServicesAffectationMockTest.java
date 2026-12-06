@@ -182,7 +182,7 @@ public class EventServicesAffectationMockTest {
         event.setLogistics(new HashSet<>());
         when(eventRepository.findByDateDebutBetween(debut, fin)).thenReturn(Collections.singletonList(event));
 
-        assertNull(eventServices.getLogisticsDates(debut, fin));
+        assertTrue(eventServices.getLogisticsDates(debut, fin).isEmpty());
     }
 
     @Test

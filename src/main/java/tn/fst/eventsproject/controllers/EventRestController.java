@@ -1,6 +1,7 @@
 package tn.fst.eventsproject.controllers;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.fst.eventsproject.entities.Event;
 import tn.fst.eventsproject.entities.Logistics;
@@ -36,8 +37,8 @@ public class EventRestController {
         return eventServices.addAffectLog(logistics.toEntity(),descriptionEvent);
     }
     @GetMapping("/getLogs/{d1}/{d2}")
-    public List<Logistics> getLogistiquesDates(@PathVariable("d1") LocalDate dateDebut,
-                                              @PathVariable("d2") LocalDate dateFin){
+    public List<Logistics> getLogistiquesDates(@PathVariable("d1") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+                                              @PathVariable("d2") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin){
         return eventServices.getLogisticsDates(dateDebut, dateFin);
     }
 }
