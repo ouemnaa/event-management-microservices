@@ -39,3 +39,8 @@ participants:
     failure-threshold: 50
     open-duration: 10s
     half-open-calls: 3
+axon:
+  axonserver:
+    servers: ${AXON_SERVERS:localhost:8124}
+    context: ${AXON_CONTEXT:default}
+    token: ${AXON_TOKEN:}

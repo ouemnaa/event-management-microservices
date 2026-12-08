@@ -25,6 +25,8 @@ public class RegistrationStore {
  public long count(int eventId){exists(eventId);return registrations.countByEventId(eventId);}
  @Transactional public void remove(int eventId,int participantId){lock(eventId);if(registrations.deleteByEventIdAndParticipantId(eventId,participantId)==0)throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Registration not found");}
  @Transactional public void deleteEvent(int eventId){
-  lock(eventId);if(registrations.countByEventId(eventId)>0||logistics.countByEventId(eventId)>0)throw new ResponseStatusException(HttpStatus.CONFLICT,"Remove registrations and logistics associations before deleting event");events.deleteById(eventId);
+  var event=events.lock(eventId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Event not found"));
+  if(event.aggregateId!=null)throw new ResponseStatusException(HttpStatus.CONFLICT,"CQRS Event deletion is deferred to preserve history and dependent workflows");
+  if(registrations.countByEventId(eventId)>0||logistics.countByEventId(eventId)>0)throw new ResponseStatusException(HttpStatus.CONFLICT,"Remove registrations and logistics associations before deleting event");events.deleteById(eventId);
  }
 }

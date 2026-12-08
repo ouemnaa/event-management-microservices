@@ -12,13 +12,15 @@ import tn.fst.events.persistence.EventRepository;
 @Transactional(readOnly=true)
 public class EventService {
  private final EventRepository repository;
- public EventService(EventRepository repository){this.repository=repository;}
+ private final tn.fst.events.cqrs.EventIdAllocator ids;
+ public EventService(EventRepository repository,tn.fst.events.cqrs.EventIdAllocator ids){this.repository=repository;this.ids=ids;}
  public Event load(int id){return repository.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Event not found"));}
  public EventResponse get(int id){return EventResponse.from(load(id));}
  private void validate(EventWriteRequest r){if(r.dateFin().isBefore(r.dateDebut()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"End date must not precede start date");}
- @Transactional public EventResponse create(EventWriteRequest r){validate(r);return EventResponse.from(repository.save(new Event(r.description().trim(),r.dateDebut(),r.dateFin(),r.cout())));}
+ @Transactional public EventResponse create(EventWriteRequest r){validate(r);var e=new Event(r.description().trim(),r.dateDebut(),r.dateFin(),r.cout());e.idEvent=ids.next();return EventResponse.from(repository.save(e));}
  @Transactional public EventResponse update(int id,EventWriteRequest r){
   validate(r);Event e=repository.lock(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Event not found"));
+  if(e.aggregateId!=null)throw new ResponseStatusException(HttpStatus.CONFLICT,"CQRS-owned metadata: use /api/v1/events/cqrs/commands/"+id);
   e.description=r.description().trim();e.dateDebut=r.dateDebut();e.dateFin=r.dateFin();e.cout=r.cout();return EventResponse.from(e);
  }
  public List<EventResponse> list(LocalDate from,LocalDate to){
