@@ -33,3 +33,11 @@ spring:
               uri: lb://participant-service
               predicates:
                 - Path=/api/v1/participants,/api/v1/participants/**
+            - id: feedback-api
+              uri: lb://feedback-service
+              predicates:
+                - Path=/api/v1/feedback,/api/v1/feedback/**
+            - id: statistics-api
+              uri: lb://statistics-service
+              predicates:
+                - Path=/api/v1/event-stats,/api/v1/event-stats/**

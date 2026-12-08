@@ -9,7 +9,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class ConfigServerApplicationTests {
  @LocalServerPort int port;
  @Test void servesAllConsumerConfigurations() throws Exception {
-  for(String service:new String[]{"api-gateway","logistics-service","logistics-client","events-service","participant-service"}) {
+  for(String service:new String[]{"api-gateway","logistics-service","logistics-client","events-service","participant-service","feedback-service","statistics-service"}) {
    var r=HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/"+service+"/default")).build(),HttpResponse.BodyHandlers.ofString());
    assertThat(r.statusCode()).isEqualTo(200); assertThat(r.body()).contains(service+".yml","eureka.client.service-url.defaultZone");
   }
