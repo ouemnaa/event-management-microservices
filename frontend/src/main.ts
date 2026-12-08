@@ -14,7 +14,7 @@ async function start(): Promise<void> {
       runtimeConfig = (await response.json()) as RuntimeConfig;
     }
   } catch {
-    // The default same-origin /events path remains available if the optional file is absent.
+    // The default same-origin Gateway proxy path remains available if the optional file is absent.
   }
 
   await bootstrapApplication(AppComponent, appConfig(runtimeConfig.apiBaseUrl));

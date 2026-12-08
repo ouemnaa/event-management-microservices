@@ -10,22 +10,22 @@ export class EventsApiService {
   private readonly base = inject(API_BASE_URL).replace(/\/$/, '');
 
   getSummary(): Observable<GlobalStats> {
-    return this.http.get<GlobalStats>(`${this.base}/event-stats/summary`);
+    return this.http.get<GlobalStats>(`${this.base}/api/v1/event-stats/summary`);
   }
 
   getEvents(): Observable<EventStats[]> {
-    return this.http.get<EventStats[]>(`${this.base}/event-stats`);
+    return this.http.get<EventStats[]>(`${this.base}/api/v1/event-stats`);
   }
 
   getEvent(id: number): Observable<EventStats> {
-    return this.http.get<EventStats>(`${this.base}/event-stats/${id}`);
+    return this.http.get<EventStats>(`${this.base}/api/v1/event-stats/${id}`);
   }
 
   getUpcoming(): Observable<EventStats[]> {
-    return this.http.get<EventStats[]>(`${this.base}/event-stats/upcoming`);
+    return this.http.get<EventStats[]>(`${this.base}/api/v1/event-stats/upcoming`);
   }
 
   getBetween(d1: string, d2: string): Observable<EventStats[]> {
-    return this.http.get<EventStats[]>(`${this.base}/event-stats/between/${d1}/${d2}`);
+    return this.http.get<EventStats[]>(`${this.base}/api/v1/event-stats/between/${d1}/${d2}`);
   }
 }

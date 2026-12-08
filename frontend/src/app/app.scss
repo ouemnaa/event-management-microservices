@@ -134,3 +134,5 @@ main {
     padding-right: 16px;
   }
 }
+
+@media(max-width:540px){nav{flex-wrap:wrap;max-width:100%}nav a{padding:9px 10px}}

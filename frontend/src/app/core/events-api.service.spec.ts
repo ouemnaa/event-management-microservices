@@ -8,7 +8,7 @@ import { EventsApiService } from './events-api.service';
 import { API_BASE_URL } from './api-base-url';
 import { EventStats, GlobalStats } from './models';
 
-const BASE = 'http://localhost:8089/events';
+const BASE = '/api';
 
 describe('EventsApiService', () => {
   let service: EventsApiService;
@@ -45,7 +45,7 @@ describe('EventsApiService', () => {
       participantsParTache: {},
     };
     service.getSummary().subscribe(result => expect(result).toEqual(mock));
-    const req = httpMock.expectOne(`${BASE}/event-stats/summary`);
+    const req = httpMock.expectOne(`${BASE}/api/v1/event-stats/summary`);
     expect(req.request.method).toBe('GET');
     req.flush(mock);
   });
@@ -53,7 +53,7 @@ describe('EventsApiService', () => {
   it('getEvents() should call GET /event-stats', () => {
     const mock: EventStats[] = [];
     service.getEvents().subscribe(result => expect(result).toEqual(mock));
-    const req = httpMock.expectOne(`${BASE}/event-stats`);
+    const req = httpMock.expectOne(`${BASE}/api/v1/event-stats`);
     expect(req.request.method).toBe('GET');
     req.flush(mock);
   });
@@ -61,21 +61,21 @@ describe('EventsApiService', () => {
   it('getEvent(id) should call GET /event-stats/:id', () => {
     const mock = { idEvent: 42 } as EventStats;
     service.getEvent(42).subscribe(result => expect(result).toEqual(mock));
-    const req = httpMock.expectOne(`${BASE}/event-stats/42`);
+    const req = httpMock.expectOne(`${BASE}/api/v1/event-stats/42`);
     expect(req.request.method).toBe('GET');
     req.flush(mock);
   });
 
   it('getUpcoming() should call GET /event-stats/upcoming', () => {
     service.getUpcoming().subscribe();
-    const req = httpMock.expectOne(`${BASE}/event-stats/upcoming`);
+    const req = httpMock.expectOne(`${BASE}/api/v1/event-stats/upcoming`);
     expect(req.request.method).toBe('GET');
     req.flush([]);
   });
 
   it('getBetween() should call GET /event-stats/between/:d1/:d2', () => {
     service.getBetween('2025-01-01', '2025-12-31').subscribe();
-    const req = httpMock.expectOne(`${BASE}/event-stats/between/2025-01-01/2025-12-31`);
+    const req = httpMock.expectOne(`${BASE}/api/v1/event-stats/between/2025-01-01/2025-12-31`);
     expect(req.request.method).toBe('GET');
     req.flush([]);
   });

@@ -12,7 +12,7 @@ describe('AppComponent', () => {
       providers: [
         provideRouter(routes),
         provideHttpClient(),
-        { provide: API_BASE_URL, useValue: 'http://localhost:8089/events' },
+        { provide: API_BASE_URL, useValue: '/api' },
       ],
     }).compileComponents();
   });

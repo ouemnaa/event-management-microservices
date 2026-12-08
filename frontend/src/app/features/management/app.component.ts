@@ -34,7 +34,7 @@ export class AppComponent implements OnInit {
     this.busy=true;const op=this.participant.idPart?this.api.updateParticipant(this.participant):this.api.addParticipant(this.participant);
     op.subscribe({next:()=>{this.editingParticipant=false;this.success='Participant enregistré.';this.reload()},error:e=>this.fail(e)});
   }
-  removeParticipant(p:Participant){if(p.idPart==null||!confirm(`Supprimer ${p.prenom} ${p.nom} ?`))return;
+  removeParticipant(p:Participant){if(p.idPart==null||!confirm(`Archiver ${p.prenom} ${p.nom} ?`))return;
     this.api.deleteParticipant(p.idPart).subscribe({next:()=>{this.success='Participant supprimé.';this.reload()},error:e=>this.fail(e)});
   }
   newLogistic(){this.logistic=this.emptyLogistic();this.editingLogistics=true;this.error='';}
@@ -43,7 +43,7 @@ export class AppComponent implements OnInit {
     this.busy=true;const op=this.logistic.idLog?this.api.updateLogistics(this.logistic):this.api.addLogistics(this.logistic);
     op.subscribe({next:()=>{this.editingLogistics=false;this.success='Logistique enregistrée.';this.reload()},error:e=>this.fail(e)});
   }
-  removeLogistic(l:Logistics){if(l.idLog==null||!confirm(`Supprimer « ${l.description} » ?`))return;
+  removeLogistic(l:Logistics){if(l.idLog==null||!confirm(`Archiver « ${l.description} » ?`))return;
     this.api.deleteLogistics(l.idLog).subscribe({next:()=>{this.success='Élément supprimé.';this.reload()},error:e=>this.fail(e)});
   }
   eventName(e:any):string{return e.description??e.nom??e.nomEvent??`Événement #${e.idEvent??'?'}`;}

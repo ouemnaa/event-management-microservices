@@ -1,4 +1,4 @@
-﻿import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LogisticsService } from '../../core/services/logistics';
@@ -93,7 +93,7 @@ export class Logistics implements OnInit {
   }
 
   save(): void {
-    if (!this.form.description.trim() || this.form.quantite <= 0 || this.form.prixUnit < 0) {
+    if (!this.form.description.trim() || this.form.quantite <= 0 || !Number.isInteger(this.form.quantite) || this.form.prixUnit < 0) {
       this.error = 'Veuillez vérifier les informations du formulaire.';
       return;
     }
@@ -120,7 +120,7 @@ export class Logistics implements OnInit {
   deleteItem(id?: number): void {
     if (id === undefined) return;
 
-    if (!confirm('Voulez-vous vraiment supprimer cette logistique ?')) return;
+    if (!confirm('Voulez-vous vraiment archiver cette ressource ?')) return;
 
     this.service.delete(id).subscribe({
       next: () => {

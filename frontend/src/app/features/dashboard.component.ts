@@ -99,6 +99,9 @@ const TASK_COLORS: Record<string, string> = {
           </div>
         </div>
 
+        <div class="rate-bar-card"><strong>Completed events:</strong> {{ completedCount() }}
+          <span> | Feedback: {{ summary()!.nbFeedbacks }} | Average rating: {{ overallRating() | number:'1.1-2' }}/5</span>
+        </div>
         <!-- Reservation rate -->
         <div class="rate-bar-card">
           <div class="rate-bar-header">
@@ -256,7 +259,10 @@ const TASK_COLORS: Record<string, string> = {
     .empty-icon { font-size: 3rem; margin-bottom: 12px; }
 
     @media (max-width: 640px) {
-      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-card { min-width: 0; padding: 16px 12px; gap: 8px; }
+      .kpi-icon { font-size: 1.4rem; }
+      .kpi-value { font-size: 1.6rem; }
       .events-grid { grid-template-columns: 1fr; }
       .page-header h1 { font-size: 1.6rem; }
     }
@@ -279,6 +285,8 @@ export class DashboardComponent implements OnInit {
   load(): void {
     this.loading.set(true);
     this.error.set(null);
+    this.summary.set(null);
+    this.events.set([]);
 
     forkJoin({
       summary: this.eventsApi.getSummary(),
@@ -297,6 +305,8 @@ export class DashboardComponent implements OnInit {
     });
   }
 
+  completedCount(): number { return this.events().filter(e => e.dateFin < new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Tunis' }).format(new Date())).length; }
+  overallRating(): number { const count = this.events().reduce((n,e) => n+(e.nbFeedbacks ?? 0),0); return count ? this.events().reduce((n,e) => n+e.averageRating*(e.nbFeedbacks ?? 0),0)/count : 0; }
   private buildBreakdown(summary: GlobalStats): void {
     const tasks = summary.participantsParTache ?? {};
     const total = (Object.values(tasks) as number[]).reduce((a, b) => a + (b ?? 0), 0) || 1;

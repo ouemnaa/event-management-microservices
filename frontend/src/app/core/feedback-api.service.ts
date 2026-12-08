@@ -10,18 +10,18 @@ export class FeedbackApiService {
   private readonly base = inject(API_BASE_URL).replace(/\/$/, '');
 
   getForEvent(eventId: number): Observable<Feedback[]> {
-    return this.http.get<Feedback[]>(`${this.base}/feedback/event/${eventId}`);
+    return this.http.get<Feedback[]>(`${this.base}/api/v1/feedback/event/${eventId}`);
   }
 
   getAverage(eventId: number): Observable<FeedbackAverage> {
-    return this.http.get<FeedbackAverage>(`${this.base}/feedback/event/${eventId}/moyenne`);
+    return this.http.get<FeedbackAverage>(`${this.base}/api/v1/feedback/event/${eventId}/average`);
   }
 
   create(eventId: number, participantId: number, request: FeedbackRequest): Observable<Feedback> {
-    return this.http.post<Feedback>(`${this.base}/feedback/${eventId}/${participantId}`, request);
+    return this.http.post<Feedback>(`${this.base}/api/v1/feedback`, { ...request, eventId, participantId });
   }
 
   delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.base}/feedback/${id}`);
+    return this.http.delete<void>(`${this.base}/api/v1/feedback/${id}`);
   }
 }

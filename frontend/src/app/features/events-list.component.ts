@@ -25,7 +25,7 @@ type FilterMode = 'all' | 'upcoming' | 'past';
       <!-- Header -->
       <div class="page-header">
         <div>
-          <h1>Events</h1>
+          <h1>Events</h1><a class="btn-clear" routerLink="/events/new">Create event</a>
           <p class="subtitle">{{ filteredEvents().length }} event{{ filteredEvents().length !== 1 ? 's' : '' }} found</p>
         </div>
       </div>
@@ -85,7 +85,7 @@ type FilterMode = 'all' | 'upcoming' | 'past';
                 @if (isUpcoming(ev)) {
                   <span class="status-badge status-upcoming">Upcoming</span>
                 } @else {
-                  <span class="status-badge status-past">Past</span>
+                  <span class="status-badge status-past">Completed</span>
                 }
               </div>
 
@@ -248,21 +248,21 @@ export class EventsListComponent implements OnInit {
   readonly filterTabs: { label: string; value: FilterMode }[] = [
     { label: 'All', value: 'all' },
     { label: 'Upcoming', value: 'upcoming' },
-    { label: 'Past', value: 'past' },
+    { label: 'Completed', value: 'past' },
   ];
 
   readonly filteredEvents = computed<EventStats[]>(() => {
     const q = this.searchQuery().toLowerCase().trim();
     const mode = this.filterMode();
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Tunis' }).format(new Date());
 
     return this.allEvents().filter(ev => {
       const matchesSearch = !q || ev.description.toLowerCase().includes(q);
-      const upcoming = ev.dateFin >= today;
+      const upcoming = ev.dateDebut >= today;
       const matchesFilter =
         mode === 'all' ||
         (mode === 'upcoming' && upcoming) ||
-        (mode === 'past' && !upcoming);
+        (mode === 'past' && ev.dateFin < today);
       return matchesSearch && matchesFilter;
     });
   });
@@ -276,6 +276,7 @@ export class EventsListComponent implements OnInit {
   load(): void {
     this.loading.set(true);
     this.error.set(null);
+    this.allEvents.set([]);
     this.eventsApi.getEvents().subscribe({
       next: events => {
         this.allEvents.set(events);
@@ -301,7 +302,7 @@ export class EventsListComponent implements OnInit {
   }
 
   isUpcoming(ev: EventStats): boolean {
-    const today = new Date().toISOString().slice(0, 10);
-    return ev.dateFin >= today;
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Tunis' }).format(new Date());
+    return ev.dateDebut >= today;
   }
 }

@@ -24,10 +24,11 @@ export interface Participant {
   nom: string;
   prenom: string;
   tache: Tache;
-  events?: Event[];   // backend includes nested events on participant responses
+  active?: boolean;
 }
 
 export interface Logistics {
+  archived?: boolean;
   idLog: number;
   description: string;
   reserve: boolean;
@@ -49,9 +50,11 @@ export interface EventStats {
   nbLogisticsReservees: number;
   coutLogistiqueReservee: number;
   averageRating: number;
+  nbFeedbacks?: number;
 }
 
 export interface GlobalStats {
+  nbFeedbacks?: number;
   nbEvents: number;
   nbEventsAVenir: number;
   nbParticipants: number;

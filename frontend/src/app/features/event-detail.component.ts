@@ -11,7 +11,8 @@ import { DecimalPipe, DatePipe } from '@angular/common';
 import { forkJoin } from 'rxjs';
 import { EventsApiService } from '../core/events-api.service';
 import { FeedbackApiService } from '../core/feedback-api.service';
-import { ParticipantApiService } from '../core/participant-api.service';
+import { EventWorkspaceComponent } from './event-workspace.component';
+import { DistributedEventsService } from '../core/distributed-events.service';
 import { apiErrorMessage } from '../core/api-error';
 import {
   EventStats,
@@ -32,7 +33,7 @@ const TACHE_COLORS: Record<string, string> = {
 @Component({
   selector: 'app-event-detail',
   standalone: true,
-  imports: [RouterLink, FormsModule, DecimalPipe, DatePipe],
+  imports: [EventWorkspaceComponent, RouterLink, FormsModule, DecimalPipe, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="event-detail-page">
@@ -131,6 +132,7 @@ const TACHE_COLORS: Record<string, string> = {
           </div>
         }
 
+        <app-event-workspace [eventId]="event()!.idEvent" (changed)="load(); loadParticipants()" />
         <!-- Feedback Section -->
         <div class="section-card">
           <div class="feedback-header">
@@ -468,7 +470,7 @@ export class EventDetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly eventsApi = inject(EventsApiService);
   private readonly feedbackApi = inject(FeedbackApiService);
-  private readonly participantApi = inject(ParticipantApiService);
+  private readonly distributed = inject(DistributedEventsService);
 
   ngOnInit(): void {
     this.eventId = Number(this.route.snapshot.paramMap.get('id'));
@@ -479,16 +481,17 @@ export class EventDetailComponent implements OnInit {
   load(): void {
     this.loading.set(true);
     this.error.set(null);
+    this.event.set(null);
     forkJoin({
       event: this.eventsApi.getEvent(this.eventId),
       feedbacks: this.feedbackApi.getForEvent(this.eventId),
-      average: this.feedbackApi.getAverage(this.eventId),
     }).subscribe({
-      next: ({ event, feedbacks, average }) => {
+      next: ({ event, feedbacks }) => {
         this.event.set(event);
         this.feedbacks.set(feedbacks);
-        this.average.set(average);
+        this.average.set({eventId: event.idEvent, averageRating: event.averageRating, totalFeedbacks: event.nbFeedbacks ?? feedbacks.length});
         this.buildTaskBreakdown(event);
+        this.updateEligible(this.participants(), feedbacks);
         this.loading.set(false);
       },
       error: (err: unknown) => {
@@ -498,20 +501,16 @@ export class EventDetailComponent implements OnInit {
     });
   }
 
-  private loadParticipants(): void {
+  loadParticipants(): void {
     this.participantsLoading.set(true);
-    this.participantApi.getAll().subscribe({
+    this.distributed.participants(this.eventId).subscribe({
       next: ps => {
         this.participants.set(ps);
-        // Filter to only participants who are in THIS event's participant list.
-        // The backend returns events[] on each participant showing which events they belong to.
-        const forThisEvent = ps.filter(p =>
-          p.events?.some(e => e.idEvent === this.eventId) ?? false
-        );
-        this.updateEligible(forThisEvent, this.feedbacks());
+        this.updateEligible(ps, this.feedbacks());
         this.participantsLoading.set(false);
       },
-      error: () => {
+      error: (err: unknown) => {
+        this.feedbackError.set(apiErrorMessage(err, 'Registered participants unavailable.'));
         this.participantsLoading.set(false);
       },
     });
@@ -534,7 +533,7 @@ export class EventDetailComponent implements OnInit {
   }
 
   submitFeedback(): void {
-    if (this.formNote === 0 || this.selectedParticipantId === null) return;
+    if (!Number.isInteger(this.formNote) || this.formNote < 1 || this.formNote > 5 || this.selectedParticipantId === null) { this.submitError.set('Choose a registered participant and an integer rating from 1 to 5.'); return; }
     this.submitting.set(true);
     this.submitError.set(null);
     this.submitSuccess.set(false);
@@ -555,12 +554,10 @@ export class EventDetailComponent implements OnInit {
           this.submitSuccess.set(true);
           this.submitting.set(false);
           // Re-filter eligible list so the reviewer disappears from the dropdown
-          const eventParts = this.participants().filter(p =>
-            p.events?.some(e => e.idEvent === this.eventId) ?? false
-          );
+          const eventParts = this.participants();
           this.updateEligible(eventParts, updated);
           // Refresh average
-          this.feedbackApi.getAverage(this.eventId).subscribe(avg => this.average.set(avg));
+          this.load();
         },
         error: (err: unknown) => {
           const msg = apiErrorMessage(err, 'Failed to submit feedback.');
@@ -583,11 +580,9 @@ export class EventDetailComponent implements OnInit {
         const updated = this.feedbacks().filter(f => f.id !== id);
         this.feedbacks.set(updated);
         // Restore deleted reviewer to eligible list
-        const eventParts = this.participants().filter(p =>
-          p.events?.some(e => e.idEvent === this.eventId) ?? false
-        );
+        const eventParts = this.participants();
         this.updateEligible(eventParts, updated);
-        this.feedbackApi.getAverage(this.eventId).subscribe(avg => this.average.set(avg));
+        this.load();
       },
       error: (err: unknown) => {
         this.feedbackError.set(apiErrorMessage(err, 'Failed to delete feedback.'));
@@ -601,7 +596,7 @@ export class EventDetailComponent implements OnInit {
   isUpcoming(): boolean {
     const ev = this.event();
     if (!ev) return false;
-    return ev.dateFin >= new Date().toISOString().slice(0, 10);
+    return ev.dateFin >= new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Tunis' }).format(new Date());
   }
 
   starString(rating: number): string {

@@ -1,4 +1,4 @@
-﻿<section class="page">
+<section class="page">
 
   <div class="page-header">
     <div>
@@ -16,9 +16,10 @@
   }
 
   @if (error) {
-    <div class="alert error">{{ error }}</div>
+    <div class="alert error" role="alert">{{ error }} <button (click)="loadLogistics()">Retry</button></div>
   }
 
+  @if (!loading && !error) {
   <div class="stats-grid">
     <article class="stat-card">
       <span class="stat-icon">??</span>
@@ -53,6 +54,7 @@
     </article>
   </div>
 
+  }
   <div class="table-container">
     <div class="table-header">
       <div>
@@ -70,6 +72,8 @@
 
     @if (loading) {
       <p class="empty">Chargement des logistiques...</p>
+    } @else if (error) {
+      <p class="empty">Resource data is unavailable. Retry after restoring the dependency.</p>
     } @else if (filteredLogistics.length === 0) {
       <p class="empty">Aucune logistique à afficher.</p>
     } @else {
@@ -118,7 +122,7 @@
 
                     <button
                       class="btn-delete"
-                      title="Supprimer"
+                      title="Archiver"
                       (click)="deleteItem(item.idLog)">
                       ???
                     </button>
