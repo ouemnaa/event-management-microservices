@@ -2,7 +2,8 @@ param(
     [string]$MySql = 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe',
     [string]$DatabaseHost = '127.0.0.1',
     [int]$DatabasePort = 3306,
-    [string]$AdminUser = 'root'
+    [string]$AdminUser = 'root',
+    [switch]$IncludeFeedback
 )
 # Idempotent schema/account provisioning. No credentials are written to files or stdout.
 # Set MYSQL_ADMIN_PASSWORD and the three *_DB_PASSWORD variables in this process first.
@@ -12,6 +13,7 @@ $accounts = @(
     @{ Schema='participants_db'; User='participants'; Secret=$env:PARTICIPANTS_DB_PASSWORD },
     @{ Schema='logistics_db'; User='logistics'; Secret=$env:LOGISTICS_DB_PASSWORD }
 )
+if ($IncludeFeedback) { $accounts += @{ Schema='feedback_db'; User='feedback'; Secret=$env:FEEDBACK_DB_PASSWORD } }
 if (-not (Test-Path -LiteralPath $MySql)) { throw 'MySQL client not found; supply -MySql' }
 foreach ($account in $accounts) {
     # Restrict characters to permit safe SQL literal encoding; random hex meets this policy.
@@ -35,5 +37,5 @@ try {
     # Never echo SQL containing secrets, including mysql diagnostics on failure.
     $diagnostic = (($sql -join "`n") | & $MySql --protocol=TCP "--host=$DatabaseHost" "--port=$DatabasePort" "--user=$AdminUser" --batch 2>&1)
     if ($LASTEXITCODE -ne 0) { throw 'Database initialization failed. Verify administrator credentials, connectivity and account-management permissions.' }
-    Write-Output 'Initialized events_db, participants_db and logistics_db with schema-restricted accounts.'
+    Write-Output ('Initialized schema-restricted accounts: ' + (($accounts | ForEach-Object Schema) -join ', '))
 } finally { $env:MYSQL_PWD=$oldPassword }

@@ -1,0 +1,40 @@
+server:
+  port: ${SERVER_PORT:8086}
+spring:
+  cloud:
+    loadbalancer:
+      retry:
+        enabled: false
+      cache:
+        enabled: false
+    openfeign:
+      circuitbreaker:
+        enabled: false
+      client:
+        config:
+          default:
+            connect-timeout: 1000
+            read-timeout: 5000
+  datasource:
+    url: ${FEEDBACK_DB_URL:jdbc:mysql://localhost:3306/feedback_db?connectTimeout=1000&socketTimeout=3000}
+    username: ${FEEDBACK_DB_USERNAME:feedback}
+    password: ${FEEDBACK_DB_PASSWORD}
+    hikari:
+      connection-timeout: 2000
+      validation-timeout: 1000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+dependencies:
+  resilience:
+    max-attempts: 3
+    retry-delay: 500ms
+    permits: 5
+    refresh-period: 1s
+    permit-timeout: 0s
+    window-size: 10
+    minimum-calls: 5
+    failure-threshold: 50
+    open-duration: 10s
+    half-open-calls: 3
