@@ -23,6 +23,7 @@ public class LogisticsServiceImpl implements ILogisticsService {
     @Override
     public Logistics addLogistics(Logistics logistics) {
         validate(logistics);
+        logistics.setArchived(false);
         return logisticsRepository.save(logistics);
     }
 
@@ -31,29 +32,31 @@ public class LogisticsServiceImpl implements ILogisticsService {
         if (logistics.getIdLog() == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "An id is required for update");
         getLogisticsById(logistics.getIdLog());
         validate(logistics);
+        logistics.setArchived(false);
         return logisticsRepository.save(logistics);
     }
 
     @Override
     public void deleteLogistics(int idLog) {
         getLogisticsById(idLog);
-        logisticsRepository.deleteById(idLog);
+        Logistics value=logisticsRepository.findById(idLog).orElseThrow();
+        value.setArchived(true);value.setReserve(false);logisticsRepository.save(value);
     }
 
     @Override
     public Logistics getLogisticsById(int idLog) {
-        return logisticsRepository.findById(idLog)
+        return logisticsRepository.findById(idLog).filter(value -> !value.isArchived())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Logistics not found: " + idLog));
     }
 
     @Override
     public List<Logistics> getAllLogistics() {
-        return logisticsRepository.findAll();
+        return logisticsRepository.findAll().stream().filter(value -> !value.isArchived()).toList();
     }
 
     @Override
     public List<Logistics> getReservedLogistics() {
-        return logisticsRepository.findByReserveTrue();
+        return logisticsRepository.findByReserveTrue().stream().filter(value -> !value.isArchived()).toList();
     }
 
     @Override
