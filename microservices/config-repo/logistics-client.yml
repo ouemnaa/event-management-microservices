@@ -1,61 +1,29 @@
 server:
-  port: 8083
-
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka
-
+  port: ${SERVER_PORT:8083}
 spring:
   cloud:
+    loadbalancer:
+      retry:
+        enabled: false
+      cache:
+        enabled: false
     openfeign:
       circuitbreaker:
-        enabled: true
+        enabled: false
       client:
         config:
           default:
-            connect-timeout: 2000
+            connect-timeout: 1000
             read-timeout: 5000
-
-management:
-  metrics:
-    tags:
-      application: ${spring.application.name}
-  endpoints:
-    web:
-      exposure:
-        include: "*"
-  endpoint:
-    health:
-      show-details: always
-  health:
-    circuitbreakers:
-      enabled: true
-
-resilience4j:
-  retry:
-    instances:
-      logisticsService:
-        max-attempts: 3
-        wait-duration: 500ms
-  ratelimiter:
-    instances:
-      logisticsService:
-        limit-for-period: 5
-        limit-refresh-period: 1s
-        timeout-duration: 0
-  circuitbreaker:
-    instances:
-      logisticsService:
-        sliding-window-size: 10
-        minimum-number-of-calls: 5
-        failure-rate-threshold: 50
-        wait-duration-in-open-state: 10s
-        permitted-number-of-calls-in-half-open-state: 3
-        register-health-indicator: true
-        ignore-exceptions:
-          - io.github.resilience4j.ratelimiter.RequestNotPermitted
-  timelimiter:
-    instances:
-      logisticsService:
-        timeout-duration: 5s
+logistics:
+  resilience:
+    max-attempts: 3
+    retry-delay: 500ms
+    permits: 5
+    refresh-period: 1s
+    permit-timeout: 0s
+    window-size: 10
+    minimum-calls: 5
+    failure-threshold: 50
+    open-duration: 10s
+    half-open-calls: 3

@@ -1,6 +1,7 @@
 package tn.fst.logistics.entities;
 
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import lombok.experimental.FieldDefaults;
 
 import jakarta.persistence.Entity;
@@ -11,7 +12,7 @@ import java.io.Serializable;
 
 @Getter
 @Setter
-@AllArgsConstructor
+@AllArgsConstructor(onConstructor_ = @JsonCreator(mode = JsonCreator.Mode.DISABLED))
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Entity

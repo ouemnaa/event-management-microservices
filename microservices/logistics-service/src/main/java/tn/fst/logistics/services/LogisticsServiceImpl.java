@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import tn.fst.logistics.entities.Logistics;
 import tn.fst.logistics.repositories.LogisticsRepository;
 
@@ -20,23 +22,28 @@ public class LogisticsServiceImpl implements ILogisticsService {
 
     @Override
     public Logistics addLogistics(Logistics logistics) {
+        validate(logistics);
         return logisticsRepository.save(logistics);
     }
 
     @Override
     public Logistics updateLogistics(Logistics logistics) {
-        return logisticsRepository.save(logistics); // save() fait un update si l'id existe
+        if (logistics.getIdLog() == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "An id is required for update");
+        getLogisticsById(logistics.getIdLog());
+        validate(logistics);
+        return logisticsRepository.save(logistics);
     }
 
     @Override
     public void deleteLogistics(int idLog) {
+        getLogisticsById(idLog);
         logisticsRepository.deleteById(idLog);
     }
 
     @Override
     public Logistics getLogisticsById(int idLog) {
         return logisticsRepository.findById(idLog)
-                .orElseThrow(() -> new IllegalArgumentException("Logistics introuvable : " + idLog));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Logistics not found: " + idLog));
     }
 
     @Override
@@ -55,5 +62,11 @@ public class LogisticsServiceImpl implements ILogisticsService {
         float total = l.getPrixUnit() * l.getQuantite();
         log.info("Coût total de {} = {}", l.getDescription(), total);
         return total;
+    }
+    private void validate(Logistics value) {
+        if (value.getDescription() == null || value.getDescription().isBlank()
+                || !Float.isFinite(value.getPrixUnit()) || value.getPrixUnit() < 0 || value.getQuantite() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Description, non-negative price and quantity are required");
+        }
     }
 }

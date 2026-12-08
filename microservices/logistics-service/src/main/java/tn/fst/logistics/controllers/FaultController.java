@@ -1,8 +1,10 @@
 package tn.fst.logistics.controllers;
 
 import org.springframework.web.bind.annotation.*;
+import org.springframework.context.annotation.Profile;
 import tn.fst.logistics.entities.Logistics;
 
+@Profile("demo")
 @RestController
 @RequestMapping("/faults")
 public class FaultController {

@@ -1,58 +1,33 @@
 package tn.fst.logisticsclient.services;
 
-import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
-import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
-import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import tn.fst.logisticsclient.clients.BadUrlClient;
 import tn.fst.logisticsclient.clients.LogisticsFeignClient;
 import tn.fst.logisticsclient.dto.LogisticsDTO;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class LogisticsResilientService {
-
     private final LogisticsFeignClient client;
-    private final BadUrlClient badClient;
-
-    @Retry(name = "logisticsService")
-    @RateLimiter(name = "logisticsService")
-    @CircuitBreaker(name = "logisticsService", fallbackMethod = "fallbackById")
+    private final ResilientCalls calls;
     public LogisticsDTO getById(Integer id) {
-        log.info("Appel de logistics-service pour id={}", id);
-        return client.getById(id);
+        return calls.execute(() -> {
+            LogisticsDTO result = validate(client.getById(id));
+            if (!id.equals(result.getIdLog())) throw new InvalidDownstreamResponse();
+            return result;
+        });
     }
-
-    public LogisticsDTO fallbackById(Integer id, Throwable t) {
-        log.warn("FALLBACK pour id={} : {}", id, t.toString());
-        return new LogisticsDTO(id, "Service Logistics indisponible (fallback)", false, 0f, 0);
-    }
-
-    @CircuitBreaker(name = "logisticsService", fallbackMethod = "fallbackFault")
-    public LogisticsDTO slow() {
-        return client.slow();
-    }
-
-    @CircuitBreaker(name = "logisticsService", fallbackMethod = "fallbackFault")
-    public LogisticsDTO corrupted() {
-        LogisticsDTO d = client.corrupted();
-        if (d.getPrixUnit() == null || d.getPrixUnit() < 0
-                || d.getQuantite() == null || d.getQuantite() < 0) {
-            throw new IllegalStateException("Reponse invalide : prix ou quantite negatif");
+    public String instance() { return calls.execute(client::instance); }
+    public static LogisticsDTO validate(LogisticsDTO value) {
+        if (value == null || value.getIdLog() == null || value.getDescription() == null
+                || value.getReserve() == null || value.getPrixUnit() == null
+                || !Float.isFinite(value.getPrixUnit()) || value.getPrixUnit() < 0
+                || value.getQuantite() == null || value.getQuantite() < 0) {
+            throw new InvalidDownstreamResponse();
         }
-        return d;
+        return value;
     }
-
-    @CircuitBreaker(name = "logisticsService", fallbackMethod = "fallbackFault")
-    public LogisticsDTO badUrl() {
-        return badClient.get();
-    }
-
-    public LogisticsDTO fallbackFault(Throwable t) {
-        log.warn("FALLBACK faute : {}", t.toString());
-        return new LogisticsDTO(0, "Fallback : " + t.getClass().getSimpleName(), false, 0f, 0);
+    public static class InvalidDownstreamResponse extends RuntimeException {
+        public InvalidDownstreamResponse() { super("Logistics returned an invalid response"); }
     }
 }

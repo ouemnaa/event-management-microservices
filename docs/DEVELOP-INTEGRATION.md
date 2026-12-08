@@ -1,5 +1,7 @@
 # Consolidated develop baseline
 
+For the subsequent runnable Logistics slice and its current verification, see [MICROSERVICES-LOGISTICS.md](MICROSERVICES-LOGISTICS.md). The integration record below describes the earlier baseline.
+
 Integration date: 2026-12-06. Remote references were refreshed before integration.
 
 ## Included functionality

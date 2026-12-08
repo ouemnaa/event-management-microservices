@@ -1,5 +1,7 @@
-﻿spring:
+server:
+  port: ${SERVER_PORT:8083}
+spring:
   application:
     name: logistics-client
   config:
-    import: "optional:configserver:http://localhost:8888"
+    import: "configserver:${CONFIG_SERVER_URL:http://localhost:8888}"

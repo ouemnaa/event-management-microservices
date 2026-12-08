@@ -14,6 +14,9 @@ public interface LogisticsFeignClient {
     @GetMapping("/logistics/{id}/cout")
     float getCout(@PathVariable("id") Integer id);
 
+    @GetMapping("/instance")
+    String instance();
+
     @GetMapping("/faults/slow")
     LogisticsDTO slow();
 

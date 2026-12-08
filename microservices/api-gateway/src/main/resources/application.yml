@@ -1,5 +1,7 @@
-﻿spring:
+server:
+  port: ${SERVER_PORT:8080}
+spring:
   application:
     name: api-gateway
   config:
-    import: "optional:configserver:http://localhost:8888"
+    import: "configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
