@@ -1,0 +1,15 @@
+server:
+  port: ${SERVER_PORT:8085}
+spring:
+  datasource:
+    url: ${PARTICIPANTS_DB_URL:jdbc:mysql://localhost:3306/participants_db?connectTimeout=1000&socketTimeout=3000}
+    username: ${PARTICIPANTS_DB_USERNAME:participants}
+    password: ${PARTICIPANTS_DB_PASSWORD}
+    hikari:
+      connection-timeout: 2000
+      validation-timeout: 1000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: false

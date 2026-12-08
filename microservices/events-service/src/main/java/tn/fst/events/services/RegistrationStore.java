@@ -1,0 +1,30 @@
+package tn.fst.events.services;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import tn.fst.events.domain.Registration;
+import tn.fst.events.persistence.*;
+@Service
+@Transactional(readOnly=true)
+public class RegistrationStore {
+ private final EventRepository events;private final RegistrationRepository registrations;
+ public RegistrationStore(EventRepository events,RegistrationRepository registrations){this.events=events;this.registrations=registrations;}
+ private void exists(int id){if(!events.existsById(id))throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Event not found");}
+ private void lock(int id){events.lock(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Event not found"));}
+ public void assertEvent(int id){exists(id);}
+ @Transactional public void add(int eventId,int participantId){
+  lock(eventId);
+  if(registrations.existsByEventIdAndParticipantId(eventId,participantId))throw new ResponseStatusException(HttpStatus.CONFLICT,"Participant already registered");
+  registrations.saveAndFlush(new Registration(eventId,participantId));
+ }
+ public List<Integer> ids(int eventId,int page,int size){
+  exists(eventId);if(page<0||size<1||size>100)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"page must be non-negative; size must be 1-100");
+  return registrations.findByEventIdOrderByIdAsc(eventId,org.springframework.data.domain.PageRequest.of(page,size)).stream().map(r->r.participantId).toList();}
+ public long count(int eventId){exists(eventId);return registrations.countByEventId(eventId);}
+ @Transactional public void remove(int eventId,int participantId){lock(eventId);if(registrations.deleteByEventIdAndParticipantId(eventId,participantId)==0)throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Registration not found");}
+ @Transactional public void deleteEvent(int eventId){
+  lock(eventId);if(registrations.countByEventId(eventId)>0)throw new ResponseStatusException(HttpStatus.CONFLICT,"Remove registrations before deleting event");events.deleteById(eventId);
+ }
+}

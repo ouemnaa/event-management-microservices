@@ -25,3 +25,11 @@ spring:
               uri: lb://logistics-client
               predicates:
                 - Path=/client/**
+            - id: events-api
+              uri: lb://events-service
+              predicates:
+                - Path=/api/v1/events,/api/v1/events/**
+            - id: participants-api
+              uri: lb://participant-service
+              predicates:
+                - Path=/api/v1/participants,/api/v1/participants/**

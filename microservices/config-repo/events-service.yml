@@ -1,0 +1,41 @@
+server:
+  port: ${SERVER_PORT:8084}
+spring:
+  datasource:
+    url: ${EVENTS_DB_URL:jdbc:mysql://localhost:3306/events_db?connectTimeout=1000&socketTimeout=3000}
+    username: ${EVENTS_DB_USERNAME:events}
+    password: ${EVENTS_DB_PASSWORD}
+    hikari:
+      connection-timeout: 2000
+      validation-timeout: 1000
+  cloud:
+    loadbalancer:
+      retry:
+        enabled: false
+      cache:
+        enabled: false
+    openfeign:
+      circuitbreaker:
+        enabled: false
+      client:
+        config:
+          default:
+            connect-timeout: 1000
+            read-timeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+participants:
+  resilience:
+    max-attempts: 3
+    retry-delay: 500ms
+    permits: 5
+    refresh-period: 1s
+    permit-timeout: 0s
+    window-size: 10
+    minimum-calls: 5
+    failure-threshold: 50
+    open-duration: 10s
+    half-open-calls: 3
