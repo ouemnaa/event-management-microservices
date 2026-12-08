@@ -13,6 +13,8 @@ public class ResilientCalls {
     private final RateLimiter limiter;
     private final CircuitBreaker breaker;
     private final java.util.List<String> transitions = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private io.micrometer.core.instrument.MeterRegistry meters;
+    @org.springframework.beans.factory.annotation.Autowired void metrics(io.micrometer.core.instrument.MeterRegistry meters){this.meters=meters;}
     private final AtomicLong attempts = new AtomicLong();
     public ResilientCalls(RetryRegistry retries, RateLimiterRegistry limiters, CircuitBreakerRegistry breakers) {
         retry = retries.retry("participantService");
@@ -22,7 +24,7 @@ public class ResilientCalls {
     }
     public <T> T execute(Supplier<T> action) {
         // One permit per incoming logical call; one breaker sample after all retry attempts.
-        Supplier<T> counted = () -> { attempts.incrementAndGet(); return action.get(); };
+        Supplier<T> counted = () -> { attempts.incrementAndGet(); if(meters!=null)meters.counter("resilience.physical.attempts", "name", "participantService").increment(); return action.get(); };
         return RateLimiter.decorateSupplier(limiter,
                 CircuitBreaker.decorateSupplier(breaker, Retry.decorateSupplier(retry, counted))).get();
     }

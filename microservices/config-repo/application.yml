@@ -14,11 +14,21 @@ management:
     web:
       exposure:
         include: health,info,prometheus
-  endpoint:
-    health:
-      probes:
-        enabled: true
-      show-details: never
   metrics:
     tags:
       application: ${spring.application.name}
+      instance: ${spring.application.name}:${server.port}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLING_PROBABILITY:1.0}
+    propagation:
+      type: W3C
+    export:
+      zipkin:
+        endpoint: ${ZIPKIN_ENDPOINT:http://localhost:19411/api/v2/spans}
+spring:
+  reactor:
+    context-propagation: auto

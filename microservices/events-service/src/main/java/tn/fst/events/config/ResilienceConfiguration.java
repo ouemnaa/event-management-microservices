@@ -45,6 +45,16 @@ public class ResilienceConfiguration {
             TaggedRetryMetrics.ofRetryRegistry(retry).bindTo(meters);
             TaggedRateLimiterMetrics.ofRateLimiterRegistry(limiter).bindTo(meters);
             TaggedCircuitBreakerMetrics.ofCircuitBreakerRegistry(breaker).bindTo(meters);
+            java.util.function.Consumer<io.github.resilience4j.ratelimiter.RateLimiter> bindLimiter = entry -> {
+                entry.getEventPublisher().onSuccess(e -> meters.counter("resilience.logical.permits", "name", entry.getName(), "result", "granted").increment());
+                entry.getEventPublisher().onFailure(e -> meters.counter("resilience.logical.permits", "name", entry.getName(), "result", "rejected").increment());
+            };
+            limiter.getAllRateLimiters().forEach(bindLimiter);
+            limiter.getEventPublisher().onEntryAdded(e -> bindLimiter.accept(e.getAddedEntry()));
+            java.util.function.Consumer<io.github.resilience4j.circuitbreaker.CircuitBreaker> bindBreaker = entry ->
+                entry.getEventPublisher().onStateTransition(e -> meters.counter("resilience.circuit.transitions", "name", entry.getName(), "transition", e.getStateTransition().name()).increment());
+            breaker.getAllCircuitBreakers().forEach(bindBreaker);
+            breaker.getEventPublisher().onEntryAdded(e -> bindBreaker.accept(e.getAddedEntry()));
         };
     }
 }
