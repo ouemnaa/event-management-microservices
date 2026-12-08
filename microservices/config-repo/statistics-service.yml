@@ -1,0 +1,29 @@
+server:
+  port: ${SERVER_PORT:8087}
+spring:
+  cloud:
+    loadbalancer:
+      retry:
+        enabled: false
+      cache:
+        enabled: false
+    openfeign:
+      circuitbreaker:
+        enabled: false
+      client:
+        config:
+          default:
+            connect-timeout: 1000
+            read-timeout: 5000
+dependencies:
+  resilience:
+    max-attempts: 3
+    retry-delay: 500ms
+    permits: 5
+    refresh-period: 1s
+    permit-timeout: 0s
+    window-size: 10
+    minimum-calls: 5
+    failure-threshold: 50
+    open-duration: 10s
+    half-open-calls: 3
