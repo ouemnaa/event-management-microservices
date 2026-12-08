@@ -9,8 +9,8 @@ import tn.fst.events.persistence.*;
 @Service
 @Transactional(readOnly=true)
 public class RegistrationStore {
- private final EventRepository events;private final RegistrationRepository registrations;
- public RegistrationStore(EventRepository events,RegistrationRepository registrations){this.events=events;this.registrations=registrations;}
+ private final EventRepository events;private final RegistrationRepository registrations;private final LogisticsLinkRepository logistics;
+ public RegistrationStore(EventRepository events,RegistrationRepository registrations,LogisticsLinkRepository logistics){this.events=events;this.registrations=registrations;this.logistics=logistics;}
  private void exists(int id){if(!events.existsById(id))throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Event not found");}
  private void lock(int id){events.lock(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Event not found"));}
  public void assertEvent(int id){exists(id);}
@@ -25,6 +25,6 @@ public class RegistrationStore {
  public long count(int eventId){exists(eventId);return registrations.countByEventId(eventId);}
  @Transactional public void remove(int eventId,int participantId){lock(eventId);if(registrations.deleteByEventIdAndParticipantId(eventId,participantId)==0)throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Registration not found");}
  @Transactional public void deleteEvent(int eventId){
-  lock(eventId);if(registrations.countByEventId(eventId)>0)throw new ResponseStatusException(HttpStatus.CONFLICT,"Remove registrations before deleting event");events.deleteById(eventId);
+  lock(eventId);if(registrations.countByEventId(eventId)>0||logistics.countByEventId(eventId)>0)throw new ResponseStatusException(HttpStatus.CONFLICT,"Remove registrations and logistics associations before deleting event");events.deleteById(eventId);
  }
 }

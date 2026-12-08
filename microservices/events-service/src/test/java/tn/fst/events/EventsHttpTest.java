@@ -31,16 +31,23 @@ class EventsHttpTest {
    provider.createContext("/api/v1/participants/batch",e->{attempts.incrementAndGet();
     byte[] data=("[{\"idPart\":7,\"nom\":\"Test\",\"prenom\":\"Emna\",\"tache\":\"INVITE\",\"active\":"+active+"}]").getBytes();
     e.getResponseHeaders().add("Content-Type","application/json");e.sendResponseHeaders(status,data.length);e.getResponseBody().write(data);e.close();
+   });
+   provider.createContext("/logistics",e->{
+    boolean batch=e.getRequestURI().getPath().endsWith("batch");
+    String value=new tools.jackson.databind.ObjectMapper().writeValueAsString(java.util.Map.of("idLog",8,"description","Chairs","reserve",true,"prixUnit",2.5,"quantite",4,"archived",false));
+    byte[] data=(batch?"["+value+"]":value).getBytes();int code=e.getRequestURI().getPath().contains("999")?404:200;
+    e.getResponseHeaders().add("Content-Type","application/json");e.sendResponseHeaders(code,data.length);e.getResponseBody().write(data);e.close();
    });provider.start();
   }catch(Exception e){throw new ExceptionInInitializerError(e);}
  }
- @DynamicPropertySource static void config(DynamicPropertyRegistry r){r.add("spring.cloud.openfeign.client.config.participant-service.url",()->"http://127.0.0.1:"+provider.getAddress().getPort());}
+ @DynamicPropertySource static void config(DynamicPropertyRegistry r){r.add("spring.cloud.openfeign.client.config.participant-service.url",()->"http://127.0.0.1:"+provider.getAddress().getPort());r.add("spring.cloud.openfeign.client.config.logistics-service.url",()->"http://127.0.0.1:"+provider.getAddress().getPort());}
  @AfterAll static void stop(){provider.stop(0);}
  @LocalServerPort int port;
  @Autowired ResilientCalls policy;
  @Autowired EventRepository events;
  @Autowired RegistrationRepository registrations;
- @BeforeEach void reset(){registrations.deleteAll();events.deleteAll();status=200;active=true;delay=0;attempts.set(0);policy.breaker().reset();}
+ @Autowired LogisticsLinkRepository links;
+ @BeforeEach void reset(){links.deleteAll();registrations.deleteAll();events.deleteAll();status=200;active=true;delay=0;attempts.set(0);policy.breaker().reset();}
  HttpResponse<String> call(String method,String path,String body)throws Exception{return HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/events"+path)).header("Content-Type","application/json").method(method,HttpRequest.BodyPublishers.ofString(body)).build(),HttpResponse.BodyHandlers.ofString());}
  String event(String description,String start,String end){return "{\"description\":\""+description+"\",\"dateDebut\":\""+start+"\",\"dateFin\":\""+end+"\",\"cout\":25.50}";}
  int create()throws Exception{var r=call("POST","",event("Conference","2027-01-01","2027-01-02"));assertThat(r.statusCode()).isEqualTo(201);return new tools.jackson.databind.ObjectMapper().readTree(r.body()).get("idEvent").asInt();}
@@ -55,6 +62,19 @@ class EventsHttpTest {
   assertThat(call("GET","/"+id+"/participants?page=-1","").statusCode()).isEqualTo(400);
   assertThat(call("GET","/"+id+"/participants?size=101","").statusCode()).isEqualTo(400);
   assertThat(call("GET","/"+id+"/participants","").body()).isEqualTo("[]");assertThat(attempts).hasValue(0);
+ }
+ @Test void logisticsAssociationCardinalityAndReservedCost()throws Exception{
+  int id=create();int other=create();
+  assertThat(call("POST","/"+id+"/logistics/8","").statusCode()).isEqualTo(201);
+  assertThat(call("GET","/"+id+"/logistics/cost","").body()).contains("10.0");
+  assertThat(call("GET","/"+id+"/logistics/reserved","").body()).contains("Chairs");
+  assertThat(call("GET","/logistics/reserved?startFrom=2027-01-01&startTo=2027-01-02","").body()).contains("Chairs");
+  assertThat(call("POST","/"+id+"/logistics/8","").statusCode()).isEqualTo(409);
+  assertThat(call("POST","/"+other+"/logistics/8","").statusCode()).isEqualTo(409);
+  assertThat(call("DELETE","/"+id,"").statusCode()).isEqualTo(409);
+  assertThat(call("POST","/"+id+"/logistics/999","").statusCode()).isEqualTo(404);
+  assertThat(call("DELETE","/"+id+"/logistics/8","").statusCode()).isEqualTo(204);
+  assertThat(call("POST","/"+other+"/logistics/8","").statusCode()).isEqualTo(201);
  }
  @Test void metadataCrudFilteringAndValidation()throws Exception{
   int id=create();assertThat(call("GET","/"+id,"").body()).contains("Conference","25.50");
