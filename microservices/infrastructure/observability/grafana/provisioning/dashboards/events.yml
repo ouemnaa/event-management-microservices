@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: events-architecture
+    folder: ""
+    type: file
+    disableDeletion: false
+    editable: false
+    options:
+      path: ${DASHBOARDS_PATH}

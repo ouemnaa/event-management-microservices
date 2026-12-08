@@ -1,0 +1,12 @@
+apiVersion: 1
+datasources:
+  - name: Events Prometheus
+    uid: events-prometheus
+    type: prometheus
+    access: proxy
+    url: ${PROMETHEUS_URL}
+    isDefault: true
+    editable: false
+    jsonData:
+      httpMethod: POST
+      timeInterval: 5s
