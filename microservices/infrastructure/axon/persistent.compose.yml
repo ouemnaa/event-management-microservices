@@ -1,0 +1,28 @@
+# Launcher-only overlay. Base compose.yml remains compatible with isolated verification runs.
+# External means a typo/missing volume fails; Compose must never create a substitute store.
+services:
+  axonserver:
+    volumes:
+      - axon-config:/axonserver/config
+      - axon-plugins:/axonserver/plugins
+      - axon-exts:/axonserver/exts
+      - axon-log:/axonserver/log
+volumes:
+  axon-data:
+    external: true
+    name: ${APPLICATION_AXON_DATA_VOLUME:?Adopt existing application storage first}
+  axon-events:
+    external: true
+    name: ${APPLICATION_AXON_EVENTS_VOLUME:?Adopt existing application storage first}
+  axon-config:
+    external: true
+    name: ${APPLICATION_AXON_CONFIG_VOLUME:?Adopt existing application storage first}
+  axon-plugins:
+    external: true
+    name: ${APPLICATION_AXON_PLUGINS_VOLUME:?Adopt existing application storage first}
+  axon-exts:
+    external: true
+    name: ${APPLICATION_AXON_EXTS_VOLUME:?Adopt existing application storage first}
+  axon-log:
+    external: true
+    name: ${APPLICATION_AXON_LOG_VOLUME:?Adopt existing application storage first}

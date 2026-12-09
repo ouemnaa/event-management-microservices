@@ -49,6 +49,12 @@ $env:GRAFANA_ADMIN_PASSWORD=Read-Secret 'Grafana administrator password'
 
 Optional per-service `*_DB_URL` and `*_DB_USERNAME` override defaults. Otherwise Start derives JDBC URLs from DatabaseHost/DatabasePort and uses events, participants, logistics and feedback accounts with events_db, participants_db, logistics_db and feedback_db. These are four independent business databases. Set MYSQL_ADMIN_PASSWORD only when explicitly requesting schema initialization. The existing initializer resets grants/passwords for these dedicated accounts; use `-InitializeDatabases` only for the intended business database server. Passwords must meet that initializer's documented 16?128 character policy. No credentials enter process-state files, committed configuration or demo manifests.
 
+## Persistent storage identity (required before Start)
+
+Existing installations must inspect/adopt their current Axon and observability storage using `Initialize-ApplicationStorage.ps1 -Mode Inspect`, then `-Mode Adopt`. Read-only database inspection requires `MYSQL_ADMIN_PASSWORD`; normal Start validates the original service-account credentials. Do not run schema initialization or select a new event store to bypass a storage mismatch. Preserve `.application/storage.json` outside build output. Fresh empty installations require explicit `-Mode Create -ConfirmNewEnvironment`; this is refused if any business data already exists.
+
+The full procedure, safe credential handoff, external-volume mappings, live restart acceptance and actual current results are in [MICROSERVICES-PERSISTENCE.md](MICROSERVICES-PERSISTENCE.md). The inspected current Docker stack is healthy; older HTTP 500 notes below are historical evidence.
+
 ## Unified launcher
 
 Run commands at repository root:
@@ -67,7 +73,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File microservices/scripts/Start-
 powershell -NoProfile -ExecutionPolicy Bypass -File microservices/scripts/Start-Application.ps1 -Mode Stop
 ```
 
-Build before Start; Windows locks running JARs. Each launcher invocation keeps logs in ignored `target/application-TIMESTAMP`. The default ownership manifest is `target/application-state.json`; `-StateFile` supports a separate location, which must also be supplied to Status/Stop/DemoData. Process ownership checks include PID, UTC creation ticks and executable path, preventing a reused PID from causing termination of an unrelated process. Processes stop in reverse order. Each launch uses unique Compose project names, retained in the manifest; only those projects are stopped, retaining volumes. A failed startup triggers owned-process cleanup and records failed status.
+Build before Start; Windows locks running JARs. Each launcher invocation keeps logs in ignored `target/application-TIMESTAMP`. The default ownership manifest is `target/application-state.json`; `-StateFile` supports a separate location, which must also be supplied to Status/Stop/DemoData. Process ownership checks include PID, UTC creation ticks and executable path, preventing a reused PID from causing termination of an unrelated process. Processes stop in reverse order. Each launch reuses the reviewed projects and external volume identities pinned in ignored `.application/storage.json`. Before starting, volume creation timestamps and MySQL server/schema/account identities are validated. Stop validates allowed services and container identities, then stops only those containers, retaining all volumes. See [persistence and lifecycle guide](MICROSERVICES-PERSISTENCE.md). A failed startup triggers owned-process cleanup and records failed status.
 
 Startup uses readiness polling, not fixed startup sleeps: telemetry readiness, Config configuration endpoint, Eureka, each business application's health, Gateway discovery routes, Axon application connection (full mode), Angular page and Angular's proxied Events API. Status reports matching process liveness; it is not a synthetic service-health dashboard. Readiness is established during Start and dependencies can still fail later.
 

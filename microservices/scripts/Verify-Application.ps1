@@ -86,6 +86,7 @@ function FeedbackBody([int]$event,[int]$participant,[int]$note){return (Json @{e
 function CheckStats([int]$event){Rest-Limit;$r=Request "http://127.0.0.1:8080/api/v1/event-stats/$event";Check 'Composite statistics recovered' ($r.Status -eq 200) $r}
 
 $stateFile=Join-Path $run 'launcher-state.json'
+$storageFile=Join-Path $run 'storage.json'
 try{
  $mysqlClient=Join-Path (Split-Path $MySqlServer) 'mysql.exe'
  $mysqlData=Join-Path $run 'mysql'
@@ -110,7 +111,8 @@ try{
  $env:MYSQL_PWD=''
 
  $env:GRAFANA_ADMIN_PASSWORD=Secret
- & (Join-Path $PSScriptRoot 'Start-Application.ps1') -Mode Start -NativeObservability -WithoutAxon -DatabasePort $DatabasePort -StateFile $stateFile
+ & (Join-Path $PSScriptRoot 'Initialize-ApplicationStorage.ps1') -Mode NewNative -StorageFile $storageFile -MySql $mysqlClient -DatabasePort $DatabasePort
+ & (Join-Path $PSScriptRoot 'Start-Application.ps1') -Mode Start -NativeObservability -WithoutAxon -DatabasePort $DatabasePort -StateFile $stateFile -StorageFile $storageFile
  if($LASTEXITCODE -ne 0){throw 'Launcher failed'}
  $base='http://127.0.0.1:4200/api'
  foreach($path in @('/api/v1/events','/api/v1/participants','/logistics','/api/v1/event-stats/summary')){ $r=Request "$base$path";Check "Angular proxy reaches $path through Gateway" ($r.Status -eq 200) $r }
@@ -134,7 +136,7 @@ try{
  $r=Request "$base/api/v1/event-stats/$event";Check 'Unavailable dependency yields explicit proxy error' ($r.Status -eq 503 -and !$r.Body.Contains('averageRating')) $r
  # Stop/restart only the launcher-owned app to recover all dependencies.
  & (Join-Path $PSScriptRoot 'Start-Application.ps1') -Mode Stop -StateFile $stateFile
- & (Join-Path $PSScriptRoot 'Start-Application.ps1') -Mode Start -NativeObservability -WithoutAxon -DatabasePort $DatabasePort -StateFile $stateFile
+ & (Join-Path $PSScriptRoot 'Start-Application.ps1') -Mode Start -NativeObservability -WithoutAxon -DatabasePort $DatabasePort -StateFile $stateFile -StorageFile $storageFile
  Start-Sleep -Milliseconds 1100
  $r=Request "$base/api/v1/event-stats/$event";Check 'Launcher restart restores real statistics and persistence' ($r.Status -eq 200 -and ($r.Body|ConvertFrom-Json).averageRating -eq 5) $r
  Write-Output "READY FOR BROWSER: Event $event at http://127.0.0.1:4200/events/$event. Evidence: $run"

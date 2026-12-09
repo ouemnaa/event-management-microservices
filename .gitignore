@@ -74,3 +74,6 @@ platform/ansible/.vault-backups/
 **/node_modules/
 **/.angular/
 **/dist/
+
+# Machine-local persistent storage identity and backups; never build output or Git data.
+/.application/

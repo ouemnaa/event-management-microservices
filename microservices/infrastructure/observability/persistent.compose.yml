@@ -1,0 +1,8 @@
+# Explicit external identities preserve the existing Grafana database and Prometheus TSDB.
+volumes:
+  prometheus-data:
+    external: true
+    name: ${APPLICATION_PROMETHEUS_VOLUME:?Adopt existing application storage first}
+  grafana-data:
+    external: true
+    name: ${APPLICATION_GRAFANA_VOLUME:?Adopt existing application storage first}
