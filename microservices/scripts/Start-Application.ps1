@@ -20,7 +20,7 @@ function Stop-State($saved){
  # Validate the complete container stop plan before stopping any application process.
  $containers=@(foreach($stack in @($saved.stacks)){Get-ApplicationOwnedContainers $stack $repo})
  foreach($entry in @($saved.processes)|Sort-Object order -Descending){$p=Get-Owned $entry;if($p){Stop-Process -Id $p.Id -Force;$null=$p.WaitForExit(10000)}}
- foreach($container in $containers){& docker stop --time 30 $container.Id;if($LASTEXITCODE -ne 0){throw "Could not stop owned container $($container.Name)"}}
+ foreach($container in $containers){& docker stop --timeout 30 $container.Id;if($LASTEXITCODE -ne 0){throw "Could not stop owned container $($container.Name)"}}
 }
 if($Mode -eq 'Stop'){$saved=Read-State;if($saved){Stop-State $saved;$saved.status='stopped';$saved|ConvertTo-Json -Depth 8|Set-Content $StateFile};Write-Output 'Stopped only matching launcher-owned processes and projects; all data/volumes retained.';$global:LASTEXITCODE=0;exit}
 if($Mode -eq 'Status'){

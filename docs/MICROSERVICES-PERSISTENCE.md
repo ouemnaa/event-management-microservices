@@ -95,7 +95,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File microservices/scripts/St
 
 `-StorageFile` selects a reviewed storage manifest, independently of `-StateFile` (process/log ownership). Preserve both, and keep matching database backups. Never solve a mismatch by deleting the manifest, choosing a new Compose project or initializing an empty event store.
 
-For a genuinely new installation, provision the four empty schemas/accounts explicitly, then use `Initialize-ApplicationStorage.ps1 -Mode Create -ConfirmNewEnvironment`. This mode verifies that **every existing table in all four schemas is empty**, then explicitly creates new volumes once and saves their identities. It refuses existing business data or an existing manifest. Do not use it for the installation inspected above. No fresh-store creation was executed during this milestone's preparation.
+For a genuinely new installation, provision the four empty schemas/accounts explicitly, then use `Initialize-ApplicationStorage.ps1 -Mode Create -ConfirmNewEnvironment`. This mode verifies that **every existing table in all four schemas is empty**, then explicitly creates new volumes once and saves their identities. It refuses existing business data or an existing manifest. Do not use it for the installation inspected above. No fresh-store creation was executed during this milestone.
 
 The isolated `Verify-Application.ps1` partial/native verifier now supplies its own storage manifest. `-Mode NewNative -StorageFile <separate path>` creates a separate native-only profile after inspecting its database identities; it cannot select an Axon store or overwrite the default full-application manifest. Switching between existing native/Docker data requires a separate reviewed migration, not an implicit mode change.
 
@@ -110,6 +110,16 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File microservices/scripts/Sa
 ```
 
 This exports Windows DPAPI-protected SecureStrings to ignored `.application/credentials.clixml`, readable only with the same Windows user/machine protection. Secrets are never printed or placed in command-line arguments, Git, launcher state or evidence JSON. Grafana's existing configured credential can be reused in memory from its owned container; no administrator reset is performed. The verifier restores process environment values when finished.
+
+If the original terminal is blocked, an alternative is:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File microservices/scripts/Recover-ApplicationCredentials.ps1
+```
+
+Run as the same Windows user with read access to the existing owned processes and Docker. This helper verifies each launcher-recorded PID, executable path and creation ticks, opens that process with read-only query/memory permissions, and returns only the exact allowlisted DB password/username/URL entries from its inherited environment. It does not produce a process dump or print the environment. It authenticates each original service account against the pinned schema/server UUID, and authenticates the existing Grafana account, **before** writing the DPAPI bundle. Failure leaves the application running; accounts are never reset or switched to root. This recovery is specific to the current 64-bit Windows process layout and fails closed when unsupported. An existing bundle is never overwritten implicitly.
+
+The blocked-terminal alternative was exercised successfully: all four schema-specific accounts and Grafana authenticated before the first approved Stop. The non-secret report is `.application/credential-verification.json`.
 
 ## Reproducible live acceptance
 
@@ -130,7 +140,7 @@ Restart validates credentials **before stopping**, then performs two complete of
 
 Each round verifies exact persistent volumes, service health, Eureka registrations including both Logistics instances, ten Prometheus targets, historical metrics, Grafana dashboard/datasource identities, existing SQL row hashes, tracking tokens and identical Event history. It then updates the same aggregate again and verifies the new history sequence and MySQL projection. Frontend source hashes must remain unchanged. The identifiable Event is retained because CQRS deletion is unsupported.
 
-Evidence is `.application/lifecycle-verification/results.json` and per-round logs/backups beside it. A failed or uncertain operation sets `failed-requires-review`; the script refuses a blind repeat. Inspect actual history and saved evidence before recovering an interrupted run. Backups and data fingerprints are local-only, not committed.
+Evidence is `.application/lifecycle-verification/results.json` and per-round logs/backups beside it. A failed or uncertain operation sets `failed-requires-review`; the script refuses a blind repeat. Inspect actual history and saved evidence before recovering an interrupted run. The narrowly scoped `-ResumeStopped` switch accepts only a reviewed first stopped round with zero completed rounds. `-ResumeRunning` accepts the next incomplete round of a reviewed running application. Both require a matching existing manifest and pre-stop baseline, recheck history before issuing the next command, and do not repeat Event creation or a completed Stop/Start. Windows child-process handles are cached before waiting so redirected launcher exit codes remain available. These switches are recovery tools, not a way to skip acceptance steps. Backups and data fingerprints are local-only, not committed.
 
 ## Actual results and Jira status
 
@@ -143,12 +153,45 @@ Preparation executed successfully:
 - Real lifecycle Event **#4**, aggregate **`94263c74-843b-4688-8b10-d6979b64eb91`**, was created and updated through Gateway.
 - Actual history identifiers: creation **`379f6734-eab2-4a7b-8698-1e146be8e53a`**, update **`7e891381-2398-49e0-b5df-5cdb0b7730f9`**; sequences 0 and 1.
 - MySQL projection matched the accepted metadata, aggregate identity and sequence 1; budget **250.50 DT**.
-- **Four live preparation assertions passed.** Application remains running. No restart has yet been executed or claimed.
+- **Four live preparation assertions passed.** At that preparation checkpoint the application had not yet been stopped; the approved restart results follow below.
 
-Full two-cycle restart acceptance: **pending explicit stop approval and the existing service-account credential handoff**. Do not mark this milestone Done based only on preparation checks.
+### Completed live acceptance
 
-- **KAN-15**: In Progress; root cause, inspected storage and planned live acceptance recorded.
-- **KAN-31**: In Progress; actual restart/durability evidence pending.
+User approval covered exactly two complete official-launcher Stop/Start cycles, conditional on prior credential verification. Both cycles have now completed. No additional Stop/Start was used to recover verifier errors.
+
+| Acceptance result | Actual evidence |
+|---|---|
+| Credentials verified before Stop | All four original service accounts authenticated to their pinned schemas/server, and Grafana authenticated. No account/password change. |
+| Round 1 completed | 9 December 2026, 20:29:23 Africa/Tunis |
+| Round 2 completed | 9 December 2026, 20:33:12 Africa/Tunis |
+| Final verdict | **passed**, completed 20:33:13 Africa/Tunis |
+| Same Event | #4, aggregate `94263c74-843b-4688-8b10-d6979b64eb91` |
+| History | Sequence 0 creation, 1 initial update, 2 post-first-restart update, 3 post-second-restart update |
+| Final MySQL projection | `LIFECYCLE-VERIFY-4 restart-2`, budget **252.50 DT**, sequence **3**; matching numeric/aggregate identity |
+| Existing business data | All recorded rows and identity/allocator mappings across the four databases preserved, including archived records |
+| Projection tokens | Original token retained before the next command in each round |
+| Axon storage | All six exact adopted volumes retained; events/snapshots remain in the same event volume |
+| Snapshot bytes | The 256 MB snapshot segment has the same SHA-256 in both stopped-state backups |
+| Telemetry | Same Grafana dashboards/datasources; historical Prometheus samples preserved; ten scrape targets UP |
+| Readiness/discovery | All 11 owned processes ready; seven Gateway/business discovery services registered, including both Logistics instances |
+| Frontend | Source fingerprints unchanged by lifecycle work; same-origin Gateway projection query returned the final state |
+
+The original Axon container `252ecdd6a2ed...` was recreated once by Compose when the explicit mount overlay was applied, becoming `88179e2efd71...`. The volumes did not change. Round 2 reused that container ID. Container identity is not event-store identity; the pinned mounts, original immutable history and SQL projection checks establish data continuity.
+
+The accumulated evidence contains **97 passing assertions and one historical failed attempt**, not 97 independent unique tests. The failed attempt was an immediate Eureka API-Gateway registration assertion during the second restart: HTTP health was already ready, but registration arrived shortly afterward. The verifier now polls discovery with a bounded deadline. Reviewed resume completed all second-round comparisons and the final command without another Stop/Start.
+
+A separate Windows redirected-child exit-code reporting issue caused the verifier to misreport the completed first Stop and first Start. Actual launcher logs/state were inspected before resuming. The process handle is now cached before waiting; uncertain exit status still fails closed. Original logs and the transient failure are retained rather than erased. No Event create was resubmitted, and no uncertain update was repeated.
+
+Each approved Stop was followed by coordinated SQL dumps and stopped-container Axon archives under `.application/lifecycle-verification/backup-round-1` and `backup-round-2`. All ten compressed archives were opened successfully; event and snapshot segment sizes and SHA-256 hashes are recorded in `archive-integrity.json`, with the identical snapshot comparison in `snapshot-preservation.json`. These backups have **not** been restored into a separate environment, so KAN-16's restore acceptance remains open.
+
+Portable, sanitized evidence is committed in [application-persistence-20261209.json](evidence/application-persistence-20261209.json). Local full evidence, logs, backups and encrypted credentials remain ignored. Full lifecycle logs are `acceptance.log`, `acceptance-resume.log`, `acceptance-running-resume.log`, and `acceptance-final-resume.log`; final verdict is in `results.json`.
+
+A post-restart read-only Edge/Playwright smoke review also passed **16 assertions** across all seven pages at desktop/mobile widths, unknown-Event handling and actual loading under latency, with no browser exceptions. Its evidence is `.application/lifecycle-verification/browser-smoke/results.json`; it issued no business writes.
+
+The fresh 24 storage guard tests passed again after the verifier fixes. PowerShell parser checks and `git diff --check` passed. Backend Java was unchanged; no claim of a new full Maven regression run is made.
+
+- **KAN-15**: Acceptance satisfied by both complete live restart cycles; implementation and actual results recorded.
+- **KAN-31**: Acceptance satisfied; identifiers, histories, pinned volumes, projections, checkpoints and dated evidence preserved.
 - **KAN-16**: Not completed by this milestone. Coordinated backup capture does not satisfy its separate isolated restore/reconstruction acceptance criteria.
 
 ## Remaining boundaries
@@ -168,6 +211,7 @@ Full two-cycle restart acceptance: **pending explicit stop approval and the exis
 - `microservices/scripts/ApplicationStorage.ps1`.
 - `microservices/scripts/Initialize-ApplicationStorage.ps1`.
 - `microservices/scripts/Save-ApplicationCredentials.ps1`.
+- `microservices/scripts/Recover-ApplicationCredentials.ps1`.
 - `microservices/scripts/Start-Application.ps1`.
 - `microservices/scripts/Test-ApplicationStorage.ps1`.
 - `microservices/scripts/Verify-ApplicationPersistence.ps1`.

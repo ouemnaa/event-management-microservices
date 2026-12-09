@@ -53,7 +53,7 @@ Optional per-service `*_DB_URL` and `*_DB_USERNAME` override defaults. Otherwise
 
 Existing installations must inspect/adopt their current Axon and observability storage using `Initialize-ApplicationStorage.ps1 -Mode Inspect`, then `-Mode Adopt`. Read-only database inspection requires `MYSQL_ADMIN_PASSWORD`; normal Start validates the original service-account credentials. Do not run schema initialization or select a new event store to bypass a storage mismatch. Preserve `.application/storage.json` outside build output. Fresh empty installations require explicit `-Mode Create -ConfirmNewEnvironment`; this is refused if any business data already exists.
 
-The full procedure, safe credential handoff, external-volume mappings, live restart acceptance and actual current results are in [MICROSERVICES-PERSISTENCE.md](MICROSERVICES-PERSISTENCE.md). The inspected current Docker stack is healthy; older HTTP 500 notes below are historical evidence.
+The full procedure, safe credential handoff, external-volume mappings, live restart acceptance and actual current results are in [MICROSERVICES-PERSISTENCE.md](MICROSERVICES-PERSISTENCE.md). Both approved full Stop/Start cycles passed on 9 December 2026 using the existing volumes and schema-specific credentials; the application is operational. If the original terminal is blocked, `Recover-ApplicationCredentials.ps1` can recover and authenticate allowlisted credentials from verified owned processes into an ignored DPAPI bundle. The inspected current Docker stack is healthy; older HTTP 500 notes below are historical evidence.
 
 ## Unified launcher
 

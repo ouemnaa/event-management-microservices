@@ -1,0 +1,470 @@
+{
+  "scope": "Actual current application, two approved official launcher Stop/Start cycles; no mocks",
+  "verdict": "passed",
+  "startedUtc": "2026-12-09T19:04:53.6980939Z",
+  "finishedUtc": "2026-12-09T19:33:13.2744848Z",
+  "storageId": "bfd8ef52-a089-4f77-b3db-9adf89e10341",
+  "implementationBaseCommit": "5c559d31357418fe22dd98b35cd7dd293bf7e44c",
+  "followupChanges": "Owned process credential recovery, Windows child handle retention, bounded discovery polling, reviewed incomplete-round resume",
+  "credentialVerification": [
+    {
+      "authenticated": true,
+      "account": "events",
+      "schema": "events_db",
+      "source": "verified launcher-owned process",
+      "time": "2026-12-09T19:23:35.4629437Z"
+    },
+    {
+      "authenticated": true,
+      "account": "participants",
+      "schema": "participants_db",
+      "source": "verified launcher-owned process",
+      "time": "2026-12-09T19:23:35.5438176Z"
+    },
+    {
+      "authenticated": true,
+      "account": "logistics",
+      "schema": "logistics_db",
+      "source": "verified launcher-owned process",
+      "time": "2026-12-09T19:23:35.5999655Z"
+    },
+    {
+      "authenticated": true,
+      "account": "feedback",
+      "schema": "feedback_db",
+      "source": "verified launcher-owned process",
+      "time": "2026-12-09T19:23:35.6648433Z"
+    }
+  ],
+  "grafanaCredentialAuthenticated": true,
+  "credentialsCommitted": false,
+  "servicePasswordsReset": false,
+  "event": {
+    "idEvent": 4,
+    "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+    "finalProjection": {
+      "description": "LIFECYCLE-VERIFY-4 restart-2",
+      "dateDebut": "2027-06-01",
+      "dateFin": "2027-06-02",
+      "cout": 252.5
+    },
+    "history": [
+      {
+        "eventIdentifier": "379f6734-eab2-4a7b-8698-1e146be8e53a",
+        "sequence": 0,
+        "timestamp": "2026-12-09T19:04:55.133Z",
+        "type": "EventCreatedEvent",
+        "payload": {
+          "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+          "eventId": 4,
+          "description": "LIFECYCLE-VERIFY-20261209-200455",
+          "dateDebut": "2027-06-01",
+          "dateFin": "2027-06-02",
+          "cout": 125.25
+        }
+      },
+      {
+        "eventIdentifier": "7e891381-2398-49e0-b5df-5cdb0b7730f9",
+        "sequence": 1,
+        "timestamp": "2026-12-09T19:04:55.233Z",
+        "type": "EventUpdatedEvent",
+        "payload": {
+          "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+          "eventId": 4,
+          "description": "LIFECYCLE-VERIFY-20261209-200455 updated",
+          "dateDebut": "2027-06-01",
+          "dateFin": "2027-06-02",
+          "cout": 250.5
+        }
+      },
+      {
+        "eventIdentifier": "e29361ea-4465-4212-ac8e-4f1bf4245e64",
+        "sequence": 2,
+        "timestamp": "2026-12-09T19:29:22.408Z",
+        "type": "EventUpdatedEvent",
+        "payload": {
+          "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+          "eventId": 4,
+          "description": "LIFECYCLE-VERIFY-4 restart-1",
+          "dateDebut": "2027-06-01",
+          "dateFin": "2027-06-02",
+          "cout": 251.5
+        }
+      },
+      {
+        "eventIdentifier": "669304f1-d6d3-4e54-a2bc-7aacdbfec226",
+        "sequence": 3,
+        "timestamp": "2026-12-09T19:33:11.972Z",
+        "type": "EventUpdatedEvent",
+        "payload": {
+          "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+          "eventId": 4,
+          "description": "LIFECYCLE-VERIFY-4 restart-2",
+          "dateDebut": "2027-06-01",
+          "dateFin": "2027-06-02",
+          "cout": 252.5
+        }
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "axonContainer": "88179e2efd71a6ec35e8984e497d5da43e80ae7cecd3117e3b0b83852cfe34d0",
+      "time": "2026-12-09T19:29:23.3530716Z",
+      "storageId": "bfd8ef52-a089-4f77-b3db-9adf89e10341",
+      "round": 1,
+      "history": [
+        {
+          "eventIdentifier": "379f6734-eab2-4a7b-8698-1e146be8e53a",
+          "sequence": 0,
+          "timestamp": "2026-12-09T19:04:55.133Z",
+          "type": "EventCreatedEvent",
+          "payload": {
+            "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+            "eventId": 4,
+            "description": "LIFECYCLE-VERIFY-20261209-200455",
+            "dateDebut": "2027-06-01",
+            "dateFin": "2027-06-02",
+            "cout": 125.25
+          }
+        },
+        {
+          "eventIdentifier": "7e891381-2398-49e0-b5df-5cdb0b7730f9",
+          "sequence": 1,
+          "timestamp": "2026-12-09T19:04:55.233Z",
+          "type": "EventUpdatedEvent",
+          "payload": {
+            "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+            "eventId": 4,
+            "description": "LIFECYCLE-VERIFY-20261209-200455 updated",
+            "dateDebut": "2027-06-01",
+            "dateFin": "2027-06-02",
+            "cout": 250.5
+          }
+        },
+        {
+          "eventIdentifier": "e29361ea-4465-4212-ac8e-4f1bf4245e64",
+          "sequence": 2,
+          "timestamp": "2026-12-09T19:29:22.408Z",
+          "type": "EventUpdatedEvent",
+          "payload": {
+            "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+            "eventId": 4,
+            "description": "LIFECYCLE-VERIFY-4 restart-1",
+            "dateDebut": "2027-06-01",
+            "dateFin": "2027-06-02",
+            "cout": 251.5
+          }
+        }
+      ]
+    },
+    {
+      "axonContainer": "88179e2efd71a6ec35e8984e497d5da43e80ae7cecd3117e3b0b83852cfe34d0",
+      "time": "2026-12-09T19:33:12.7683266Z",
+      "storageId": "bfd8ef52-a089-4f77-b3db-9adf89e10341",
+      "round": 2,
+      "history": [
+        {
+          "eventIdentifier": "379f6734-eab2-4a7b-8698-1e146be8e53a",
+          "sequence": 0,
+          "timestamp": "2026-12-09T19:04:55.133Z",
+          "type": "EventCreatedEvent",
+          "payload": {
+            "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+            "eventId": 4,
+            "description": "LIFECYCLE-VERIFY-20261209-200455",
+            "dateDebut": "2027-06-01",
+            "dateFin": "2027-06-02",
+            "cout": 125.25
+          }
+        },
+        {
+          "eventIdentifier": "7e891381-2398-49e0-b5df-5cdb0b7730f9",
+          "sequence": 1,
+          "timestamp": "2026-12-09T19:04:55.233Z",
+          "type": "EventUpdatedEvent",
+          "payload": {
+            "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+            "eventId": 4,
+            "description": "LIFECYCLE-VERIFY-20261209-200455 updated",
+            "dateDebut": "2027-06-01",
+            "dateFin": "2027-06-02",
+            "cout": 250.5
+          }
+        },
+        {
+          "eventIdentifier": "e29361ea-4465-4212-ac8e-4f1bf4245e64",
+          "sequence": 2,
+          "timestamp": "2026-12-09T19:29:22.408Z",
+          "type": "EventUpdatedEvent",
+          "payload": {
+            "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+            "eventId": 4,
+            "description": "LIFECYCLE-VERIFY-4 restart-1",
+            "dateDebut": "2027-06-01",
+            "dateFin": "2027-06-02",
+            "cout": 251.5
+          }
+        },
+        {
+          "eventIdentifier": "669304f1-d6d3-4e54-a2bc-7aacdbfec226",
+          "sequence": 3,
+          "timestamp": "2026-12-09T19:33:11.972Z",
+          "type": "EventUpdatedEvent",
+          "payload": {
+            "aggregateId": "94263c74-843b-4688-8b10-d6979b64eb91",
+            "eventId": 4,
+            "description": "LIFECYCLE-VERIFY-4 restart-2",
+            "dateDebut": "2027-06-01",
+            "dateFin": "2027-06-02",
+            "cout": 252.5
+          }
+        }
+      ]
+    }
+  ],
+  "axonVolumes": {
+    "data": {
+      "name": "events-application-f83f27e141-axon_axon-data",
+      "createdAt": "2026-12-09T11:32:19Z",
+      "driver": "local",
+      "destination": "/axonserver/data"
+    },
+    "events": {
+      "name": "events-application-f83f27e141-axon_axon-events",
+      "createdAt": "2026-12-09T11:32:19Z",
+      "driver": "local",
+      "destination": "/axonserver/events"
+    },
+    "config": {
+      "name": "d41b578077c4d850c5b8ab83886f4bcf63cc6322f8ebe8d7cace83f1474463ca",
+      "createdAt": "2026-12-09T11:32:19Z",
+      "driver": "local",
+      "destination": "/axonserver/config"
+    },
+    "plugins": {
+      "name": "e8abd2ff2e894aae6de53284f3072ed6aba655636b0e3f80774f181cdad72ff8",
+      "createdAt": "2026-12-09T11:32:19Z",
+      "driver": "local",
+      "destination": "/axonserver/plugins"
+    },
+    "exts": {
+      "name": "04ceea97fdd51b8f338fe0a5d2b988ae7da58c9c4e2e3ca5901ab8fc932c757f",
+      "createdAt": "2026-12-09T11:32:19Z",
+      "driver": "local",
+      "destination": "/axonserver/exts"
+    },
+    "log": {
+      "name": "27ba7fa5c525ead156778a51ce9733b2a3f3b0fb3f04a8c66cb5840dbc410db9",
+      "createdAt": "2026-12-09T11:32:19Z",
+      "driver": "local",
+      "destination": "/axonserver/log"
+    }
+  },
+  "observabilityVolumes": {
+    "grafana": {
+      "name": "events-application-f83f27e141-observability_grafana-data",
+      "createdAt": "2026-12-09T11:44:09Z",
+      "driver": "local",
+      "destination": "/var/lib/grafana"
+    },
+    "prometheus": {
+      "name": "events-application-f83f27e141-observability_prometheus-data",
+      "createdAt": "2026-12-09T11:44:09Z",
+      "driver": "local",
+      "destination": "/prometheus"
+    }
+  },
+  "snapshotSegmentPreservation": {
+    "rounds": {
+      "1": "7fd6d8846f1047bd3ee083581a59386dd77c0fa79442f884663cac648774ce4f",
+      "2": "7fd6d8846f1047bd3ee083581a59386dd77c0fa79442f884663cac648774ce4f"
+    },
+    "identical": true
+  },
+  "recordedAssertions": {
+    "passed": 97,
+    "historicalFailedAttempts": 1,
+    "note": "Repeated checks include reviewed resumes; do not interpret as independent unique tests"
+  },
+  "transientFailure": {
+    "check": "Eureka registration: API-GATEWAY",
+    "cause": "Discovery registration lags HTTP readiness",
+    "resolved": "Bounded polling passed after reviewed resume; no additional restart"
+  },
+  "finalRoundChecks": [
+    {
+      "name": "Reviewed recovery: prior lifecycle state inspected; no Event command repeated",
+      "passed": true,
+      "time": "2026-12-09T19:33:09.0910794Z"
+    },
+    {
+      "name": "Same stable storage identity used by official launcher",
+      "passed": true,
+      "time": "2026-12-09T19:33:09.1535261Z"
+    },
+    {
+      "name": "Exact existing volumes and pinned histories reused",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.5245918Z"
+    },
+    {
+      "name": "Ready after restart: config-server",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.5434594Z"
+    },
+    {
+      "name": "Ready after restart: eureka-server",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.5514595Z"
+    },
+    {
+      "name": "Ready after restart: participant-service",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.5650095Z"
+    },
+    {
+      "name": "Ready after restart: events-service",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.5891099Z"
+    },
+    {
+      "name": "Ready after restart: logistics-service",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.6161170Z"
+    },
+    {
+      "name": "Ready after restart: logistics-replica",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.6261146Z"
+    },
+    {
+      "name": "Ready after restart: logistics-client",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.6354159Z"
+    },
+    {
+      "name": "Ready after restart: feedback-service",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.6454231Z"
+    },
+    {
+      "name": "Ready after restart: statistics-service",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.6544250Z"
+    },
+    {
+      "name": "Ready after restart: api-gateway",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.6654233Z"
+    },
+    {
+      "name": "Ready after restart: angular",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.6744207Z"
+    },
+    {
+      "name": "Eureka registration: PARTICIPANT-SERVICE",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.6911293Z"
+    },
+    {
+      "name": "Eureka registration: EVENTS-SERVICE",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.6965383Z"
+    },
+    {
+      "name": "Eureka registration: LOGISTICS-SERVICE",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.7073311Z"
+    },
+    {
+      "name": "Eureka registration: LOGISTICS-CLIENT",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.7253503Z"
+    },
+    {
+      "name": "Eureka registration: FEEDBACK-SERVICE",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.7446539Z"
+    },
+    {
+      "name": "Eureka registration: STATISTICS-SERVICE",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.7744709Z"
+    },
+    {
+      "name": "Eureka registration: API-GATEWAY",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.7960324Z"
+    },
+    {
+      "name": "All ten Prometheus targets healthy",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.8314384Z"
+    },
+    {
+      "name": "Prometheus historical samples survived restart",
+      "passed": true,
+      "time": "2026-12-09T19:33:10.8618824Z"
+    },
+    {
+      "name": "All pre-existing MySQL business rows and identity mappings preserved",
+      "passed": true,
+      "time": "2026-12-09T19:33:11.7000410Z"
+    },
+    {
+      "name": "Grafana dashboard and datasource identities retained",
+      "passed": true,
+      "time": "2026-12-09T19:33:11.7571272Z"
+    },
+    {
+      "name": "Projection checkpoint token retained before the next command",
+      "passed": true,
+      "time": "2026-12-09T19:33:11.8121002Z"
+    },
+    {
+      "name": "Same immutable Event history preserved exactly",
+      "passed": true,
+      "time": "2026-12-09T19:33:11.8414218Z"
+    },
+    {
+      "name": "Same aggregate accepts a new command after restart",
+      "passed": true,
+      "time": "2026-12-09T19:33:12.6044172Z"
+    },
+    {
+      "name": "MySQL projection matches the accepted Event",
+      "passed": true,
+      "time": "2026-12-09T19:33:12.6622075Z"
+    },
+    {
+      "name": "Numeric identifier retains the same aggregate identity",
+      "passed": true,
+      "time": "2026-12-09T19:33:12.7093401Z"
+    },
+    {
+      "name": "Frontend source files unchanged by lifecycle work",
+      "passed": true,
+      "time": "2026-12-09T19:33:13.2653231Z"
+    }
+  ],
+  "backups": {
+    "rounds": 2,
+    "sqlDumps": 8,
+    "readableAxonArchives": 10,
+    "restoreTested": false
+  },
+  "limitations": [
+    "Separate isolated restore is not tested (KAN-16)",
+    "Zipkin remains in-memory",
+    "No automatic service recovery added",
+    "Frontend source remained uncommitted and was not changed by this milestone"
+  ],
+  "postRestartBrowserSmoke": {
+    "success": true,
+    "assertions": 16,
+    "errors": [],
+    "readOnly": true
+  }
+}

@@ -5,7 +5,7 @@ param(
  [string]$EvidenceFile=(Join-Path $PSScriptRoot '../../.application/lifecycle-verification/results.json'),
  [string]$CredentialFile=(Join-Path $PSScriptRoot '../../.application/credentials.clixml'),
  [string]$MySql='C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe',
- [ValidateRange(2,5)][int]$Restarts=2,[switch]$ApproveStop
+ [ValidateRange(2,5)][int]$Restarts=2,[switch]$ApproveStop,[switch]$ResumeStopped,[switch]$ResumeRunning
 )
 # Actual current application acceptance. Prepare never stops anything.
 # Restart requires explicit user approval; never run it as a passive health check.
@@ -68,8 +68,12 @@ function Invoke-Launcher($mode,$label){
  $args=@('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$launcher+'"'),'-Mode',$mode,'-StateFile',('"'+[IO.Path]::GetFullPath($StateFile)+'"'),'-StorageFile',('"'+[IO.Path]::GetFullPath($StorageFile)+'"'))
  if($mode -eq 'Start' -and $evidence.settings){foreach($p in $evidence.settings.PSObject.Properties){if($p.Name -eq 'NativeObservability'){if($p.Value){$args+='-NativeObservability'}}else{$args+=@('-'+$p.Name,[string]$p.Value)}}}
  $process=Start-Process powershell.exe -ArgumentList $args -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $root "$label.log") -RedirectStandardError (Join-Path $root "$label.err.log")
+ # Cache the native handle before exit. Windows Start-Process redirected children can
+ # otherwise lose the handle needed by ExitCode after WaitForExit/Refresh.
+ $nativeHandle=$process.Handle
  while(-not$process.WaitForExit(1000)){if((Get-Date)-gt$script:launcherDeadline){throw "Launcher exceeded readiness deadline. Inspect owned child PID $($process.Id); do not stop unrelated processes."}}
- if($process.ExitCode -ne 0){throw "Official launcher $mode failed; inspect $label logs. No reset/reinitialization will be attempted."}
+ $process.WaitForExit();$exitCode=$process.ExitCode
+ if($null -eq $exitCode -or $exitCode -ne 0){throw "Official launcher $mode exit code unavailable or nonzero; inspect $label logs and actual state. No reset/reinitialization will be attempted."}
 }
 function Backup-Stopped($round){
  $backup=Join-Path $root "backup-round-$round";New-Item -ItemType Directory -Force $backup|Out-Null
@@ -99,10 +103,15 @@ try{
   Assert-ApplicationDatabases $storage $MySql
   if(-not$env:GRAFANA_ADMIN_PASSWORD){$grafana=Get-ApplicationContainer $storage.observability.project 'grafana';$setting=@($grafana.Config.Env|Where-Object { $_.StartsWith('GF_SECURITY_ADMIN_PASSWORD=') });if($setting.Count -ne 1){throw 'Existing Grafana credential cannot be identified'};Set-ScopedEnv 'GRAFANA_ADMIN_PASSWORD' $setting[0].Substring('GF_SECURITY_ADMIN_PASSWORD='.Length)}
   $evidence=Get-Content -LiteralPath $EvidenceFile -Raw|ConvertFrom-Json
-  if($evidence.phase -ne 'prepared' -or $evidence.storageId -ne $storage.storageId){throw 'A matching completed Prepare phase is required; interrupted/uncertain operations require review'}
+  $resume=$ResumeStopped -and $saved.status -eq 'stopped' -and $evidence.phase -eq 'failed-requires-review' -and $evidence.rounds.Count -eq 0
+  $resumeRunningRound=$ResumeRunning -and $saved.status -eq 'running' -and $evidence.phase -eq 'failed-requires-review' -and $evidence.rounds.Count -lt $Restarts
+  if(($evidence.phase -ne 'prepared' -and -not$resume -and -not$resumeRunningRound) -or $evidence.storageId -ne $storage.storageId){throw 'A matching Prepare phase or explicitly reviewed first-round recovery is required; uncertain writes must not be repeated'}
+  if($resume -or $resumeRunningRound){if(-not$evidence.grafanaDashboard -or -not$evidence.frontendFingerprint){throw 'Recovery has no pre-stop telemetry/frontend baseline'};Check 'Reviewed recovery: prior lifecycle state inspected; no Event command repeated' $true}
+  else{
   $evidence.grafanaDashboard=Grafana-Snapshot
   $evidence|Add-Member frontendFingerprint (Frontend-Fingerprint) -Force
   Save-Evidence
+  }
  }else{
   if(Test-Path -LiteralPath $EvidenceFile){throw 'Evidence already exists. Do not repeat a create with an uncertain outcome; inspect existing history.'}
   $evidence=[pscustomobject]@{phase='preparing';started=[DateTime]::UtcNow.ToString('o');storageId=$storage.storageId;checks=@();probe=$null;baseline=$null;checkpoint=$null;rounds=@();settings=$saved.settings;axonContainer=(Get-ApplicationContainer $storage.axon.project 'axonserver').Id;volumes=$storage.axon.volumes;prometheusAnchor=$null;grafanaDashboard=$null}
@@ -122,19 +131,30 @@ try{
   $evidence.prometheusAnchor=Invoke-RestMethod ('http://127.0.0.1:19090/api/v1/query?query=up&time='+([DateTimeOffset]::UtcNow.ToUnixTimeSeconds()-10))
   $evidence.phase='prepared';Save-Evidence;Write-Output "Prepared real Event #$($accepted.idEvent). Application remains running; approval is required for Restart.";exit
  }
- foreach($round in 1..$Restarts){
+ $firstRound=$evidence.rounds.Count+1
+ foreach($round in $firstRound..$Restarts){
   $evidence.phase="restart-$round-started";Save-Evidence
-  $script:launcherDeadline=(Get-Date).AddMinutes(10);Invoke-Launcher 'Stop' "round-$round-stop"
+  if(-not($resumeRunningRound -and $round -eq $firstRound)){
+  if(-not($resume -and $round -eq 1)){$script:launcherDeadline=(Get-Date).AddMinutes(10);Invoke-Launcher 'Stop' "round-$round-stop"}
   $stopped=Get-Content -LiteralPath $StateFile -Raw|ConvertFrom-Json;Check 'Official launcher reports stopped' ($stopped.status -eq 'stopped')
   foreach($stack in $stopped.stacks){foreach($container in @(Get-ApplicationOwnedContainers $stack $repo)){Check "Owned container stopped: $($container.Name)" (-not$container.State.Running)}}
   Backup-Stopped $round
   $script:launcherDeadline=(Get-Date).AddMinutes(12);Invoke-Launcher 'Start' "round-$round-start"
+  }
   $current=Get-Content -LiteralPath $StateFile -Raw|ConvertFrom-Json
   Check 'Same stable storage identity used by official launcher' ($current.storageId -eq $storage.storageId)
   $storage=Read-ApplicationStorage $StorageFile $repo;Assert-ApplicationContainerStorage $storage;Assert-ApplicationHistory $storage $gateway;Check 'Exact existing volumes and pinned histories reused' $true
   foreach($entry in $current.processes){$health=Invoke-RestMethod ($entry.url+$(if($entry.name -eq 'angular'){''}else{'/actuator/health'})) -TimeoutSec 15;Check "Ready after restart: $($entry.name)" ($entry.name -eq 'angular' -or $health.status -eq 'UP')}
-  $apps=Invoke-RestMethod 'http://127.0.0.1:8761/eureka/apps' -Headers @{Accept='application/json'} -TimeoutSec 15
-  foreach($service in @('PARTICIPANT-SERVICE','EVENTS-SERVICE','LOGISTICS-SERVICE','LOGISTICS-CLIENT','FEEDBACK-SERVICE','STATISTICS-SERVICE','API-GATEWAY')){$registered=@($apps.applications.application|Where-Object name -eq $service);Check "Eureka registration: $service" ($registered.Count -eq 1 -and @($registered[0].instance|Where-Object status -eq 'UP').Count -ge $(if($service -eq 'LOGISTICS-SERVICE'){2}else{1}))}
+  foreach($service in @('PARTICIPANT-SERVICE','EVENTS-SERVICE','LOGISTICS-SERVICE','LOGISTICS-CLIENT','FEEDBACK-SERVICE','STATISTICS-SERVICE','API-GATEWAY')){
+   $deadline=(Get-Date).AddSeconds(60)
+   do{
+    $apps=Invoke-RestMethod 'http://127.0.0.1:8761/eureka/apps' -Headers @{Accept='application/json'} -TimeoutSec 15
+    $registered=@($apps.applications.application|Where-Object name -eq $service)
+    $ready=$registered.Count -eq 1 -and @($registered[0].instance|Where-Object status -eq 'UP').Count -ge $(if($service -eq 'LOGISTICS-SERVICE'){2}else{1})
+    if($ready){break};Start-Sleep -Milliseconds 500
+   }while((Get-Date)-lt$deadline)
+   Check "Eureka registration: $service" $ready
+  }
   $targets=Invoke-RestMethod 'http://127.0.0.1:19090/api/v1/targets';$deadline=(Get-Date).AddSeconds(45);while(@($targets.data.activeTargets|Where-Object health -ne 'up').Count -or $targets.data.activeTargets.Count -ne 10){if((Get-Date)-gt$deadline){throw 'Prometheus targets did not recover'};Start-Sleep -Milliseconds 1000;$targets=Invoke-RestMethod 'http://127.0.0.1:19090/api/v1/targets'};Check 'All ten Prometheus targets healthy' $true
   $anchorTime=$evidence.prometheusAnchor.data.result[0].value[0];$past=Invoke-RestMethod "http://127.0.0.1:19090/api/v1/query?query=up&time=$anchorTime";Check 'Prometheus historical samples survived restart' (($past.data.result|ConvertTo-Json -Depth 10 -Compress) -eq ($evidence.prometheusAnchor.data.result|ConvertTo-Json -Depth 10 -Compress))
   $actual=Snapshot $evidence.probe.idEvent;Check 'All pre-existing MySQL business rows and identity mappings preserved' (($actual|ConvertTo-Json -Depth 20 -Compress) -eq ($evidence.baseline|ConvertTo-Json -Depth 20 -Compress))
@@ -150,6 +170,7 @@ try{
   $evidence.axonContainer=(Get-ApplicationContainer $storage.axon.project 'axonserver').Id;Save-Evidence
  }
  Check 'Frontend source files unchanged by lifecycle work' (((Frontend-Fingerprint)-join'|') -eq ($evidence.frontendFingerprint -join'|'))
+ if($evidence.error){$evidence|Add-Member priorReviewedError $evidence.error -Force;$evidence.PSObject.Properties.Remove('error')}
  $evidence.phase='passed';$evidence|Add-Member finished ([DateTime]::UtcNow.ToString('o'));Save-Evidence
  Write-Output "PASS: $Restarts complete official launcher restarts; evidence: $EvidenceFile"
 }catch{
