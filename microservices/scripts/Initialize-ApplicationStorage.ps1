@@ -8,8 +8,10 @@ param(
 )
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'ApplicationStorage.ps1')
+. (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
+$gatewayHeaders=Get-GatewayBasicHeaders (Get-GatewayClientCredentials)
 $repo=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
-if($Mode -eq 'Validate'){$s=Read-ApplicationStorage $StorageFile $repo;Assert-ApplicationContainerStorage $s;Assert-ApplicationHistory $s $s.gateway;Write-Output "Validated existing storage $($s.storageId)";exit}
+if($Mode -eq 'Validate'){$s=Read-ApplicationStorage $StorageFile $repo;Assert-ApplicationContainerStorage $s;Assert-ApplicationHistory $s $s.gateway $gatewayHeaders;Write-Output "Validated existing storage $($s.storageId)";exit}
 if($Mode -eq 'Create'){
  if(-not$ConfirmNewEnvironment){throw 'Explicit -ConfirmNewEnvironment required. Existing installations must use Adopt.'}
  if(Test-Path -LiteralPath $StorageFile){throw 'Storage identity already exists; no replacement permitted'}
@@ -69,10 +71,10 @@ foreach($stack in $state.stacks){
  if($kind -eq 'axon'){
   $container=Get-ApplicationContainer $stack.project 'axonserver';$volumes=[ordered]@{}
   foreach($key in @('data','events','config','plugins','exts','log')){$volumes[$key]=Get-ApplicationVolume $container "/axonserver/$key"}
-  $status=Invoke-RestMethod "$($state.gateway)/api/v1/events/cqrs/status" -TimeoutSec 15
+  $status=Invoke-RestMethod "$($state.gateway)/api/v1/events/cqrs/status" -Headers $gatewayHeaders -TimeoutSec 15
   if(-not$status.axonConnected -or -not$status.projectionRunning -or $status.projectionError){throw 'Cannot adopt storage without a healthy connected Event projection'}
-  $anchors=@();$projectedEvents=Invoke-RestMethod "$($state.gateway)/api/v1/events/cqrs/queries" -TimeoutSec 15;foreach($event in $projectedEvents){
-   [object[]]$history=Invoke-RestMethod "$($state.gateway)/api/v1/events/cqrs/queries/$($event.idEvent)/history" -TimeoutSec 15
+  $anchors=@();$projectedEvents=Invoke-RestMethod "$($state.gateway)/api/v1/events/cqrs/queries" -Headers $gatewayHeaders -TimeoutSec 15;foreach($event in $projectedEvents){
+   [object[]]$history=Invoke-RestMethod "$($state.gateway)/api/v1/events/cqrs/queries/$($event.idEvent)/history" -Headers $gatewayHeaders -TimeoutSec 15
    if(-not$history.Count -or $history[0].sequence -ne 0){throw "Missing creation history for Event $($event.idEvent)"}
    $anchors+=@{idEvent=$event.idEvent;createdEventIdentifier=$history[0].eventIdentifier}
   }

@@ -1,11 +1,13 @@
 param([string]$GatewayUrl='http://127.0.0.1:18080',[string]$Manifest=(Join-Path $PSScriptRoot '../../target/application-demo-records.json'))
 $ErrorActionPreference='Stop'
 $GatewayUrl=$GatewayUrl.TrimEnd('/')
+. (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
+$gatewaySession=New-Object Microsoft.PowerShell.Commands.WebRequestSession
 # Record each successful API create immediately. Never delete or overwrite business data.
 if(Test-Path $Manifest){$state=Get-Content $Manifest -Raw|ConvertFrom-Json;if($state.gateway -ne $GatewayUrl){throw 'Manifest belongs to another Gateway; use a different -Manifest'}}else{$state=[pscustomobject]@{gateway=$GatewayUrl;records=@{}}}
 $records=@{};if($state.records){if($state.records -isnot [System.Collections.IDictionary]){$state.records.PSObject.Properties|ForEach-Object {$records[$_.Name]=$_.Value}}}
 function Save{$state.records=$records;$parent=Split-Path $Manifest;New-Item -ItemType Directory -Force $parent|Out-Null;$state|ConvertTo-Json -Depth 12|Set-Content $Manifest}
-function Api($method,$path,$body=$null){$requestOptions=@{Method=$method;Uri="$GatewayUrl$path";TimeoutSec=25};if($null -ne $body){$requestOptions.ContentType='application/json';$requestOptions.Body=$body|ConvertTo-Json -Depth 8 -Compress};Invoke-RestMethod @requestOptions}
+function Api($method,$path,$body=$null){$headers=Get-GatewayBasicHeaders (Get-GatewayClientCredentials);if($method -notin @('GET','HEAD','OPTIONS')){$session=Invoke-RestMethod "$GatewayUrl/auth/session" -Headers $headers -WebSession $gatewaySession;$headers['X-XSRF-TOKEN']=$session.csrfToken};$requestOptions=@{Method=$method;Uri="$GatewayUrl$path";TimeoutSec=25;Headers=$headers;WebSession=$gatewaySession};if($null -ne $body){$requestOptions.ContentType='application/json';$requestOptions.Body=$body|ConvertTo-Json -Depth 8 -Compress};Invoke-RestMethod @requestOptions}
 function Create-Tracked($key,$path,$body){
  if($records.ContainsKey($key)){
   if($records[$key].status -eq 'SUBMITTING'){throw "Uncertain previous create for $key; inspect records before retrying"}

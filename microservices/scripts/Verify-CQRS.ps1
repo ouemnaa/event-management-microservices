@@ -4,6 +4,8 @@ param(
 )
 # Creates a disposable LOCAL MySQL instance; never stops the installed MySQL service.
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
+New-TestGatewayCredentials
 Add-Type -AssemblyName System.Net.Http
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $run = Join-Path $repo ('target/cqrs-runtime-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
@@ -16,6 +18,7 @@ function Request([string]$url, [string]$method = 'GET', [string]$body = '') {
     $req = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::new($method), $url)
     if ($body) { $req.Content = [System.Net.Http.StringContent]::new($body, [Text.Encoding]::UTF8, 'application/json') }
     try {
+        Add-GatewayRequestAuthentication $req $http
         $res = $http.SendAsync($req).GetAwaiter().GetResult()
         try { return @{ Status = [int]$res.StatusCode; Body = $res.Content.ReadAsStringAsync().GetAwaiter().GetResult() } }
         finally { $res.Dispose() }

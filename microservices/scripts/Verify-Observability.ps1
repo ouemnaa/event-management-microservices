@@ -12,6 +12,8 @@ param(
 )
 # Creates a disposable LOCAL MySQL instance; never stops the installed MySQL service.
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
+New-TestGatewayCredentials
 Add-Type -AssemblyName System.Net.Http
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $run = Join-Path $repo ('target/observability-runtime-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
@@ -26,6 +28,7 @@ function Request([string]$url, [string]$method = 'GET', [string]$body = '',[stri
     if($url.StartsWith("http://127.0.0.1:$GrafanaPort/")){$token=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("demo-admin:$($env:GRAFANA_ADMIN_PASSWORD)"));$req.Headers.Authorization=[Net.Http.Headers.AuthenticationHeaderValue]::new('Basic',$token)}
     if ($body) { $req.Content = [System.Net.Http.StringContent]::new($body, [Text.Encoding]::UTF8, 'application/json') }
     try {
+        Add-GatewayRequestAuthentication $req $http
         $res = $http.SendAsync($req).GetAwaiter().GetResult()
         try { return @{ Status = [int]$res.StatusCode; Body = $res.Content.ReadAsStringAsync().GetAwaiter().GetResult() } }
         finally { $res.Dispose() }

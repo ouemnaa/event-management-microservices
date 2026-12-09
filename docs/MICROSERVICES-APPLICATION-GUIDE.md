@@ -1,5 +1,13 @@
 # Distributed application guide
 
+## Gateway sign-in and API documentation
+
+Business requests now require the locally configured Gateway operator account. Before first startup run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File microservices/scripts/Initialize-GatewayCredentials.ps1` (or `-Generate` for a random local account). The ignored Windows-encrypted bundle is reused by the launcher and verification scripts. To view a generated account privately, run `View-GatewayCredentials.ps1` locally; never paste credentials into logs or Git.
+
+Sign in at `http://127.0.0.1:4200`. Refreshing clears the browser's memory-only credentials. Central authenticated, read-only Swagger: `http://127.0.0.1:18080/swagger-ui/index.html`. API write clients need both Basic authentication and the CSRF token/cookie from `/auth/session`.
+
+See [Gateway security and Swagger guide](MICROSERVICES-GATEWAY-SECURITY.md) for setup, all service URLs, actual verification results, security boundary and HTTPS limitations. Earlier test counts below are historical milestone results.
+
 ## Architecture and scope
 
 The primary Angular application in `frontend/` uses same-origin `/api` requests. Its development proxy strips that prefix and sends requests exclusively to API Gateway. Versioned APIs keep their actual `/api/v1/...` paths; Logistics keeps `/logistics`. For example, browser `/api/api/v1/event-stats/summary` becomes Gateway `/api/v1/event-stats/summary`. No monolith process or fallback is used.

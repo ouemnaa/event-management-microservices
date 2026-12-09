@@ -4,6 +4,8 @@ param(
 )
 # Creates a disposable LOCAL MySQL instance; never stops the installed MySQL service.
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
+New-TestGatewayCredentials
 Add-Type -AssemblyName System.Net.Http
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $run = Join-Path $repo ('target/business-runtime-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
@@ -16,6 +18,7 @@ function Request([string]$url, [string]$method = 'GET', [string]$body = '') {
     $req = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::new($method), $url)
     if ($body) { $req.Content = [System.Net.Http.StringContent]::new($body, [Text.Encoding]::UTF8, 'application/json') }
     try {
+        Add-GatewayRequestAuthentication $req $http
         $res = $http.SendAsync($req).GetAwaiter().GetResult()
         try { return @{ Status = [int]$res.StatusCode; Body = $res.Content.ReadAsStringAsync().GetAwaiter().GetResult() } }
         finally { $res.Dispose() }
@@ -136,7 +139,7 @@ try{
  Rest-Limit;$r=Request 'http://127.0.0.1:8080/api/v1/feedback' 'POST' (FeedbackBody $done.idEvent $people[0].idPart 4);Check 'Duplicate feedback rejected' ($r.Status -eq 409) $r
  Rest-Limit
  $body=FeedbackBody $done.idEvent $people[1].idPart 3
- $requests=@();$tasks=@();foreach($i in 1..2){$q=[Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::Post,'http://127.0.0.1:8080/api/v1/feedback');$q.Content=[Net.Http.StringContent]::new($body,[Text.Encoding]::UTF8,'application/json');$requests+=$q;$tasks+=$http.SendAsync($q)}
+ $requests=@();$tasks=@();foreach($i in 1..2){$q=[Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::Post,'http://127.0.0.1:8080/api/v1/feedback');$q.Content=[Net.Http.StringContent]::new($body,[Text.Encoding]::UTF8,'application/json');Add-GatewayRequestAuthentication $q $http;$requests+=$q};foreach($q in $requests){$tasks+=$http.SendAsync($q)}
  $statuses=@();foreach($task in $tasks){$response=$task.GetAwaiter().GetResult();$statuses+=[int]$response.StatusCode;$response.Dispose()};foreach($q in $requests){$q.Dispose()}
  Check 'Concurrent feedback yields one 201 and one 409' ((($statuses|Sort-Object)-join ',') -eq '201,409') $statuses
  Rest-Limit;$r=Request "http://127.0.0.1:8080/api/v1/feedback/event/$($done.idEvent)/average";$average=$r.Body|ConvertFrom-Json;Check 'Average is 4 from exactly two feedbacks' ($r.Status -eq 200 -and $average.averageRating -eq 4 -and $average.totalFeedbacks -eq 2) $r

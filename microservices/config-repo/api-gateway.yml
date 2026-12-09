@@ -16,7 +16,15 @@ spring:
           httpclient:
             connect-timeout: 1000
             response-timeout: 20s
+          default-filters:
+            - RemoveRequestHeader=Authorization
+            - RemoveRequestHeader=Cookie
+            - RemoveRequestHeader=X-XSRF-TOKEN
           routes:
+            - id: swagger-assets
+              uri: lb://logistics-service
+              predicates:
+                - Path=/swagger-ui/**
             - id: logistics-api
               uri: lb://logistics-service
               predicates:
@@ -41,3 +49,39 @@ spring:
               uri: lb://statistics-service
               predicates:
                 - Path=/api/v1/event-stats,/api/v1/event-stats/**
+            - id: openapi-events
+              uri: lb://events-service
+              predicates:
+                - Path=/openapi/events
+              filters:
+                - SetPath=/v3/api-docs
+            - id: openapi-participants
+              uri: lb://participant-service
+              predicates:
+                - Path=/openapi/participants
+              filters:
+                - SetPath=/v3/api-docs
+            - id: openapi-logistics
+              uri: lb://logistics-service
+              predicates:
+                - Path=/openapi/logistics
+              filters:
+                - SetPath=/v3/api-docs
+            - id: openapi-feedback
+              uri: lb://feedback-service
+              predicates:
+                - Path=/openapi/feedback
+              filters:
+                - SetPath=/v3/api-docs
+            - id: openapi-statistics
+              uri: lb://statistics-service
+              predicates:
+                - Path=/openapi/statistics
+              filters:
+                - SetPath=/v3/api-docs
+            - id: openapi-consumer
+              uri: lb://logistics-client
+              predicates:
+                - Path=/openapi/consumer
+              filters:
+                - SetPath=/v3/api-docs

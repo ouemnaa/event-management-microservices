@@ -20,13 +20,14 @@ public class CqrsController {
  private final EventIdentityRepository identities;private final EventIdAllocator ids;
  public CqrsController(Configuration axon,AxonServerConnectionManager connections,EventIdentityRepository identities,EventIdAllocator ids){this.axon=axon;this.connections=connections;this.identities=identities;this.ids=ids;}
  public record Accepted(int idEvent,String aggregateId,String status,String queryUrl){}
- public record HistoryEntry(String eventIdentifier,long sequence,String timestamp,String type,Object payload){}
+ public record HistoryEntry(String eventIdentifier,long sequence,String timestamp,String type,@io.swagger.v3.oas.annotations.media.Schema(oneOf={EventCreatedEvent.class,EventUpdatedEvent.class}) Object payload){}
  @GetMapping("/status") public Map<String,Object> status(){
   var processor=axon.eventProcessingConfiguration().eventProcessor("event-read-model",org.axonframework.eventhandling.TrackingEventProcessor.class).orElseThrow();
   return Map.of("axonConnected",connections.isConnected(connections.getDefaultContext()),"projectionRunning",processor.isRunning(),"projectionError",processor.isError());
  }
  private void available(){if(!connections.isConnected(connections.getDefaultContext()))throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"Axon Server unavailable; command/history not attempted");}
  private EventIdentity identity(int id){return identities.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"CQRS identity not found; legacy records are not migrated"));}
+ @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode="202",description="COMMITTED_PROJECTION_PENDING",content=@io.swagger.v3.oas.annotations.media.Content(schema=@io.swagger.v3.oas.annotations.media.Schema(implementation=Accepted.class)))
  @PostMapping("/commands") public ResponseEntity<Accepted> create(@Valid @RequestBody EventWriteRequest r){
   EventAggregate.validate(r.description(),r.dateDebut(),r.dateFin(),r.cout());available();
   int id=ids.next();String aggregate=UUID.randomUUID().toString();
@@ -34,6 +35,7 @@ public class CqrsController {
   send(new CreateEventCommand(aggregate,id,r.description(),r.dateDebut(),r.dateFin(),r.cout()));
   return accepted(id,aggregate);
  }
+ @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode="202",description="COMMITTED_PROJECTION_PENDING",content=@io.swagger.v3.oas.annotations.media.Content(schema=@io.swagger.v3.oas.annotations.media.Schema(implementation=Accepted.class)))
  @PutMapping("/commands/{id}") public ResponseEntity<Accepted> update(@PathVariable("id") int id,@Valid @RequestBody EventWriteRequest r){
   EventAggregate.validate(r.description(),r.dateDebut(),r.dateFin(),r.cout());available();var identity=identity(id);
   send(new UpdateEventCommand(identity.aggregateId,r.description(),r.dateDebut(),r.dateFin(),r.cout()));return accepted(id,identity.aggregateId);
@@ -44,6 +46,7 @@ public class CqrsController {
   catch(RuntimeException e){throw failure(e,"Command failed or outcome uncertain; inspect history before retrying a write");}
  }
  @GetMapping("/queries") public List<EventResponse> list(){return await(axon.queryGateway().query(new ListEventsQuery(),ResponseTypes.multipleInstancesOf(EventResponse.class)));}
+ @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode="200",description="Projected Event",content=@io.swagger.v3.oas.annotations.media.Content(schema=@io.swagger.v3.oas.annotations.media.Schema(implementation=EventResponse.class)))
  @GetMapping("/queries/{id}") public ResponseEntity<?> get(@PathVariable("id") int id){
   identity(id);
   try{return ResponseEntity.ok(await(axon.queryGateway().query(new FindEventQuery(id),ResponseTypes.instanceOf(EventResponse.class))));}

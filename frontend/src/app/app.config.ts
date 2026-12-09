@@ -1,3 +1,4 @@
+import { gatewayAuthentication } from './core/gateway-auth.service';
 import {
   ApplicationConfig,
   EnvironmentProviders,
@@ -15,7 +16,7 @@ export function appConfig(apiBaseUrl = '/api'): ApplicationConfig {
   const providers: (Provider | EnvironmentProviders)[] = [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideHttpClient(withInterceptors([gatewayReadRetry])),
+    provideHttpClient(withInterceptors([gatewayAuthentication, gatewayReadRetry])),
     provideRouter(routes),
     { provide: API_BASE_URL, useValue: apiBaseUrl },
   ];

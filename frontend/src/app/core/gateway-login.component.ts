@@ -1,0 +1,13 @@
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { GatewayAuthService } from './gateway-auth.service';
+
+@Component({selector:'app-gateway-login',standalone:true,imports:[FormsModule],template:`
+<main class="login-page"><section class="login-card"><span class="login-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5 M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg></span><span class="login-eyebrow">EVENTRA WORKSPACE</span><h1>Welcome back.</h1><p>Sign in to manage your events, people and resources.</p>
+@if(auth.error()){<div class="login-error" role="alert">{{auth.error()}}</div>}
+<form #form="ngForm" (ngSubmit)="submit()"><label for="gateway-username">Username</label><input id="gateway-username" name="username" autocomplete="username" [(ngModel)]="username" required [disabled]="auth.busy()"/><label for="gateway-password">Password</label><input id="gateway-password" name="password" type="password" autocomplete="current-password" [(ngModel)]="password" required [disabled]="auth.busy()"/><button type="submit" [disabled]="form.invalid||auth.busy()">{{auth.busy()?'Signing in...':'Sign in'}}</button></form><small>Credentials stay in memory for this tab. Refreshing signs you out.</small></section></main>
+`,styles:[`:host{display:block}.login-page{min-height:100vh;display:grid;place-items:center;background:#f6f7fb;padding:25px}.login-card{width:410px;max-width:100%;background:white;border:1px solid #e7eaf1;border-radius:15px;padding:38px;box-shadow:0 12px 45px #101c3608}.login-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#4f46e5;color:white;margin-bottom:25px}.login-mark svg{width:25px;height:25px}.login-eyebrow{font-size:9px;letter-spacing:1.8px;color:#8b94aa;font-weight:650}h1{font-size:29px;color:#182641;margin:12px 0}p{font-size:13px;color:#7a859b;line-height:1.7}form{display:grid;gap:10px;margin:25px 0}label{font-size:12px;color:#41516b}input{width:100%;padding:12px;border:1px solid #dce1ec;border-radius:7px;margin-bottom:9px}button{width:100%;padding:13px;border-radius:7px;background:#4f46e5;color:white;border:0;margin-top:9px}small{display:block;font-size:10px;color:#8f99ad;line-height:1.6}.login-error{padding:12px;background:#fff3f4;color:#a23742;border:1px solid #f3dadd;border-radius:7px;font-size:12px}@media(max-width:450px){.login-card{padding:28px}}`]})
+export class GatewayLoginComponent {
+ readonly auth=inject(GatewayAuthService);username='';password='';
+ async submit(){const password=this.password;this.password='';await this.auth.signIn(this.username.trim(),password);}
+}

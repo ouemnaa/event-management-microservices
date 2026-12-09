@@ -13,6 +13,7 @@ $modules=@('config-server','eureka-server','participant-service','events-service
 $observability=Join-Path $repo 'microservices/infrastructure/observability'
 $axon=Join-Path $repo 'microservices/infrastructure/axon/compose.yml'
 . (Join-Path $PSScriptRoot 'ApplicationStorage.ps1')
+. (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
 function Read-State{if(Test-Path $StateFile){Get-Content $StateFile -Raw|ConvertFrom-Json}else{$null}}
 function Save-State{$parent=Split-Path $StateFile;New-Item -ItemType Directory -Force $parent|Out-Null;$state|ConvertTo-Json -Depth 8|Set-Content $StateFile}
 function Get-Owned($entry){$p=Get-Process -Id $entry.pid -ErrorAction SilentlyContinue;if($p -and $p.StartTime.ToUniversalTime().Ticks -eq [long]$entry.startTicks -and $p.Path -eq $entry.executable){return $p};return $null}
@@ -51,7 +52,18 @@ Get-Service MySQL80 -ErrorAction SilentlyContinue|Select-Object Name,Status|Form
 $ports=@(8888,8761,$GatewayPort,$FrontendPort,$LogisticsPort,$ReplicaPort,8083,8084,8085,8086,8087,19090,13000,19411)
 if(-not$WithoutAxon){$ports+=8024,8124}
 if(($ports|Select-Object -Unique).Count -ne $ports.Count){throw 'Configured ports must be distinct'}
-foreach($port in $ports){$listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,$port);try{$listener.Start()}catch{throw "Port $port is in use. Choose configurable frontend/Gateway/Logistics ports; do not terminate unrelated services."}finally{$listener.Stop()}}
+$ownedInfrastructurePorts=@()
+if($Mode -eq 'Start' -and $dockerAvailable -and (Test-Path -LiteralPath $StorageFile)){
+ # Recover an interrupted Start without stopping a correctly pinned live container.
+ $pinned=Read-ApplicationStorage $StorageFile $repo
+ Assert-ApplicationContainerStorage $pinned
+ foreach($stack in @($pinned.axon,$pinned.observability)|Where-Object {$_ -and $_.mode -eq 'docker'}){
+  foreach($container in @(Get-ApplicationOwnedContainers $stack $repo)|Where-Object {$_.State.Running}){
+   foreach($binding in $container.NetworkSettings.Ports.PSObject.Properties){foreach($hostBinding in @($binding.Value)){if($hostBinding.HostIp -eq '127.0.0.1'){$ownedInfrastructurePorts+=[int]$hostBinding.HostPort}}}
+  }
+ }
+}
+foreach($port in $ports){if($port -in $ownedInfrastructurePorts){continue};$listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,$port);try{$listener.Start()}catch{throw "Port $port is in use. Choose configurable frontend/Gateway/Logistics ports; do not terminate unrelated services."}finally{$listener.Stop()}}
 if($Mode -eq 'Preflight'){Write-Output 'Port preflight passed. Database credentials are validated at Start; existing MySQL is never stopped.';$global:LASTEXITCODE=0;exit}
 $existing=Read-State;if($existing -and @($existing.processes|Where-Object {Get-Owned $_}).Count){throw 'Application already owns running processes; use Status or Stop first'}
 if(-not$dockerAvailable -and (-not$NativeObservability -or -not$WithoutAxon)){throw 'Docker is unavailable. Full CQRS startup is blocked. Explicitly use -NativeObservability -WithoutAxon for partial startup; CQRS commands/demo seeding will remain unavailable.'}
@@ -59,6 +71,9 @@ foreach($module in $modules){if(-not(Test-Path (Join-Path $repo "microservices/$
 if(-not(Test-Path (Join-Path $repo 'frontend/node_modules/@angular/cli/bin/ng.js'))){throw 'Install frontend dependencies with Build first'}
 foreach($prefix in @('EVENTS','PARTICIPANTS','LOGISTICS','FEEDBACK')){if(-not[Environment]::GetEnvironmentVariable($prefix+'_DB_PASSWORD','Process')){throw "Set $($prefix)_DB_PASSWORD in the current terminal"}}
 if(-not$NativeObservability -and -not$env:GRAFANA_ADMIN_PASSWORD){throw 'Set GRAFANA_ADMIN_PASSWORD for Docker Grafana'}
+$gatewayCredentials=Get-GatewayClientCredentials
+$gatewayHeaders=Get-GatewayBasicHeaders $gatewayCredentials
+if(-not$gatewayCredentials.hash){throw 'Encoded Gateway password hash is required for startup'}
 $storage=Read-ApplicationStorage $StorageFile $repo
 foreach($binding in $storage.databases.PSObject.Properties){if($binding.Value.host -ne $DatabaseHost -or [int]$binding.Value.port -ne $DatabasePort){throw 'Launcher database host/port differs from the pinned projection environment'}}
 Assert-ApplicationDatabases $storage $MySql
@@ -74,9 +89,10 @@ function Start-Owned($name,$file,$arguments,$directory,$url){
  $p=Start-Process -FilePath $file -ArgumentList $arguments -WorkingDirectory $directory -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $run "$name.log") -RedirectStandardError (Join-Path $run "$name.err.log")
  $state.processes+=@{name=$name;pid=$p.Id;startTicks=[string]$p.StartTime.ToUniversalTime().Ticks;executable=(Get-Command $file -ErrorAction Stop).Source;url=$url;order=$state.processes.Count};Save-State
 }
-function Wait-Ready($url,[int]$seconds=120){$deadline=(Get-Date).AddSeconds($seconds);do{try{$r=Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 3;if($r.StatusCode -eq 200){return}}catch{};Start-Sleep -Milliseconds 500}while((Get-Date)-lt$deadline);throw "Readiness timed out: $url. Logs: $run"}
+function Wait-Ready($url,[int]$seconds=120){$deadline=(Get-Date).AddSeconds($seconds);do{try{$r=Invoke-WebRequest -UseBasicParsing -Uri $url -Headers $(if($url.StartsWith($state.gateway+'/') -or $url.StartsWith($state.frontend+'/api/')){$gatewayHeaders}else{@{}}) -TimeoutSec 3;if($r.StatusCode -eq 200){return}}catch{};Start-Sleep -Milliseconds 500}while((Get-Date)-lt$deadline);throw "Readiness timed out: $url. Logs: $run"}
 function Start-Java($module,$port,$label=$module){$args=@('-Xmx256m','-jar',(Join-Path $repo "microservices/$module/target/$module-0.0.1-SNAPSHOT.jar"),"--server.port=$port");if($module -eq 'events-service'){$args+='--spring.profiles.active=cqrs'};Start-Owned $label 'java' $args $repo "http://127.0.0.1:$port";Wait-Ready "http://127.0.0.1:$port/actuator/health"}
 try{
+ Set-Env 'GATEWAY_USERNAME' $gatewayCredentials.username;Set-Env 'GATEWAY_PASSWORD_HASH' $gatewayCredentials.hash
  foreach($entry in (Get-ApplicationStorageEnvironment $storage).GetEnumerator()){Set-Env $entry.Key $entry.Value}
  Set-Env 'CONFIG_SERVER_URL' 'http://127.0.0.1:8888';Set-Env 'EUREKA_URL' 'http://127.0.0.1:8761/eureka/';Set-Env 'ZIPKIN_ENDPOINT' 'http://127.0.0.1:19411/api/v2/spans';Set-Env 'AXON_SERVERS' $(if($WithoutAxon){'127.0.0.1:1'}else{"localhost:$($storage.axon.grpcPort)"});Set-Env 'SERVER_PORT' $null
  if(-not$WithoutAxon){Set-Env 'AXON_CONTEXT' $storage.axon.context;Set-Env 'AXON_HTTP_PORT' ([string]$storage.axon.httpPort);Set-Env 'AXON_GRPC_PORT' ([string]$storage.axon.grpcPort)}
@@ -112,8 +128,8 @@ try{
  Start-Java 'config-server' 8888;Wait-Ready 'http://127.0.0.1:8888/events-service/default';Start-Java 'eureka-server' 8761
  Start-Java 'participant-service' 8085;Start-Java 'events-service' 8084;Start-Java 'logistics-service' $LogisticsPort;Start-Java 'logistics-service' $ReplicaPort 'logistics-replica';Start-Java 'logistics-client' 8083;Start-Java 'feedback-service' 8086;Start-Java 'statistics-service' 8087;Start-Java 'api-gateway' $GatewayPort
  Wait-Ready "$($state.gateway)/api/v1/events";Wait-Ready "$($state.gateway)/api/v1/participants"
- if(-not$WithoutAxon){$deadline=(Get-Date).AddSeconds(60);do{$s=Invoke-RestMethod "$($state.gateway)/api/v1/events/cqrs/status";if($s.axonConnected){break};Start-Sleep -Milliseconds 500}while((Get-Date)-lt$deadline);if(-not$s.axonConnected){throw 'Axon application connection not ready'}}
- if(-not$WithoutAxon){Assert-ApplicationHistory $storage $state.gateway}
+ if(-not$WithoutAxon){$deadline=(Get-Date).AddSeconds(60);do{$s=Invoke-RestMethod "$($state.gateway)/api/v1/events/cqrs/status" -Headers $gatewayHeaders;if($s.axonConnected){break};Start-Sleep -Milliseconds 500}while((Get-Date)-lt$deadline);if(-not$s.axonConnected){throw 'Axon application connection not ready'}}
+ if(-not$WithoutAxon){Assert-ApplicationHistory $storage $state.gateway $gatewayHeaders}
  Assert-ApplicationContainerStorage $storage
  Set-Env 'GATEWAY_URL' $state.gateway
  $frontend=Join-Path $repo 'frontend';Start-Owned 'angular' 'node' @((Join-Path $frontend 'node_modules/@angular/cli/bin/ng.js'),'serve','--host=127.0.0.1',"--port=$FrontendPort",'--proxy-config=proxy.conf.cjs') $frontend $state.frontend

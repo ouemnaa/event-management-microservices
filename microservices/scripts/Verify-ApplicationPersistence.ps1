@@ -11,6 +11,9 @@ param(
 # Restart requires explicit user approval; never run it as a passive health check.
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'ApplicationStorage.ps1')
+. (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
+$gatewayHeaders=Get-GatewayBasicHeaders (Get-GatewayClientCredentials)
+$gatewayWebSession=New-Object Microsoft.PowerShell.Commands.WebRequestSession
 $repo=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $launcher=Join-Path $PSScriptRoot 'Start-Application.ps1'
 $root=Split-Path ([IO.Path]::GetFullPath($EvidenceFile));New-Item -ItemType Directory -Force $root|Out-Null
@@ -19,7 +22,8 @@ function Set-ScopedEnv($name,$value){if(-not$environment.ContainsKey($name)){$en
 function Save-Evidence{$evidence|ConvertTo-Json -Depth 30|Set-Content -LiteralPath $EvidenceFile -Encoding UTF8}
 function Check($name,$condition,$details=$null){$evidence.checks+=@{name=$name;passed=[bool]$condition;time=[DateTime]::UtcNow.ToString('o');evidence=$details};Save-Evidence;if(-not$condition){throw "FAILED: $name"};Write-Output "PASS: $name"}
 function Api($path,$method='GET',$body=$null){
- $options=@{Uri="$gateway$path";Method=$method;TimeoutSec=30}
+ $options=@{Uri="$gateway$path";Method=$method;TimeoutSec=30;Headers=$gatewayHeaders;WebSession=$gatewayWebSession}
+ if($method -notin @('GET','HEAD','OPTIONS')){$session=Invoke-RestMethod "$gateway/auth/session" -Headers $gatewayHeaders -WebSession $gatewayWebSession;$options.Headers=@{Authorization=$gatewayHeaders.Authorization;'X-XSRF-TOKEN'=$session.csrfToken}}
  if($null -ne $body){$options.ContentType='application/json';$options.Body=($body|ConvertTo-Json -Compress)}
  Invoke-RestMethod @options
 }
@@ -117,7 +121,7 @@ try{
   $evidence=[pscustomobject]@{phase='preparing';started=[DateTime]::UtcNow.ToString('o');storageId=$storage.storageId;checks=@();probe=$null;baseline=$null;checkpoint=$null;rounds=@();settings=$saved.settings;axonContainer=(Get-ApplicationContainer $storage.axon.project 'axonserver').Id;volumes=$storage.axon.volumes;prometheusAnchor=$null;grafanaDashboard=$null}
   if(-not$evidence.settings){$evidence.settings=[pscustomobject]@{GatewayPort=18080;FrontendPort=4200;LogisticsPort=18081;ReplicaPort=18082;DatabaseHost='127.0.0.1';DatabasePort=3306;NativeObservability=$false}}
   Save-Evidence
-  Assert-ApplicationHistory $storage $gateway;Check 'Existing pinned history available before any lifecycle change' $true
+  Assert-ApplicationHistory $storage $gateway $gatewayHeaders;Check 'Existing pinned history available before any lifecycle change' $true
   $initial=Snapshot 0;$initial|ConvertTo-Json -Depth 15|Set-Content (Join-Path $root 'existing-data-before-probe.json')
   $write=@{description=('LIFECYCLE-VERIFY-'+(Get-Date -Format yyyyMMdd-HHmmss));dateDebut='2027-06-01';dateFin='2027-06-02';cout=125.25}
   $accepted=Api '/api/v1/events/cqrs/commands' 'POST' $write;$evidence.probe=@{idEvent=$accepted.idEvent;aggregateId=$accepted.aggregateId;write=$write};Save-Evidence
@@ -143,7 +147,7 @@ try{
   }
   $current=Get-Content -LiteralPath $StateFile -Raw|ConvertFrom-Json
   Check 'Same stable storage identity used by official launcher' ($current.storageId -eq $storage.storageId)
-  $storage=Read-ApplicationStorage $StorageFile $repo;Assert-ApplicationContainerStorage $storage;Assert-ApplicationHistory $storage $gateway;Check 'Exact existing volumes and pinned histories reused' $true
+  $storage=Read-ApplicationStorage $StorageFile $repo;Assert-ApplicationContainerStorage $storage;Assert-ApplicationHistory $storage $gateway $gatewayHeaders;Check 'Exact existing volumes and pinned histories reused' $true
   foreach($entry in $current.processes){$health=Invoke-RestMethod ($entry.url+$(if($entry.name -eq 'angular'){''}else{'/actuator/health'})) -TimeoutSec 15;Check "Ready after restart: $($entry.name)" ($entry.name -eq 'angular' -or $health.status -eq 'UP')}
   foreach($service in @('PARTICIPANT-SERVICE','EVENTS-SERVICE','LOGISTICS-SERVICE','LOGISTICS-CLIENT','FEEDBACK-SERVICE','STATISTICS-SERVICE','API-GATEWAY')){
    $deadline=(Get-Date).AddSeconds(60)

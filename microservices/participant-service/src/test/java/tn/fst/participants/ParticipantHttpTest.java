@@ -32,4 +32,8 @@ class ParticipantHttpTest {
   assertThat(call("GET","/2147483647","").statusCode()).isEqualTo(404);
   assertThat(call("DELETE","/2147483647","").statusCode()).isEqualTo(404);
  }
+ @Test void openApiDescribesActualContracts()throws Exception{
+  var response=HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/v3/api-docs")).build(),HttpResponse.BodyHandlers.ofString());
+  assertThat(response.statusCode()).isEqualTo(200);assertThat(response.body()).contains("/api/v1/participants","ParticipantWriteRequest","tache","409","gatewayBasic");
+ }
 }

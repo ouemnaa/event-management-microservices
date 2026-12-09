@@ -1,0 +1,288 @@
+{
+  "started": "2026-12-09T20:13:18.783Z",
+  "finished": "2026-12-09T20:14:15.000Z",
+  "success": true,
+  "checks": [
+    {
+      "name": "Unauthenticated rejected: /api/v1/events",
+      "passed": true
+    },
+    {
+      "name": "Unauthenticated rejected: /api/v1/participants",
+      "passed": true
+    },
+    {
+      "name": "Unauthenticated rejected: /logistics",
+      "passed": true
+    },
+    {
+      "name": "Unauthenticated rejected: /api/v1/feedback/event/4",
+      "passed": true
+    },
+    {
+      "name": "Unauthenticated rejected: /api/v1/event-stats/summary",
+      "passed": true
+    },
+    {
+      "name": "Unauthenticated rejected: /instance",
+      "passed": true
+    },
+    {
+      "name": "Unauthenticated rejected: /client/instance",
+      "passed": true
+    },
+    {
+      "name": "Unauthenticated rejected: /openapi/events",
+      "passed": true
+    },
+    {
+      "name": "Invalid credentials rejected",
+      "passed": true
+    },
+    {
+      "name": "Authenticated writes require CSRF",
+      "passed": true
+    },
+    {
+      "name": "Authenticated session/token endpoint works",
+      "passed": true
+    },
+    {
+      "name": "Public infrastructure access: /actuator/health",
+      "passed": true
+    },
+    {
+      "name": "Public infrastructure access: /actuator/prometheus",
+      "passed": true
+    },
+    {
+      "name": "Authenticated OpenAPI contracts: events",
+      "passed": true,
+      "evidence": {
+        "paths": 19,
+        "schemas": 10
+      }
+    },
+    {
+      "name": "CQRS schemas and eventual-consistency responses documented",
+      "passed": true
+    },
+    {
+      "name": "Authenticated OpenAPI contracts: participants",
+      "passed": true,
+      "evidence": {
+        "paths": 3,
+        "schemas": 2
+      }
+    },
+    {
+      "name": "Authenticated OpenAPI contracts: logistics",
+      "passed": true,
+      "evidence": {
+        "paths": 7,
+        "schemas": 1
+      }
+    },
+    {
+      "name": "Authenticated OpenAPI contracts: feedback",
+      "passed": true,
+      "evidence": {
+        "paths": 6,
+        "schemas": 3
+      }
+    },
+    {
+      "name": "Authenticated OpenAPI contracts: statistics",
+      "passed": true,
+      "evidence": {
+        "paths": 5,
+        "schemas": 2
+      }
+    },
+    {
+      "name": "Authenticated OpenAPI contracts: consumer",
+      "passed": true,
+      "evidence": {
+        "paths": 2,
+        "schemas": 1
+      }
+    },
+    {
+      "name": "Central authenticated Swagger UI loads",
+      "passed": true
+    },
+    {
+      "name": "Frontend rejects invalid login",
+      "passed": true
+    },
+    {
+      "name": "Frontend authenticates and loads real dashboard",
+      "passed": true
+    },
+    {
+      "name": "Authenticated browser CQRS creation and projection",
+      "passed": true,
+      "evidence": {
+        "idEvent": 6
+      }
+    },
+    {
+      "name": "Authenticated browser CQRS update and history",
+      "passed": true
+    },
+    {
+      "name": "Authenticated Participant workflow",
+      "passed": true
+    },
+    {
+      "name": "Authenticated Logistics reservation workflow",
+      "passed": true
+    },
+    {
+      "name": "Authenticated registration and resource assignment",
+      "passed": true
+    },
+    {
+      "name": "Actual reserved cost unchanged by security",
+      "passed": true
+    },
+    {
+      "name": "Authenticated Feedback submission",
+      "passed": true
+    },
+    {
+      "name": "Real rating/count preserved",
+      "passed": true
+    },
+    {
+      "name": "Business conflict remains HTTP 409",
+      "passed": true
+    },
+    {
+      "name": "Authenticated dashboard matches actual Statistics",
+      "passed": true
+    },
+    {
+      "name": "Gateway distributes requests between real Logistics instances",
+      "passed": true,
+      "evidence": {
+        "instances": [
+          "logistics-service sur le port 18081",
+          "logistics-service sur le port 18082"
+        ]
+      }
+    },
+    {
+      "name": "Authenticated consumer RateLimiter remains active",
+      "passed": true,
+      "evidence": {
+        "statuses": [
+          200,
+          200,
+          200,
+          429,
+          200,
+          200,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429
+        ]
+      }
+    },
+    {
+      "name": "Consumer recovers after rate window",
+      "passed": true
+    },
+    {
+      "name": "All pre-existing Event histories preserved",
+      "passed": true,
+      "evidence": {
+        "ids": [
+          2,
+          5,
+          1,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "name": "Frontend sign-out clears authenticated workspace",
+      "passed": true
+    },
+    {
+      "name": "No browser exceptions",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Browser business requests remain same-origin Gateway calls",
+      "passed": true,
+      "evidence": {
+        "requests": 96
+      }
+    }
+  ],
+  "created": {
+    "events": [
+      6
+    ],
+    "participants": [
+      10
+    ],
+    "resources": [
+      9
+    ],
+    "feedback": [
+      9
+    ]
+  },
+  "cleanup": [
+    {
+      "name": "test Feedback",
+      "passed": true
+    },
+    {
+      "name": "test registration",
+      "passed": true
+    },
+    {
+      "name": "test association",
+      "passed": true
+    },
+    {
+      "name": "test resource archival",
+      "passed": true
+    },
+    {
+      "name": "test Participant archival",
+      "passed": true
+    }
+  ],
+  "prefix": "SECURITY-VERIFY-1796847199188",
+  "backendTests": 82,
+  "frontendTests": 51,
+  "storageGuardAssertions": 24,
+  "productionBuild": "passed, 465.97 kB",
+  "prometheus": {
+    "port": 19090,
+    "up": 10,
+    "total": 10
+  },
+  "javaListenAddress": "127.0.0.1 (all ten listeners verified)",
+  "storageValidation": "passed, existing pinned storage reused",
+  "limitations": [
+    "No deliberate service stop or five-fault live rerun in this milestone.",
+    "Direct services are trusted loopback, unauthenticated. HTTPS required outside local demonstration.",
+    "Central Swagger is read-only; use authenticated CSRF-aware clients for writes.",
+    "Immutable identifiable CQRS test Events 5 and 6 remain; supported test associations/feedback cleaned and test people/resources archived."
+  ],
+  "correctedAttempts": [
+    "Initial Swagger runner locator matched two elements; narrowed to first.",
+    "Browser navigation raced Angular bootstrap/login detection; waits for login or shell before continuing.",
+    "Initial Start wrapper treated normal Docker stderr as failure; safe resume reused pinned containers without another Stop."
+  ]
+}

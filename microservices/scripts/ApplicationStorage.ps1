@@ -66,16 +66,16 @@ function Get-ApplicationOwnedContainers([object]$Stack,[string]$Repository) {
   $container
  }
 }
-function Assert-ApplicationHistory([object]$Storage,[string]$Gateway) {
+function Assert-ApplicationHistory([object]$Storage,[string]$Gateway,[hashtable]$Headers=@{}) {
  if(-not$Storage.axon){return}
  foreach($anchor in $Storage.axon.anchors){
-  [object[]]$history=Invoke-RestMethod "$Gateway/api/v1/events/cqrs/queries/$($anchor.idEvent)/history" -TimeoutSec 15
+  [object[]]$history=Invoke-RestMethod "$Gateway/api/v1/events/cqrs/queries/$($anchor.idEvent)/history" -Headers $Headers -TimeoutSec 15
   if(-not@($history|Where-Object {$_.eventIdentifier -eq $anchor.createdEventIdentifier -and $_.sequence -eq 0}).Count){throw "Event store does not contain pinned history for Event $($anchor.idEvent). Refusing startup."}
  }
  # Also cover CQRS records created after adoption (including initially empty installations).
- $projected=Invoke-RestMethod "$Gateway/api/v1/events/cqrs/queries" -TimeoutSec 15
+ $projected=Invoke-RestMethod "$Gateway/api/v1/events/cqrs/queries" -Headers $Headers -TimeoutSec 15
  foreach($event in $projected){
-  [object[]]$history=Invoke-RestMethod "$Gateway/api/v1/events/cqrs/queries/$($event.idEvent)/history" -TimeoutSec 15
+  [object[]]$history=Invoke-RestMethod "$Gateway/api/v1/events/cqrs/queries/$($event.idEvent)/history" -Headers $Headers -TimeoutSec 15
   if(-not$history.Count -or $history[0].sequence -ne 0){throw "Projected Event $($event.idEvent) has no matching persisted creation stream"}
   $last=$history[-1].payload
   if($last.description -ne $event.description -or [decimal]$last.cout -ne [decimal]$event.cout -or $last.dateDebut -ne $event.dateDebut -or $last.dateFin -ne $event.dateFin){throw "Projection and event store disagree for Event $($event.idEvent); startup refused"}
