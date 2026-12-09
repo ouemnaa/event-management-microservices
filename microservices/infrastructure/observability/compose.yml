@@ -1,6 +1,7 @@
 services:
   prometheus:
     image: prom/prometheus:v3.5.0
+    restart: "on-failure:3"
     command: ['--config.file=/etc/prometheus/prometheus.yml', '--storage.tsdb.path=/prometheus', '--storage.tsdb.retention.time=7d']
     ports: ['127.0.0.1:${PROMETHEUS_PORT:-19090}:9090']
     extra_hosts: ['host.docker.internal:host-gateway']
@@ -15,6 +16,7 @@ services:
       retries: 30
   grafana:
     image: grafana/grafana:12.3.0
+    restart: "on-failure:3"
     ports: ['127.0.0.1:${GRAFANA_PORT:-13000}:3000']
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-demo-admin}
@@ -36,6 +38,7 @@ services:
       retries: 30
   zipkin:
     image: openzipkin/zipkin:3.5.1
+    restart: "on-failure:3"
     ports: ['127.0.0.1:${ZIPKIN_PORT:-19411}:9411']
     environment:
       JAVA_OPTS: -Xms64m -Xmx256m

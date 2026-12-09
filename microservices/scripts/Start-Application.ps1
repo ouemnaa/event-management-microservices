@@ -14,22 +14,27 @@ $observability=Join-Path $repo 'microservices/infrastructure/observability'
 $axon=Join-Path $repo 'microservices/infrastructure/axon/compose.yml'
 . (Join-Path $PSScriptRoot 'ApplicationStorage.ps1')
 . (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
-function Read-State{if(Test-Path $StateFile){Get-Content $StateFile -Raw|ConvertFrom-Json}else{$null}}
-function Save-State{$parent=Split-Path $StateFile;New-Item -ItemType Directory -Force $parent|Out-Null;$state|ConvertTo-Json -Depth 8|Set-Content $StateFile}
+. (Join-Path $PSScriptRoot 'ApplicationRecovery.ps1')
+function Read-State{if(Test-Path $StateFile){Read-RecoveryState $StateFile}else{$null}}
+function Save-State{$parent=Split-Path $StateFile;New-Item -ItemType Directory -Force $parent|Out-Null;Write-RecoveryState $StateFile $state}
 function Get-Owned($entry){$p=Get-Process -Id $entry.pid -ErrorAction SilentlyContinue;if($p -and $p.StartTime.ToUniversalTime().Ticks -eq [long]$entry.startTicks -and $p.Path -eq $entry.executable){return $p};return $null}
 function Stop-State($saved){
  # Validate the complete container stop plan before stopping any application process.
  $containers=@(foreach($stack in @($saved.stacks)){Get-ApplicationOwnedContainers $stack $repo})
+ # Disable first, then reload the state under the same lock used for spawn/publication.
+ if(Test-Path -LiteralPath $StateFile){Disable-ApplicationRecovery $StateFile;$saved=Read-State}
+ if($saved.recovery -and $saved.recovery.monitor){$monitor=Get-RecoveryOwned $saved.recovery.monitor;if($monitor){if(-not$monitor.WaitForExit(15000)){Stop-Process -Id $monitor.Id -Force;$null=$monitor.WaitForExit(5000)}}}
  foreach($entry in @($saved.processes)|Sort-Object order -Descending){$p=Get-Owned $entry;if($p){Stop-Process -Id $p.Id -Force;$null=$p.WaitForExit(10000)}}
  foreach($container in $containers){& docker stop --timeout 30 $container.Id;if($LASTEXITCODE -ne 0){throw "Could not stop owned container $($container.Name)"}}
 }
-if($Mode -eq 'Stop'){$saved=Read-State;if($saved){Stop-State $saved;$saved.status='stopped';$saved|ConvertTo-Json -Depth 8|Set-Content $StateFile};Write-Output 'Stopped only matching launcher-owned processes and projects; all data/volumes retained.';$global:LASTEXITCODE=0;exit}
+if($Mode -eq 'Stop'){$saved=Read-State;if($saved){Stop-State $saved;$saved=Read-State;$saved.status='stopped';Write-RecoveryState $StateFile $saved};Write-Output 'Stopped only matching launcher-owned processes and projects; all data/volumes retained.';$global:LASTEXITCODE=0;exit}
 if($Mode -eq 'Status'){
  $saved=Read-State
  if(-not$saved){Write-Output 'No launcher state.';$global:LASTEXITCODE=0;exit}
- $rows=foreach($entry in $saved.processes){[pscustomobject]@{Name=$entry.name;PID=$entry.pid;Running=[bool](Get-Owned $entry);URL=$entry.url}}
+ $rows=foreach($entry in $saved.processes){[pscustomobject]@{Name=$entry.name;PID=$entry.pid;Running=[bool](Get-Owned $entry);URL=$entry.url;Recovery=$entry.recoveryState;Attempts=$entry.recoveryAttempts}}
  $rows|Format-Table -AutoSize|Out-String|Write-Output
  Write-Output "Launch mode: $($saved.status); logs: $($saved.run)"
+ if($saved.recovery){Write-Output "Recovery: $($saved.recovery.status); enabled: $($saved.recovery.enabled); monitor alive: $([bool](Get-RecoveryOwned $saved.recovery.monitor)); heartbeat: $($saved.recovery.heartbeatUtc); log: $($saved.run)/recovery.jsonl"}
  $global:LASTEXITCODE=0;exit
 }
 if($Mode -eq 'DemoData'){$saved=Read-State;$url=if($saved){$saved.gateway}else{"http://127.0.0.1:$GatewayPort"};& (Join-Path $PSScriptRoot 'Initialize-DemoData.ps1') -GatewayUrl $url;exit}
@@ -82,12 +87,14 @@ if(-not$WithoutAxon -and -not$storage.axon){throw 'This storage manifest has no 
 if(-not$WithoutAxon -and $env:AXON_CONTEXT -and $env:AXON_CONTEXT -ne $storage.axon.context){throw 'AXON_CONTEXT conflicts with pinned storage'}
 if($InitializeDatabases){& (Join-Path $PSScriptRoot 'Initialize-BusinessDatabases.ps1') -MySql $MySql -DatabaseHost $DatabaseHost -DatabasePort $DatabasePort -IncludeFeedback}
 $run=Join-Path $repo ('target/application-'+(Get-Date -Format yyyyMMdd-HHmmss));New-Item -ItemType Directory -Force $run|Out-Null
-$state=[pscustomobject]@{status='starting';run=$run;gateway="http://127.0.0.1:$GatewayPort";frontend="http://127.0.0.1:$FrontendPort";processes=@();stacks=@();withoutAxon=[bool]$WithoutAxon;storageId=$storage.storageId;storageFile=[IO.Path]::GetFullPath($StorageFile);settings=@{GatewayPort=$GatewayPort;FrontendPort=$FrontendPort;LogisticsPort=$LogisticsPort;ReplicaPort=$ReplicaPort;DatabaseHost=$DatabaseHost;DatabasePort=$DatabasePort;NativeObservability=[bool]$NativeObservability}};Save-State
+$state=[pscustomobject]@{status='starting';run=$run;gateway="http://127.0.0.1:$GatewayPort";frontend="http://127.0.0.1:$FrontendPort";processes=@();stacks=@();recovery=@{enabled=$false;status='startup';monitor=$null;heartbeatUtc=$null;maxAttempts=3;pollSeconds=2};withoutAxon=[bool]$WithoutAxon;storageId=$storage.storageId;storageFile=[IO.Path]::GetFullPath($StorageFile);settings=@{GatewayPort=$GatewayPort;FrontendPort=$FrontendPort;LogisticsPort=$LogisticsPort;ReplicaPort=$ReplicaPort;DatabaseHost=$DatabaseHost;DatabasePort=$DatabasePort;NativeObservability=[bool]$NativeObservability}};Save-State
 $environment=@{}
 function Set-Env($name,$value){if(-not$environment.ContainsKey($name)){$environment[$name]=[Environment]::GetEnvironmentVariable($name,'Process')};[Environment]::SetEnvironmentVariable($name,$value,'Process')}
 function Start-Owned($name,$file,$arguments,$directory,$url){
  $p=Start-Process -FilePath $file -ArgumentList $arguments -WorkingDirectory $directory -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $run "$name.log") -RedirectStandardError (Join-Path $run "$name.err.log")
- $state.processes+=@{name=$name;pid=$p.Id;startTicks=[string]$p.StartTime.ToUniversalTime().Ticks;executable=(Get-Command $file -ErrorAction Stop).Source;url=$url;order=$state.processes.Count};Save-State
+ $entry=@{name=$name;pid=$p.Id;startTicks=[string]$p.StartTime.ToUniversalTime().Ticks;executable=(Get-Command $file -ErrorAction Stop).Source;url=$url;order=$state.processes.Count;recoverable=($name -in $modules -or $name -eq 'logistics-replica');recoveryAttempts=0;recoveryState='ready';detectedUtc=$null;restartedUtc=$null;readyUtc=$null;nextAttemptUtc=$null;lastProbeUtc=$null;launchFile=$null}
+ $state.processes+=$entry;Save-State
+ if($entry.recoverable){$entry.launchFile=Save-RecoveryLaunch $entry $file $arguments $directory $run $repo;Save-State}
 }
 function Wait-Ready($url,[int]$seconds=120){$deadline=(Get-Date).AddSeconds($seconds);do{try{$r=Invoke-WebRequest -UseBasicParsing -Uri $url -Headers $(if($url.StartsWith($state.gateway+'/') -or $url.StartsWith($state.frontend+'/api/')){$gatewayHeaders}else{@{}}) -TimeoutSec 3;if($r.StatusCode -eq 200){return}}catch{};Start-Sleep -Milliseconds 500}while((Get-Date)-lt$deadline);throw "Readiness timed out: $url. Logs: $run"}
 function Start-Java($module,$port,$label=$module){$args=@('-Xmx256m','-jar',(Join-Path $repo "microservices/$module/target/$module-0.0.1-SNAPSHOT.jar"),"--server.port=$port");if($module -eq 'events-service'){$args+='--spring.profiles.active=cqrs'};Start-Owned $label 'java' $args $repo "http://127.0.0.1:$port";Wait-Ready "http://127.0.0.1:$port/actuator/health"}
@@ -135,7 +142,13 @@ try{
  $frontend=Join-Path $repo 'frontend';Start-Owned 'angular' 'node' @((Join-Path $frontend 'node_modules/@angular/cli/bin/ng.js'),'serve','--host=127.0.0.1',"--port=$FrontendPort",'--proxy-config=proxy.conf.cjs') $frontend $state.frontend
  Wait-Ready $state.frontend 180;Wait-Ready "$($state.frontend)/api/api/v1/events"
  $state.status=if($WithoutAxon){'running-partial-without-Axon'}else{'running'};Save-State
- Write-Output "Application: $($state.frontend); Gateway: $($state.gateway); logs: $run"
+ # Activate only after startup, history and storage validation succeeded.
+ Invoke-RecoveryLock $StateFile {
+  $state.recovery.enabled=$true;$state.recovery.status='starting-monitor';Save-State
+  $watcher=Start-Process powershell.exe -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+(Join-Path $PSScriptRoot 'Watch-Application.ps1')+'"'),'-StateFile',('"'+[IO.Path]::GetFullPath($StateFile)+'"'),'-Run',('"'+$run+'"')) -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $run 'recovery-monitor.log') -RedirectStandardError (Join-Path $run 'recovery-monitor.err.log')
+  $state.recovery.monitor=@{pid=$watcher.Id;startTicks=[string]$watcher.StartTime.ToUniversalTime().Ticks;executable=(Get-Command powershell.exe).Source};Save-State
+ }
+ Write-Output "Application: $($state.frontend); Gateway: $($state.gateway); logs: $run; recovery enabled (3 attempts/process/run)"
  if($WithoutAxon){Write-Warning 'CQRS commands/history and full demo seeding are unavailable. No monolith or CRUD fallback is enabled.'}
 }catch{$state.status='failed';Save-State;Stop-State $state;throw}finally{foreach($key in $environment.Keys){[Environment]::SetEnvironmentVariable($key,$environment[$key],'Process')}}
 

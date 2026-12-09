@@ -1,6 +1,7 @@
 services:
   axonserver:
     image: axoniq/axonserver:2025.2.1
+    restart: "on-failure:3"
     environment:
       AXONIQ_AXONSERVER_STANDALONE: 'true'
       AXONIQ_AXONSERVER_NAME: events-axon

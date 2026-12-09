@@ -1,0 +1,1336 @@
+{
+  "status": "verified",
+  "isolatedRecoveryChecks": [
+    {
+      "name": "Disabled never restarts a missing process",
+      "passed": true
+    },
+    {
+      "name": "Alive process is observed, not killed",
+      "passed": true
+    },
+    {
+      "name": "Missing process can restart",
+      "passed": true
+    },
+    {
+      "name": "Future backoff prevents restart",
+      "passed": true
+    },
+    {
+      "name": "Attempt budget is terminal even after delay",
+      "passed": true
+    },
+    {
+      "name": "Backoff grows and caps",
+      "passed": true
+    },
+    {
+      "name": "Launch record encrypted with Windows DPAPI",
+      "passed": true
+    },
+    {
+      "name": "Valid owned PID matches",
+      "passed": true
+    },
+    {
+      "name": "PID reuse/start mismatch refused",
+      "passed": true
+    },
+    {
+      "name": "Executable mismatch refused",
+      "passed": true
+    },
+    {
+      "name": "Encrypted configuration round trips exactly",
+      "passed": true
+    },
+    {
+      "name": "Live unhealthy process is not killed or restarted",
+      "passed": true
+    },
+    {
+      "name": "Health recovery clears degraded state without restart",
+      "passed": true
+    },
+    {
+      "name": "Actual disposable process automatically recovers, attempt 1",
+      "passed": true
+    },
+    {
+      "name": "Actual disposable process automatically recovers, attempt 2",
+      "passed": true
+    },
+    {
+      "name": "Actual disposable process automatically recovers, attempt 3",
+      "passed": true
+    },
+    {
+      "name": "Fourth crash remains exhausted without infinite restarts",
+      "passed": true
+    },
+    {
+      "name": "Intentional Stop disables monitor before terminating children",
+      "passed": true
+    },
+    {
+      "name": "Atomic state leaves no temporary files",
+      "passed": true
+    }
+  ],
+  "storageGuardAssertions": 24,
+  "realDatabaseReadOnlyProxyProbe": {
+    "success": true,
+    "samePool": true,
+    "sameDatabase": true,
+    "readOnly": true,
+    "reconnectMilliseconds": 29
+  },
+  "liveEvidence": "To be recorded after the intentional Stop and final application checks.",
+  "liveAcceptance": {
+    "started": "2026-12-09T20:37:35.0899555Z",
+    "phase": "verified",
+    "storageId": "bfd8ef52-a089-4f77-b3db-9adf89e10341",
+    "checks": [
+      {
+        "time": "2026-12-09T20:37:35.3625817Z",
+        "details": null,
+        "name": "Baseline owned healthy: config-server",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:37:35.3955817Z",
+        "details": null,
+        "name": "Baseline owned healthy: eureka-server",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:37:35.4147154Z",
+        "details": null,
+        "name": "Baseline owned healthy: participant-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:37:35.4398706Z",
+        "details": null,
+        "name": "Baseline owned healthy: events-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:37:35.4724728Z",
+        "details": null,
+        "name": "Baseline owned healthy: logistics-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:37:35.5081763Z",
+        "details": null,
+        "name": "Baseline owned healthy: logistics-replica",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:37:35.5302654Z",
+        "details": null,
+        "name": "Baseline owned healthy: logistics-client",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:37:35.5597907Z",
+        "details": null,
+        "name": "Baseline owned healthy: feedback-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:37:35.5811834Z",
+        "details": null,
+        "name": "Baseline owned healthy: statistics-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:37:35.6524908Z",
+        "details": null,
+        "name": "Baseline owned healthy: api-gateway",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:37:43.6925377Z",
+        "details": null,
+        "name": "Baseline actual CQRS connection ready",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:40:59.6403603Z",
+        "details": null,
+        "name": "Required database/Gateway credentials and pinned storage verified before Stop",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:44.7305036Z",
+        "details": null,
+        "name": "Official launcher activates owned supervisor",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:53.0698748Z",
+        "details": null,
+        "name": "Existing events unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:53.0746962Z",
+        "details": null,
+        "name": "Existing participants unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:53.0908811Z",
+        "details": null,
+        "name": "Existing logistics unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:53.1089299Z",
+        "details": null,
+        "name": "Axon history preserved: Event 3",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:53.1189492Z",
+        "details": null,
+        "name": "Axon history preserved: Event 2",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:53.1355988Z",
+        "details": null,
+        "name": "Axon history preserved: Event 1",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:53.1497516Z",
+        "details": null,
+        "name": "Axon history preserved: Event 4",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:53.1806680Z",
+        "details": null,
+        "name": "Axon history preserved: Event 6",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:53.2087280Z",
+        "details": null,
+        "name": "Axon history preserved: Event 5",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:44:53.2442424Z",
+        "details": null,
+        "name": "All original Event histories still present",
+        "passed": false
+      },
+      {
+        "time": "2026-12-09T20:48:14.9852025Z",
+        "details": null,
+        "name": "Existing activated supervisor is healthy",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:48:23.0280746Z",
+        "details": null,
+        "name": "Existing events unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:48:23.0330796Z",
+        "details": null,
+        "name": "Existing participants unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:48:23.0475948Z",
+        "details": null,
+        "name": "Existing logistics unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:48:23.0664579Z",
+        "details": null,
+        "name": "Axon history preserved: Event 3",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:48:23.0759773Z",
+        "details": null,
+        "name": "Axon history preserved: Event 2",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:48:23.0887995Z",
+        "details": null,
+        "name": "Axon history preserved: Event 1",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:48:23.1187478Z",
+        "details": null,
+        "name": "Axon history preserved: Event 4",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:48:23.1522492Z",
+        "details": null,
+        "name": "Axon history preserved: Event 6",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:48:23.1845510Z",
+        "details": null,
+        "name": "Axon history preserved: Event 5",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:48:23.2276904Z",
+        "details": null,
+        "name": "All original Event histories still present",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:11.8886618Z",
+        "details": null,
+        "name": "Automatic recovery and Eureka readiness: events-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:11.9359737Z",
+        "details": null,
+        "name": "Dependent outage is explicit, never fabricated statistics",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:12.1218603Z",
+        "details": null,
+        "name": "Dependent statistics recover",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:35.8808960Z",
+        "details": null,
+        "name": "Automatic recovery and Eureka readiness: logistics-replica",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:35.9315504Z",
+        "details": null,
+        "name": "Surviving Logistics instance continues serving requests",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:41.2957482Z",
+        "details": [
+          "logistics-service sur le port 18082",
+          "logistics-service sur le port 18081"
+        ],
+        "name": "Load balancing restored between two real instances",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:49.2834396Z",
+        "details": null,
+        "name": "Existing events unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:49.2894378Z",
+        "details": null,
+        "name": "Existing participants unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:49.3146031Z",
+        "details": null,
+        "name": "Existing logistics unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:49.3552526Z",
+        "details": null,
+        "name": "Axon history preserved: Event 3",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:49.3691597Z",
+        "details": null,
+        "name": "Axon history preserved: Event 2",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:49.4001726Z",
+        "details": null,
+        "name": "Axon history preserved: Event 1",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:49.4373517Z",
+        "details": null,
+        "name": "Axon history preserved: Event 4",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:49.4678375Z",
+        "details": null,
+        "name": "Axon history preserved: Event 6",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:49.5004801Z",
+        "details": null,
+        "name": "Axon history preserved: Event 5",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:49:49.5477451Z",
+        "details": null,
+        "name": "All original Event histories still present",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:50:08.0248203Z",
+        "details": null,
+        "name": "Required database/Gateway credentials and pinned storage verified before Stop",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:50:54.6350790Z",
+        "details": null,
+        "name": "Official Stop leaves recovery disabled and no owned processes respawned",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:29.9143985Z",
+        "details": null,
+        "name": "Existing events unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:29.9214059Z",
+        "details": null,
+        "name": "Existing participants unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:29.9462884Z",
+        "details": null,
+        "name": "Existing logistics unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:29.9662896Z",
+        "details": null,
+        "name": "Axon history preserved: Event 3",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:29.9934664Z",
+        "details": null,
+        "name": "Axon history preserved: Event 2",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:30.0274813Z",
+        "details": null,
+        "name": "Axon history preserved: Event 1",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:30.0645963Z",
+        "details": null,
+        "name": "Axon history preserved: Event 4",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:30.0964532Z",
+        "details": null,
+        "name": "Axon history preserved: Event 6",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:30.1297865Z",
+        "details": null,
+        "name": "Axon history preserved: Event 5",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:30.1667921Z",
+        "details": null,
+        "name": "All original Event histories still present",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:53.7391162Z",
+        "details": null,
+        "name": "Existing events unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:53.7586256Z",
+        "details": null,
+        "name": "Existing participants unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:53.7713399Z",
+        "details": null,
+        "name": "Existing logistics unchanged",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:53.8170629Z",
+        "details": null,
+        "name": "Axon history preserved: Event 3",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:53.8425276Z",
+        "details": null,
+        "name": "Axon history preserved: Event 2",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:53.8740564Z",
+        "details": null,
+        "name": "Axon history preserved: Event 1",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:53.9081112Z",
+        "details": null,
+        "name": "Axon history preserved: Event 4",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:53.9443791Z",
+        "details": null,
+        "name": "Axon history preserved: Event 6",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:53.9784717Z",
+        "details": null,
+        "name": "Axon history preserved: Event 5",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.0504473Z",
+        "details": null,
+        "name": "All original Event histories still present",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.1571427Z",
+        "details": null,
+        "name": "Final health/Eureka: config-server",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.1773775Z",
+        "details": null,
+        "name": "Final health/Eureka: eureka-server",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.2243803Z",
+        "details": null,
+        "name": "Final health/Eureka: participant-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.2442265Z",
+        "details": null,
+        "name": "Final health/Eureka: events-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.2780004Z",
+        "details": null,
+        "name": "Final health/Eureka: logistics-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.2994627Z",
+        "details": null,
+        "name": "Final health/Eureka: logistics-replica",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.3193411Z",
+        "details": null,
+        "name": "Final health/Eureka: logistics-client",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.3405202Z",
+        "details": null,
+        "name": "Final health/Eureka: feedback-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.3688128Z",
+        "details": null,
+        "name": "Final health/Eureka: statistics-service",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.3902345Z",
+        "details": null,
+        "name": "Final health/Eureka: api-gateway",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.4090038Z",
+        "details": null,
+        "name": "All ten Prometheus targets UP",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.4593447Z",
+        "details": null,
+        "name": "Gateway security still rejects unauthorized requests",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.5775360Z",
+        "details": null,
+        "name": "Gateway authenticated business requests succeed",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:54.6903260Z",
+        "details": null,
+        "name": "Axon reconnects to original context",
+        "passed": true
+      },
+      {
+        "time": "2026-12-09T20:54:56.3384121Z",
+        "details": null,
+        "name": "Pinned persistent storage unchanged",
+        "passed": true
+      }
+    ],
+    "baseline": {
+      "participants": "DE5127050EE43C15C29DFB2DC262F0D96915E6A07755097B21DD447323DF6138",
+      "events": "5C25C7D0A15D18A2A5C24CB9BFF9D3E7101F52AA3EE1E71EE79E7FFC2F938C1A",
+      "logistics": "DE5127050EE43C15C29DFB2DC262F0D96915E6A07755097B21DD447323DF6138",
+      "histories": {
+        "3": "57E076ABE02E4F7C73BE55516E3FF83DC00F7B76E768591A44E8385F500BB2BE",
+        "2": "38BBC1B664F81DC43BBF3063745AB9A9866CD446FB47645C7AF532BD9ACDD7CA",
+        "1": "CBC69D0293C11D144D1D9D03AE75530C061F6904877F9292624A92BB88B2A83C",
+        "4": "0228B2B901170B2544AC65A97276763053DAC3FE491BBCC5240B5F9B11CC7131",
+        "6": "067A4EDDF19FE0CFF4FEAB506EE8C04D544781F965F190318C7213CBB9BCBAAC",
+        "5": "D5DF28C7CF6714AC8250330ECBE2EFB6C4D2035DAE9D419012D43AFC328BD891"
+      }
+    },
+    "crashes": [
+      {
+        "name": "events-service",
+        "oldPid": 17340,
+        "crashUtc": "2026-12-09T20:48:37.4241317Z",
+        "observations": [
+          {
+            "status": 503,
+            "seconds": -3598.4229222,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3596.6863903999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3594.9433357999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3593.2653332,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3591.6233199999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3591.0007609,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3590.3861445,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3589.7612526999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3589.1167551999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3588.4777768999998,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3587.8527925999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3587.2337124,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3586.603505,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3585.9721285,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3585.3450948,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3584.7002688,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3584.0738867,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3583.4535219,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3582.8357971,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3582.1978937999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3580.5162867,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3578.8805611,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3577.2296499,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3576.6068004,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3575.9866525999996,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3575.3613714999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3574.7328227999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3574.0648389999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3573.4263653999997,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3572.7958501,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3572.1602417,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3571.5328203999998,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3570.916342,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3570.300613,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3569.6785213,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3569.0615837,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3568.4283668,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3567.8034298999996,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3565.6132767,
+            "instance": null
+          }
+        ],
+        "detectedSeconds": 0.9101429999999999,
+        "spawnSeconds": 3.8165019,
+        "totalSeconds": 32.4968162,
+        "newPid": 41484
+      },
+      {
+        "name": "logistics-replica",
+        "oldPid": 26308,
+        "crashUtc": "2026-12-09T20:49:12.1380725Z",
+        "observations": [
+          {
+            "status": 503,
+            "seconds": -3599.8604950999998,
+            "instance": null
+          },
+          {
+            "status": 503,
+            "seconds": -3599.1887051,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3598.5644002999998,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3597.9145618,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3597.2921976,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3596.6789168,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3596.0393259999996,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3595.4197322,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3594.7894757,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3594.1783054999996,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3593.5421511,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3592.915647,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3592.2721054999997,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3591.6455069,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3590.9937674,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3590.3785297,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3589.734262,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3589.1098471,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3588.4683259999997,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3587.8493488999998,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3587.2007798,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3586.5819803,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3585.9410040999996,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3585.3240852999998,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3584.6856255999996,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 200,
+            "seconds": -3584.0406583999998,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3583.4230307999997,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3582.7801239,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3582.1646554999998,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3581.5224427999997,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 503,
+            "seconds": -3580.9014795999997,
+            "instance": null
+          },
+          {
+            "status": 200,
+            "seconds": -3580.2590686,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 200,
+            "seconds": -3579.4563857999997,
+            "instance": "logistics-service sur le port 18082"
+          },
+          {
+            "status": 200,
+            "seconds": -3578.8141613,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 200,
+            "seconds": -3578.1799692,
+            "instance": "logistics-service sur le port 18082"
+          },
+          {
+            "status": 200,
+            "seconds": -3577.5478888999996,
+            "instance": "logistics-service sur le port 18081"
+          },
+          {
+            "status": 200,
+            "seconds": -3576.9256487,
+            "instance": "logistics-service sur le port 18082"
+          },
+          {
+            "status": 200,
+            "seconds": -3576.2872103,
+            "instance": "logistics-service sur le port 18081"
+          }
+        ],
+        "detectedSeconds": 0.0410614,
+        "spawnSeconds": 3.1708586,
+        "totalSeconds": 23.103942399999998,
+        "newPid": 33620
+      }
+    ],
+    "stopCheck": {
+      "waitSeconds": 35,
+      "passed": true
+    }
+  },
+  "correctedVerifierDefect": {
+    "name": "All original Event histories still present",
+    "reason": "PowerShell property collection Count produced an array; use explicit array collection count. All six history hashes matched in the failed attempt; read-only ConfirmActivation and subsequent full preservation checks passed.",
+    "additionalActivationCycles": 0
+  },
+  "infrastructurePolicy": {
+    "services": [
+      "axonserver",
+      "prometheus",
+      "grafana",
+      "zipkin"
+    ],
+    "policy": "on-failure",
+    "maximumRetryCount": 3,
+    "inspectedLive": true,
+    "containerCrashTestExecuted": false
+  },
+  "browserRegression": {
+    "started": "2026-12-09T20:55:12.447Z",
+    "finished": "2026-12-09T20:56:21.271Z",
+    "success": true,
+    "checks": [
+      {
+        "name": "Unauthenticated rejected: /api/v1/events",
+        "passed": true
+      },
+      {
+        "name": "Unauthenticated rejected: /api/v1/participants",
+        "passed": true
+      },
+      {
+        "name": "Unauthenticated rejected: /logistics",
+        "passed": true
+      },
+      {
+        "name": "Unauthenticated rejected: /api/v1/feedback/event/4",
+        "passed": true
+      },
+      {
+        "name": "Unauthenticated rejected: /api/v1/event-stats/summary",
+        "passed": true
+      },
+      {
+        "name": "Unauthenticated rejected: /instance",
+        "passed": true
+      },
+      {
+        "name": "Unauthenticated rejected: /client/instance",
+        "passed": true
+      },
+      {
+        "name": "Unauthenticated rejected: /openapi/events",
+        "passed": true
+      },
+      {
+        "name": "Invalid credentials rejected",
+        "passed": true
+      },
+      {
+        "name": "Authenticated writes require CSRF",
+        "passed": true
+      },
+      {
+        "name": "Authenticated session/token endpoint works",
+        "passed": true
+      },
+      {
+        "name": "Public infrastructure access: /actuator/health",
+        "passed": true
+      },
+      {
+        "name": "Public infrastructure access: /actuator/prometheus",
+        "passed": true
+      },
+      {
+        "name": "Authenticated OpenAPI contracts: events",
+        "passed": true,
+        "evidence": {
+          "paths": 19,
+          "schemas": 10
+        }
+      },
+      {
+        "name": "CQRS schemas and eventual-consistency responses documented",
+        "passed": true
+      },
+      {
+        "name": "Authenticated OpenAPI contracts: participants",
+        "passed": true,
+        "evidence": {
+          "paths": 3,
+          "schemas": 2
+        }
+      },
+      {
+        "name": "Authenticated OpenAPI contracts: logistics",
+        "passed": true,
+        "evidence": {
+          "paths": 7,
+          "schemas": 1
+        }
+      },
+      {
+        "name": "Authenticated OpenAPI contracts: feedback",
+        "passed": true,
+        "evidence": {
+          "paths": 6,
+          "schemas": 3
+        }
+      },
+      {
+        "name": "Authenticated OpenAPI contracts: statistics",
+        "passed": true,
+        "evidence": {
+          "paths": 5,
+          "schemas": 2
+        }
+      },
+      {
+        "name": "Authenticated OpenAPI contracts: consumer",
+        "passed": true,
+        "evidence": {
+          "paths": 2,
+          "schemas": 1
+        }
+      },
+      {
+        "name": "Central authenticated Swagger UI loads",
+        "passed": true
+      },
+      {
+        "name": "Frontend rejects invalid login",
+        "passed": true
+      },
+      {
+        "name": "Frontend authenticates and loads real dashboard",
+        "passed": true
+      },
+      {
+        "name": "Authenticated browser CQRS creation and projection",
+        "passed": true,
+        "evidence": {
+          "idEvent": 7
+        }
+      },
+      {
+        "name": "Authenticated browser CQRS update and history",
+        "passed": true
+      },
+      {
+        "name": "Authenticated Participant workflow",
+        "passed": true
+      },
+      {
+        "name": "Authenticated Logistics reservation workflow",
+        "passed": true
+      },
+      {
+        "name": "Authenticated registration and resource assignment",
+        "passed": true
+      },
+      {
+        "name": "Actual reserved cost unchanged by security",
+        "passed": true
+      },
+      {
+        "name": "Authenticated Feedback submission",
+        "passed": true
+      },
+      {
+        "name": "Real rating/count preserved",
+        "passed": true
+      },
+      {
+        "name": "Business conflict remains HTTP 409",
+        "passed": true
+      },
+      {
+        "name": "Authenticated dashboard matches actual Statistics",
+        "passed": true
+      },
+      {
+        "name": "Gateway distributes requests between real Logistics instances",
+        "passed": true,
+        "evidence": {
+          "instances": [
+            "logistics-service sur le port 18081",
+            "logistics-service sur le port 18082"
+          ]
+        }
+      },
+      {
+        "name": "Authenticated consumer RateLimiter remains active",
+        "passed": true,
+        "evidence": {
+          "statuses": [
+            200,
+            200,
+            429,
+            200,
+            200,
+            429,
+            429,
+            429,
+            200,
+            429,
+            429,
+            429
+          ]
+        }
+      },
+      {
+        "name": "Consumer recovers after rate window",
+        "passed": true
+      },
+      {
+        "name": "All pre-existing Event histories preserved",
+        "passed": true,
+        "evidence": {
+          "ids": [
+            2,
+            5,
+            6,
+            1,
+            4,
+            3
+          ]
+        }
+      },
+      {
+        "name": "Frontend sign-out clears authenticated workspace",
+        "passed": true
+      },
+      {
+        "name": "No browser exceptions",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "Browser business requests remain same-origin Gateway calls",
+        "passed": true,
+        "evidence": {
+          "requests": 96
+        }
+      }
+    ],
+    "created": {
+      "events": [
+        7
+      ],
+      "participants": [
+        11
+      ],
+      "resources": [
+        10
+      ],
+      "feedback": [
+        11
+      ]
+    },
+    "cleanup": [
+      {
+        "name": "test Feedback",
+        "passed": true
+      },
+      {
+        "name": "test registration",
+        "passed": true
+      },
+      {
+        "name": "test association",
+        "passed": true
+      },
+      {
+        "name": "test resource archival",
+        "passed": true
+      },
+      {
+        "name": "test Participant archival",
+        "passed": true
+      }
+    ]
+  },
+  "frontend": {
+    "unitTestsPassed": 51,
+    "productionBuild": "passed"
+  },
+  "backendMaven": "Not rerun: no Spring source/dependency changes; earlier 82 results are historical."
+}
