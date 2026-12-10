@@ -24,7 +24,10 @@ export class EventEditorComponent implements OnInit{
  id=Number(this.route.snapshot.paramMap.get('id'))||0;
  data:EventWrite={description:'',dateDebut:'',dateFin:'',cout:0};
  ownershipBlocked=signal(false);loading=signal(false);busy=signal(false);legacy=signal(false);error=signal('');pendingId=signal(0);
- async ngOnInit(){if(!this.id)return;this.loading.set(true);try{const metadata=await firstValueFrom(this.api.metadata(this.id));this.data={description:metadata.description,dateDebut:metadata.dateDebut,dateFin:metadata.dateFin,cout:metadata.cout};await firstValueFrom(this.api.query(this.id));}catch(e){if(e instanceof HttpErrorResponse&&e.status===404)this.legacy.set(true);else {this.ownershipBlocked.set(true);this.error.set(apiErrorMessage(e,'Event ownership unavailable; reload before editing.'));}}finally{this.loading.set(false);}}
+ ngOnInit(): void { void this.initialize(); }
+ private async initialize(){
+  if(!this.id){ return; }
+ this.loading.set(true);try{const metadata=await firstValueFrom(this.api.metadata(this.id));this.data={description:metadata.description,dateDebut:metadata.dateDebut,dateFin:metadata.dateFin,cout:metadata.cout};await firstValueFrom(this.api.query(this.id));}catch(e){if(e instanceof HttpErrorResponse&&e.status===404)this.legacy.set(true);else {this.ownershipBlocked.set(true);this.error.set(apiErrorMessage(e,'Event ownership unavailable; reload before editing.'));}}finally{this.loading.set(false);}}
  async resumeProjection(){this.busy.set(true);try{await this.api.waitForProjection(this.pendingId(),this.data);await this.router.navigate(['/events',this.pendingId()]);}catch(e){this.error.set(e instanceof Error?e.message:'Projection unavailable.');}finally{this.busy.set(false);}}
  async save(){
   if(this.busy()||this.loading()||this.pendingId()||this.legacy()||this.ownershipBlocked())return;

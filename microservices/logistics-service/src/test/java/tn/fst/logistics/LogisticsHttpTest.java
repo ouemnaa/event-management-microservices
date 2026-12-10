@@ -13,6 +13,14 @@ import static org.assertj.core.api.Assertions.assertThat;
     webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT)
 class LogisticsHttpTest {
     @LocalServerPort int port;
+    @Test void documentsReservationAndValidationContracts() throws Exception {
+        var response=call("GET","/v3/api-docs","");
+        assertThat(response.statusCode()).isEqualTo(200);
+        var schema=new tools.jackson.databind.ObjectMapper().readTree(response.body());
+        assertThat(schema.at("/paths/~1logistics~1reserved/get").isMissingNode()).isFalse();
+        assertThat(schema.at("/paths/~1logistics/post/responses/400/description").asString()).contains("Validation");
+        assertThat(schema.at("/components/securitySchemes/gatewayBasic/scheme").asString()).isEqualTo("basic");
+    }
     HttpClient http = HttpClient.newHttpClient();
     HttpResponse<String> call(String method, String path, String json) throws Exception {
         return http.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+path))

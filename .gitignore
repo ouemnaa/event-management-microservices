@@ -77,3 +77,7 @@ platform/ansible/.vault-backups/
 
 # Machine-local persistent storage identity and backups; never build output or Git data.
 /.application/
+
+# Generated local quality reports
+/frontend/coverage/
+**/.scannerwork/

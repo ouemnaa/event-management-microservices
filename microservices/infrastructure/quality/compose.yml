@@ -1,0 +1,19 @@
+# Separate from all existing Sonar projects/volumes. No application dependency.
+services:
+  sonarqube:
+    image: sonarqube@sha256:c0f1160bccfa435db4168c2d7df69af3c3ea7bfeb87395613014048fb33a68c1
+    ports: ['127.0.0.1:19000:9000']
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: 'true'
+      SONAR_WEB_JAVAOPTS: -Xms128m -Xmx384m
+      SONAR_CE_JAVAOPTS: -Xms128m -Xmx512m
+      SONAR_SEARCH_JAVAOPTS: -Xms512m -Xmx512m
+    mem_limit: 2300m
+    volumes:
+      - quality-data:/opt/sonarqube/data
+      - quality-extensions:/opt/sonarqube/extensions
+      - quality-logs:/opt/sonarqube/logs
+volumes:
+  quality-data:
+  quality-extensions:
+  quality-logs:

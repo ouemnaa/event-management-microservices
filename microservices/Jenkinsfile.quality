@@ -1,0 +1,30 @@
+// Separate opt-in Windows quality job. The root Jenkinsfile remains the monolith pipeline.
+pipeline {
+    agent { label 'windows' }
+    options { timestamps(); disableConcurrentBuilds() }
+    parameters {
+        string(name: 'SONAR_URL', defaultValue: 'http://127.0.0.1:19000', description: 'Sonar URL reachable by this agent')
+    }
+    stages {
+        stage('Fresh tests and coverage') {
+            steps {
+                powershell 'microservices/scripts/Invoke-QualityTests.ps1 -Label "ci-$env:BUILD_NUMBER"'
+            }
+        }
+        stage('SonarQube and Quality Gate') {
+            steps {
+                // Dedicated Jenkins secret-text credential, never a token in the Jenkinsfile.
+                // Use an account authorized to analyze and read this project's hotspot evidence.
+                withCredentials([string(credentialsId: 'microservices-sonar-token', variable: 'SONAR_TOKEN')]) {
+                    powershell 'microservices/scripts/Invoke-QualityAnalysis.ps1 -Label "ci-$env:BUILD_NUMBER" -Url $env:SONAR_URL'
+                }
+            }
+        }
+    }
+    post {
+        always {
+            junit allowEmptyResults: false, testResults: 'microservices/*/target/quality/surefire-reports/TEST-*.xml'
+            archiveArtifacts allowEmptyArchive: true, artifacts: 'microservices/*/target/quality/site/jacoco/**,microservices/coverage-report/target/site/jacoco-aggregate/**,frontend/coverage/**,target/quality-tests-ci-*/coverage.json,target/quality-analysis-ci-*/results.json'
+        }
+    }
+}

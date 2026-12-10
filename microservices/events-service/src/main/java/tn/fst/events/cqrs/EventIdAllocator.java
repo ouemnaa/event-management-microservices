@@ -18,8 +18,10 @@ public class EventIdAllocator {
  }
  @Transactional(propagation=Propagation.REQUIRES_NEW)
  public int next(){
-  long next=jdbc.queryForObject("SELECT next_id FROM event_id_allocator WHERE slot=1 FOR UPDATE",Long.class);
-  long maximum=jdbc.queryForObject("SELECT COALESCE(MAX(id_event),0) FROM event",Long.class);
+  Long next=jdbc.queryForObject("SELECT next_id FROM event_id_allocator WHERE slot=1 FOR UPDATE",Long.class);
+  Long maximum=jdbc.queryForObject("SELECT COALESCE(MAX(id_event),0) FROM event",Long.class);
+  if(next==null||maximum==null||next<1||maximum<0)throw new IllegalStateException("Event allocator state unavailable or invalid");
+  if(maximum>=Integer.MAX_VALUE-1L||next>=Integer.MAX_VALUE)throw new IllegalStateException("Event ID capacity exhausted");
   long id=Math.max(next,maximum+1);
   if(id>=Integer.MAX_VALUE)throw new IllegalStateException("Event ID capacity exhausted");
   jdbc.update("UPDATE event_id_allocator SET next_id=? WHERE slot=1",id+1);

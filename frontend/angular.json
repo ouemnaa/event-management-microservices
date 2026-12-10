@@ -13,15 +13,28 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
-            "polyfills": ["zone.js"],
+            "polyfills": [
+              "zone.js"
+            ],
             "tsConfig": "tsconfig.app.json",
-            "assets": [{ "glob": "**/*", "input": "public" }],
-            "styles": ["src/styles.scss"]
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.scss"
+            ]
           },
           "configurations": {
             "production": {
               "budgets": [
-                { "type": "initial", "maximumWarning": "600kB", "maximumError": "1MB" }
+                {
+                  "type": "initial",
+                  "maximumWarning": "600kB",
+                  "maximumError": "1MB"
+                }
               ],
               "outputHashing": "all"
             },
@@ -36,8 +49,12 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "production": { "buildTarget": "events-management-frontend:build:production" },
-            "development": { "buildTarget": "events-management-frontend:build:development" }
+            "production": {
+              "buildTarget": "events-management-frontend:build:production"
+            },
+            "development": {
+              "buildTarget": "events-management-frontend:build:development"
+            }
           },
           "defaultConfiguration": "development"
         },
@@ -47,6 +64,20 @@
             "buildTarget": "events-management-frontend:build:development",
             "tsConfig": "tsconfig.spec.json",
             "runner": "vitest"
+          },
+          "configurations": {
+            "quality": {
+              "codeCoverage": true,
+              "codeCoverageReporters": [
+                "lcov",
+                "json-summary",
+                "text-summary"
+              ],
+              "reporters": [
+                "default",
+                "json"
+              ]
+            }
           }
         }
       }

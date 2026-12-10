@@ -13,6 +13,7 @@ public class GatewaySessionController {
  /** Basic is checked per request; this endpoint issues a browser CSRF token, not an auth session. */
  @GetMapping("/auth/session") public Mono<ResponseEntity<Map<String,String>>> session(ServerWebExchange exchange,Principal principal){
   Mono<CsrfToken> token=exchange.getAttribute(CsrfToken.class.getName());
+  if(token==null)return Mono.error(new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,"CSRF protection unavailable"));
   return token.map(value->ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(Map.of("username",principal.getName(),"csrfToken",value.getToken(),"csrfHeader",value.getHeaderName())));
  }
 }

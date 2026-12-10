@@ -1,0 +1,7 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+ <modelVersion>4.0.0</modelVersion><groupId>tn.fst.quality</groupId><artifactId>event-management-microservices</artifactId><version>1.0-SNAPSHOT</version><packaging>pom</packaging>
+ <name>Event Management Microservices</name>
+ <properties><sonar.coverage.jacoco.xmlReportPaths>${maven.multiModuleProjectDirectory}/microservices/coverage-report/target/site/jacoco-aggregate/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths><sonar.sources>config-repo,infrastructure</sonar.sources><sonar.projectKey>event-management-microservices</sonar.projectKey><sonar.projectName>Event Management Microservices</sonar.projectName><sonar.sourceEncoding>UTF-8</sonar.sourceEncoding><sonar.exclusions>**/target/**,**/node_modules/**,**/dist/**,**/.angular/**,**/coverage/**</sonar.exclusions></properties>
+ <modules><module>config-server</module><module>eureka-server</module><module>api-gateway</module><module>events-service</module><module>participant-service</module><module>logistics-service</module><module>logistics-client</module><module>feedback-service</module><module>statistics-service</module><module>../frontend/pom.quality.xml</module><module>coverage-report</module></modules>
+ <build><plugins><plugin><groupId>org.sonarsource.scanner.maven</groupId><artifactId>sonar-maven-plugin</artifactId><version>5.2.0.4988</version></plugin></plugins></build>
+</project>

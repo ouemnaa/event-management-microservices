@@ -12,6 +12,10 @@ See [Gateway security and Swagger guide](MICROSERVICES-GATEWAY-SECURITY.md) for 
 
 The official launcher now enables a bounded, ownership-checked Windows supervisor after successful startup. Status includes recovery attempts and monitor heartbeat; Stop disables recovery before terminating owned processes. See [recovery architecture, commands and acceptance evidence](MICROSERVICES-RECOVERY.md). Existing runs require an official relaunch to capture exact encrypted launch configuration.
 
+## Quality analysis
+
+[SonarQube and JaCoCo guide](MICROSERVICES-QUALITY.md) documents the dedicated dashboard on port 19000, isolated coverage builds, real before/after findings and remaining limitations. Quality commands do not replace running JARs or restart the application. The root monolith pipeline remains separate.
+
 ## Architecture and scope
 
 The primary Angular application in `frontend/` uses same-origin `/api` requests. Its development proxy strips that prefix and sends requests exclusively to API Gateway. Versioned APIs keep their actual `/api/v1/...` paths; Logistics keeps `/logistics`. For example, browser `/api/api/v1/event-stats/summary` becomes Gateway `/api/v1/event-stats/summary`. No monolith process or fallback is used.

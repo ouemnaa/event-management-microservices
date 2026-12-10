@@ -78,6 +78,12 @@ class FeignHttpTest {
   calls.breaker().transitionToOpenState();var response=get("/client/logistics/1");
   assertThat(response.statusCode()).isEqualTo(503);assertThat(response.body()).contains("CIRCUIT_OPEN");assertThat(attempts).hasValue(0);
  }
+ @Test void documentsConsumerFallbackAndRateLimits() throws Exception {
+  var response=get("/v3/api-docs");assertThat(response.statusCode()).isEqualTo(200);
+  var schema=new tools.jackson.databind.ObjectMapper().readTree(response.body());
+  assertThat(schema.at("/paths/~1client~1instance/get/responses/429/description").asString()).contains("quota");
+  assertThat(schema.at("/paths/~1client~1instance/get/responses/503/description").asString()).contains("unavailable");
+ }
  @Test void faultControlsAreDisabledOutsideDemo() throws Exception {
   assertThat(get("/client/faults/slow").statusCode()).isEqualTo(404);
  }

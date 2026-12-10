@@ -1,0 +1,2232 @@
+{
+  "date": "2026-12-10",
+  "projectKey": "event-management-microservices",
+  "url": "http://127.0.0.1:19000/dashboard?id=event-management-microservices",
+  "baseCommit": "02d4a2821954a48f6c4d9834a08820c8fce0d207",
+  "analysisScope": "Current worktree includes preserved pre-existing uncommitted frontend redesign; analysis is not claimed to represent only the milestone commit.",
+  "baselineCoverage": {
+    "modules": {
+      "config-server": {
+        "LINE": {
+          "covered": 1,
+          "missed": 2,
+          "percent": 33.33
+        }
+      },
+      "eureka-server": {
+        "LINE": {
+          "covered": 1,
+          "missed": 2,
+          "percent": 33.33
+        }
+      },
+      "api-gateway": {
+        "BRANCH": {
+          "covered": 10,
+          "missed": 8,
+          "percent": 55.56
+        },
+        "LINE": {
+          "covered": 35,
+          "missed": 2,
+          "percent": 94.59
+        }
+      },
+      "events-service": {
+        "BRANCH": {
+          "covered": 154,
+          "missed": 88,
+          "percent": 63.64
+        },
+        "LINE": {
+          "covered": 262,
+          "missed": 38,
+          "percent": 87.33
+        }
+      },
+      "participant-service": {
+        "BRANCH": {
+          "covered": 19,
+          "missed": 13,
+          "percent": 59.38
+        },
+        "LINE": {
+          "covered": 51,
+          "missed": 2,
+          "percent": 96.23
+        }
+      },
+      "logistics-service": {
+        "BRANCH": {
+          "covered": 10,
+          "missed": 32,
+          "percent": 23.81
+        },
+        "LINE": {
+          "covered": 42,
+          "missed": 41,
+          "percent": 50.6
+        }
+      },
+      "logistics-client": {
+        "BRANCH": {
+          "covered": 38,
+          "missed": 30,
+          "percent": 55.88
+        },
+        "LINE": {
+          "covered": 76,
+          "missed": 28,
+          "percent": 73.08
+        }
+      },
+      "feedback-service": {
+        "BRANCH": {
+          "covered": 56,
+          "missed": 38,
+          "percent": 59.57
+        },
+        "LINE": {
+          "covered": 95,
+          "missed": 8,
+          "percent": 92.23
+        }
+      },
+      "statistics-service": {
+        "BRANCH": {
+          "covered": 85,
+          "missed": 83,
+          "percent": 50.6
+        },
+        "LINE": {
+          "covered": 82,
+          "missed": 23,
+          "percent": 78.1
+        }
+      }
+    },
+    "tests": {
+      "tests": 82,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "aggregate": {
+      "BRANCH": {
+        "covered": 372,
+        "missed": 292,
+        "percent": 56.02
+      },
+      "LINE": {
+        "covered": 645,
+        "missed": 146,
+        "percent": 81.54
+      }
+    }
+  },
+  "finalCoverage": {
+    "modules": {
+      "config-server": {
+        "LINE": {
+          "covered": 1,
+          "missed": 2,
+          "percent": 33.33
+        }
+      },
+      "eureka-server": {
+        "LINE": {
+          "covered": 1,
+          "missed": 2,
+          "percent": 33.33
+        }
+      },
+      "api-gateway": {
+        "BRANCH": {
+          "covered": 12,
+          "missed": 8,
+          "percent": 60.0
+        },
+        "LINE": {
+          "covered": 36,
+          "missed": 2,
+          "percent": 94.74
+        }
+      },
+      "events-service": {
+        "BRANCH": {
+          "covered": 172,
+          "missed": 78,
+          "percent": 68.8
+        },
+        "LINE": {
+          "covered": 263,
+          "missed": 38,
+          "percent": 87.38
+        }
+      },
+      "participant-service": {
+        "BRANCH": {
+          "covered": 12,
+          "missed": 8,
+          "percent": 60.0
+        },
+        "LINE": {
+          "covered": 45,
+          "missed": 2,
+          "percent": 95.74
+        }
+      },
+      "logistics-service": {
+        "BRANCH": {
+          "covered": 18,
+          "missed": 12,
+          "percent": 60.0
+        },
+        "LINE": {
+          "covered": 52,
+          "missed": 25,
+          "percent": 67.53
+        }
+      },
+      "logistics-client": {
+        "BRANCH": {
+          "covered": 41,
+          "missed": 15,
+          "percent": 73.21
+        },
+        "LINE": {
+          "covered": 86,
+          "missed": 12,
+          "percent": 87.76
+        }
+      },
+      "feedback-service": {
+        "BRANCH": {
+          "covered": 51,
+          "missed": 31,
+          "percent": 62.2
+        },
+        "LINE": {
+          "covered": 90,
+          "missed": 7,
+          "percent": 92.78
+        }
+      },
+      "statistics-service": {
+        "BRANCH": {
+          "covered": 85,
+          "missed": 71,
+          "percent": 54.49
+        },
+        "LINE": {
+          "covered": 82,
+          "missed": 17,
+          "percent": 82.83
+        }
+      }
+    },
+    "tests": {
+      "tests": 115,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "aggregate": {
+      "BRANCH": {
+        "covered": 391,
+        "missed": 223,
+        "percent": 63.68
+      },
+      "LINE": {
+        "covered": 656,
+        "missed": 107,
+        "percent": 85.98
+      }
+    }
+  },
+  "analyses": {
+    "baseline": {
+      "time": "2026-12-09T21:31:06.7094526Z",
+      "analysisId": "0b212699-7d58-4d30-b8a6-f3f982a177cc",
+      "qualityGate": {
+        "projectStatus": {
+          "status": "OK",
+          "conditions": [],
+          "ignoredConditions": false,
+          "caycStatus": "compliant"
+        }
+      },
+      "metrics": {
+        "coverage": "75.9",
+        "reliability_rating": "3.0",
+        "code_smells": "217",
+        "duplicated_lines_density": "6.1",
+        "security_rating": "1.0",
+        "security_hotspots": "0",
+        "sqale_index": "1904",
+        "sqale_rating": "1.0",
+        "alert_status": "OK",
+        "bugs": "7",
+        "test_failures": "0",
+        "lines_to_cover": "2262",
+        "uncovered_conditions": "331",
+        "tests": "82",
+        "branch_coverage": "59.6",
+        "uncovered_lines": "412",
+        "duplicated_blocks": "26",
+        "ncloc": "6307",
+        "vulnerabilities": "0",
+        "conditions_to_cover": "819",
+        "line_coverage": "81.8",
+        "test_errors": "0"
+      },
+      "issueTotal": 224
+    },
+    "improved": {
+      "time": "2026-12-10T08:35:34.3097824Z",
+      "analysisId": "efc6d328-8c75-429b-8c8d-598dff2ec6a7",
+      "qualityGate": {
+        "projectStatus": {
+          "status": "ERROR",
+          "conditions": [
+            {
+              "status": "ERROR",
+              "metricKey": "new_coverage",
+              "comparator": "LT",
+              "errorThreshold": "80",
+              "actualValue": "68.2"
+            },
+            {
+              "status": "ERROR",
+              "metricKey": "new_duplicated_lines_density",
+              "comparator": "GT",
+              "errorThreshold": "3",
+              "actualValue": "30.0"
+            },
+            {
+              "status": "ERROR",
+              "metricKey": "new_violations",
+              "comparator": "GT",
+              "errorThreshold": "0",
+              "actualValue": "5"
+            }
+          ],
+          "ignoredConditions": false,
+          "period": {
+            "mode": "PREVIOUS_VERSION",
+            "date": "2026-12-09T21:27:52+0000",
+            "parameter": "baseline"
+          },
+          "caycStatus": "compliant"
+        }
+      },
+      "metrics": {
+        "coverage": "78.0",
+        "reliability_rating": "3.0",
+        "code_smells": "185",
+        "duplicated_lines_density": "6.4",
+        "security_rating": "1.0",
+        "security_hotspots": "0",
+        "sqale_index": "1534",
+        "sqale_rating": "1.0",
+        "alert_status": "ERROR",
+        "bugs": "1",
+        "test_failures": "0",
+        "lines_to_cover": "2272",
+        "uncovered_conditions": "302",
+        "tests": "106",
+        "branch_coverage": "63.8",
+        "uncovered_lines": "382",
+        "duplicated_blocks": "26",
+        "ncloc": "6329",
+        "vulnerabilities": "0",
+        "conditions_to_cover": "835",
+        "line_coverage": "83.2",
+        "test_errors": "0"
+      },
+      "issueTotal": 186
+    },
+    "verified": {
+      "time": "2026-12-10T08:53:20.2919695Z",
+      "analysisId": "61c6df92-fd63-47ed-9a60-3acdf40c7a65",
+      "qualityGate": {
+        "projectStatus": {
+          "status": "OK",
+          "conditions": [
+            {
+              "status": "OK",
+              "metricKey": "new_coverage",
+              "comparator": "LT",
+              "errorThreshold": "80",
+              "actualValue": "94.5"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_duplicated_lines_density",
+              "comparator": "GT",
+              "errorThreshold": "3",
+              "actualValue": "2.51256"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_violations",
+              "comparator": "GT",
+              "errorThreshold": "0",
+              "actualValue": "0"
+            }
+          ],
+          "ignoredConditions": false,
+          "period": {
+            "mode": "PREVIOUS_VERSION",
+            "date": "2026-12-09T21:27:52+0000",
+            "parameter": "baseline"
+          },
+          "caycStatus": "compliant"
+        }
+      },
+      "metrics": {
+        "coverage": "78.9",
+        "reliability_rating": "3.0",
+        "code_smells": "180",
+        "duplicated_lines_density": "5.5",
+        "security_rating": "1.0",
+        "security_hotspots": "0",
+        "sqale_index": "1509",
+        "sqale_rating": "1.0",
+        "alert_status": "OK",
+        "bugs": "1",
+        "test_failures": "0",
+        "lines_to_cover": "2240",
+        "uncovered_conditions": "261",
+        "tests": "167",
+        "branch_coverage": "66.1",
+        "uncovered_lines": "373",
+        "duplicated_blocks": "31",
+        "ncloc": "6287",
+        "vulnerabilities": "0",
+        "conditions_to_cover": "771",
+        "line_coverage": "83.3",
+        "test_errors": "0"
+      },
+      "issueTotal": 181
+    },
+    "final": {
+      "time": "2026-12-10T08:55:22.0170909Z",
+      "analysisId": "25bb6fe0-3793-4946-9dd9-d33542289efb",
+      "qualityGate": {
+        "projectStatus": {
+          "status": "OK",
+          "conditions": [
+            {
+              "status": "OK",
+              "metricKey": "new_coverage",
+              "comparator": "LT",
+              "errorThreshold": "80",
+              "actualValue": "94.5"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_duplicated_lines_density",
+              "comparator": "GT",
+              "errorThreshold": "3",
+              "actualValue": "2.51256"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_violations",
+              "comparator": "GT",
+              "errorThreshold": "0",
+              "actualValue": "0"
+            }
+          ],
+          "ignoredConditions": false,
+          "period": {
+            "mode": "PREVIOUS_VERSION",
+            "date": "2026-12-09T21:27:52+0000",
+            "parameter": "baseline"
+          },
+          "caycStatus": "compliant"
+        }
+      },
+      "metrics": {
+        "coverage": "78.9",
+        "reliability_rating": "3.0",
+        "code_smells": "180",
+        "duplicated_lines_density": "5.5",
+        "security_rating": "1.0",
+        "security_hotspots": "0",
+        "sqale_index": "1509",
+        "sqale_rating": "1.0",
+        "alert_status": "OK",
+        "bugs": "1",
+        "test_failures": "0",
+        "lines_to_cover": "2240",
+        "uncovered_conditions": "261",
+        "tests": "167",
+        "branch_coverage": "66.1",
+        "uncovered_lines": "373",
+        "duplicated_blocks": "31",
+        "ncloc": "6287",
+        "vulnerabilities": "0",
+        "conditions_to_cover": "771",
+        "line_coverage": "83.3",
+        "test_errors": "0"
+      },
+      "issueTotal": 181
+    }
+  },
+  "remainingIssues": [
+    {
+      "key": "0cdbd533-a2e2-414c-83a2-5bc9bb3fe2c6",
+      "rule": "css:S7924",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Text does not meet the minimal contrast requirement with its background.",
+      "component": "event-management-microservices:frontend/src/app/app.scss",
+      "line": 138
+    },
+    {
+      "key": "f9c7071c-df7c-4e68-ad16-c4882ce3d9e9",
+      "rule": "typescript:S3776",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Refactor this function to reduce its Cognitive Complexity from 18 to the 15 allowed.",
+      "component": "event-management-microservices:frontend/src/app/core/api-error.ts",
+      "line": 7
+    },
+    {
+      "key": "bdf96170-62c7-455f-aba8-b63f1c33fda6",
+      "rule": "typescript:S2933",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Mark these members as `readonly`.",
+      "component": "event-management-microservices:frontend/src/app/core/dialog-focus.directive.ts",
+      "line": 5
+    },
+    {
+      "key": "a1d848a1-be4b-4f4e-84a6-4d0422930ad1",
+      "rule": "typescript:S1128",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this unused import of 'HttpResponse'.",
+      "component": "event-management-microservices:frontend/src/app/core/distributed-events.service.ts",
+      "line": 1
+    },
+    {
+      "key": "dc5e4e7f-3e57-417d-89bc-deac492e655d",
+      "rule": "typescript:S2933",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Mark these members as `readonly`.",
+      "component": "event-management-microservices:frontend/src/app/core/distributed-events.service.ts",
+      "line": 10
+    },
+    {
+      "key": "50709b87-f15d-437e-b24f-23c5148e9837",
+      "rule": "typescript:S3358",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Extract this nested ternary operation into an independent statement.",
+      "component": "event-management-microservices:frontend/src/app/core/event-status.ts",
+      "line": 8
+    },
+    {
+      "key": "48449cf5-5279-4310-b411-542ebc3555f3",
+      "rule": "typescript:S2933",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Mark these members as `readonly`.",
+      "component": "event-management-microservices:frontend/src/app/core/gateway-auth.service.ts",
+      "line": 7
+    },
+    {
+      "key": "7b359c56-81ad-4e4d-a82c-dd7d0252ac00",
+      "rule": "typescript:S7758",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `String.fromCodePoint()` over `String.fromCharCode()`.",
+      "component": "event-management-microservices:frontend/src/app/core/gateway-auth.service.ts",
+      "line": 21
+    },
+    {
+      "key": "9a577e7c-ca49-4bea-95a0-4da685e506e2",
+      "rule": "typescript:S2933",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Mark these members as `readonly`.",
+      "component": "event-management-microservices:frontend/src/app/core/services/logistics.ts",
+      "line": 10
+    },
+    {
+      "key": "98c875ca-6f54-4bcc-a817-54564f026947",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <output> instead of the status role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/features/dashboard.component.html",
+      "line": 4
+    },
+    {
+      "key": "64f09465-6e8c-48c7-bf43-d1bbebc9487c",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <img> or <svg> instead of the img role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/features/dashboard.component.html",
+      "line": 17
+    },
+    {
+      "key": "fe4a9604-51bb-41ef-8b62-f224a1473d6f",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <img> or <svg> instead of the img role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/features/dashboard.component.html",
+      "line": 19
+    },
+    {
+      "key": "e3a283ca-c86a-4489-8d90-627dd4c7fcd5",
+      "rule": "typescript:S3358",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Extract this nested ternary operation into an independent statement.",
+      "component": "event-management-microservices:frontend/src/app/features/event-detail.component.ts",
+      "line": 432
+    },
+    {
+      "key": "bf684922-9abd-4629-b9d5-57bb5613ed77",
+      "rule": "typescript:S2933",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Mark these members as `readonly`.",
+      "component": "event-management-microservices:frontend/src/app/features/event-editor.component.ts",
+      "line": 25
+    },
+    {
+      "key": "ce70d04d-1048-42a8-881a-f02642709ffa",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <output> instead of the status role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/features/event-workspace.component.html",
+      "line": 5
+    },
+    {
+      "key": "85174799-18dc-41d2-ad51-90c98c4a186e",
+      "rule": "Web:S6845",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "\"tabindex\" should only be declared on interactive elements.",
+      "component": "event-management-microservices:frontend/src/app/features/event-workspace.component.html",
+      "line": 20
+    },
+    {
+      "key": "98915b67-9ab8-4579-86dd-40f28c018a2b",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <section> instead of the region role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/features/event-workspace.component.html",
+      "line": 20
+    },
+    {
+      "key": "67c0e0ba-cdab-43f2-bbb9-1e3c42e8f269",
+      "rule": "typescript:S2933",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Mark these members as `readonly`.",
+      "component": "event-management-microservices:frontend/src/app/features/event-workspace.component.ts",
+      "line": 15
+    },
+    {
+      "key": "4d1ba6e2-0311-4f91-96fb-4b5ad6bf6169",
+      "rule": "typescript:S3358",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Extract this nested ternary operation into an independent statement.",
+      "component": "event-management-microservices:frontend/src/app/features/events-list.component.ts",
+      "line": 188
+    },
+    {
+      "key": "0a26f848-f965-470b-a6ff-dd78817115e6",
+      "rule": "typescript:S2933",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Mark these members as `readonly`.",
+      "component": "event-management-microservices:frontend/src/app/features/management/api.service.ts",
+      "line": 6
+    },
+    {
+      "key": "ec898ad9-9108-41ea-a41c-cd4a9cf84f3b",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <output> instead of the status role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.html",
+      "line": 4
+    },
+    {
+      "key": "edc5d7c0-b408-433d-aa8e-8dba3153d3c0",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <output> instead of the status role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.html",
+      "line": 7
+    },
+    {
+      "key": "813dad67-439a-4cad-a826-d7c28da873cf",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <dialog> instead of the dialog role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.html",
+      "line": 9
+    },
+    {
+      "key": "165b5746-a89a-418f-98b5-273d98ad378a",
+      "rule": "typescript:S3863",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "'C:\\Projet-Microsevices\\event-management-microservices\\frontend\\node_modules\\@angular\\core\\fesm2022\\core.mjs' imported multiple times.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.ts",
+      "line": 1
+    },
+    {
+      "key": "48d28e26-e4a8-40a0-94bb-38f1c891472d",
+      "rule": "typescript:S3863",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "'C:\\Projet-Microsevices\\event-management-microservices\\frontend\\node_modules\\@angular\\core\\fesm2022\\core.mjs' imported multiple times.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.ts",
+      "line": 7
+    },
+    {
+      "key": "aa7d5b04-af0f-4c1f-86c2-406aba45b10e",
+      "rule": "typescript:S1128",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this unused import of 'HttpErrorResponse'.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.ts",
+      "line": 10
+    },
+    {
+      "key": "e202427f-468f-4da4-befa-5aa9578393b0",
+      "rule": "typescript:S2933",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Mark this member as `readonly`.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.ts",
+      "line": 15
+    },
+    {
+      "key": "c22005e6-572b-4103-8923-a7d4661a3855",
+      "rule": "typescript:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.ts",
+      "line": 43
+    },
+    {
+      "key": "df731f3e-5fa2-46fc-886b-e89d90f015ad",
+      "rule": "typescript:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This line will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.ts",
+      "line": 49
+    },
+    {
+      "key": "dc8a538d-aba6-4e1f-8300-1c8377ae4e3a",
+      "rule": "typescript:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This line will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.ts",
+      "line": 55
+    },
+    {
+      "key": "f26ff59e-9597-406a-85e3-7c2c5cfc5bcb",
+      "rule": "typescript:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This line will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:frontend/src/app/features/management/app.component.ts",
+      "line": 60
+    },
+    {
+      "key": "d732cbc2-4df1-4e2e-bfea-e33e1f265d3b",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <output> instead of the status role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/pages/logistics/logistics.html",
+      "line": 2
+    },
+    {
+      "key": "5c222934-3a0c-4f07-ac68-3464b707266e",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <output> instead of the status role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/pages/logistics/logistics.html",
+      "line": 7
+    },
+    {
+      "key": "118de14a-4087-4147-b3df-dbe72af61c22",
+      "rule": "Web:S6819",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use <dialog> instead of the dialog role to ensure accessibility across all devices.",
+      "component": "event-management-microservices:frontend/src/app/pages/logistics/logistics.html",
+      "line": 10
+    },
+    {
+      "key": "0b893714-c620-4786-994f-bff4d4bcfe0e",
+      "rule": "typescript:S3863",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "'C:\\Projet-Microsevices\\event-management-microservices\\frontend\\node_modules\\@angular\\core\\fesm2022\\core.mjs' imported multiple times.",
+      "component": "event-management-microservices:frontend/src/app/pages/logistics/logistics.ts",
+      "line": 1
+    },
+    {
+      "key": "8fc9a2f8-8978-44b1-949c-1d6ff555cf1d",
+      "rule": "typescript:S3863",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "'C:\\Projet-Microsevices\\event-management-microservices\\frontend\\node_modules\\@angular\\core\\fesm2022\\core.mjs' imported multiple times.",
+      "component": "event-management-microservices:frontend/src/app/pages/logistics/logistics.ts",
+      "line": 7
+    },
+    {
+      "key": "330f7abc-eebf-4a31-b131-b69885f2e6d4",
+      "rule": "typescript:S2933",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Mark this member as `readonly`.",
+      "component": "event-management-microservices:frontend/src/app/pages/logistics/logistics.ts",
+      "line": 20
+    },
+    {
+      "key": "2bc81afb-1224-46ea-8e15-8044012d4e58",
+      "rule": "css:S4666",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Duplicate selector \"button\", first used at line 28",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 67
+    },
+    {
+      "key": "7fb2a277-2ee1-4e22-9dbb-212659fe3c99",
+      "rule": "css:S7924",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Text does not meet the minimal contrast requirement with its background.",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 447
+    },
+    {
+      "key": "397aab85-3049-4b13-a66d-3c61d9848a8a",
+      "rule": "css:S7924",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Text does not meet the minimal contrast requirement with its background.",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 484
+    },
+    {
+      "key": "a427138b-a0c5-41d4-92a9-eef17368ec88",
+      "rule": "css:S7924",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Text does not meet the minimal contrast requirement with its background.",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 525
+    },
+    {
+      "key": "04ce703b-357d-402c-b2ba-72ae7175de4e",
+      "rule": "css:S7924",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Text does not meet the minimal contrast requirement with its background.",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 534
+    },
+    {
+      "key": "a422d4a2-bf2f-4b14-8d0e-d2de898c20e9",
+      "rule": "css:S7924",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Text does not meet the minimal contrast requirement with its background.",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 538
+    },
+    {
+      "key": "ad03f1b5-67a9-4370-9e35-6e5e95870a0c",
+      "rule": "css:S7924",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Text does not meet the minimal contrast requirement with its background.",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 714
+    },
+    {
+      "key": "3beb5f62-ac53-44ce-985b-a73be2e5147f",
+      "rule": "css:S7924",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Text does not meet the minimal contrast requirement with its background.",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 890
+    },
+    {
+      "key": "38b03a54-efae-4dd7-8a1d-284c268f7b7e",
+      "rule": "css:S7924",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Text does not meet the minimal contrast requirement with its background.",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 1263
+    },
+    {
+      "key": "1fff83fc-11e6-4d86-b820-34277edeabff",
+      "rule": "css:S7924",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Text does not meet the minimal contrast requirement with its background.",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 1283
+    },
+    {
+      "key": "e69689c8-5203-44c3-a22a-c3c5febc62fc",
+      "rule": "css:S4666",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Duplicate selector \".history-timeline\", first used at line 1042",
+      "component": "event-management-microservices:frontend/src/styles.scss",
+      "line": 1490
+    },
+    {
+      "key": "6ef4bead-d122-4cc2-9950-e602acb0f80c",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/ApiErrors.java",
+      "line": 16
+    },
+    {
+      "key": "80fa41ba-dc6a-47a0-8aae-60dee9f00614",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/ApiErrors.java",
+      "line": 18
+    },
+    {
+      "key": "a39faa5f-2871-49a3-9152-ec53233417db",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/ApiErrors.java",
+      "line": 20
+    },
+    {
+      "key": "06567278-e513-40e2-8773-af810eeb879d",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/ApiErrors.java",
+      "line": 22
+    },
+    {
+      "key": "4fa7b214-2c88-4e9c-8b3d-656a469d504c",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/ApiErrors.java",
+      "line": 24
+    },
+    {
+      "key": "4c025ba8-68a2-46d8-9548-db9e2ebb68cf",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/ApiErrors.java",
+      "line": 25
+    },
+    {
+      "key": "d38124ce-b1fa-451a-82c0-7fc5452395ea",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"store\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/EventController.java",
+      "line": 14
+    },
+    {
+      "key": "feaeea97-01cf-42ad-86f4-6ee7bd7bb0cb",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"store\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/EventLogisticsController.java",
+      "line": 11
+    },
+    {
+      "key": "efbfcd38-b989-4475-a3be-3cde024cab98",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"registrations\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/EventViews.java",
+      "line": 10
+    },
+    {
+      "key": "5b10e8c5-2c0f-4691-98f8-4b8b0199bb8b",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"regs\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/EventViews.java",
+      "line": 17
+    },
+    {
+      "key": "7aa62455-a1b3-4555-aac1-ae38c4196fbe",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/ParticipantErrors.java",
+      "line": 15
+    },
+    {
+      "key": "3e003f12-80f0-4b24-96af-f529f9d05e96",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/ParticipantErrors.java",
+      "line": 16
+    },
+    {
+      "key": "aa3a01f1-cfc2-4fda-a893-afcc5f54922d",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/ParticipantErrors.java",
+      "line": 17
+    },
+    {
+      "key": "82ec0d5a-2568-4bf4-a9dd-b9bd69cf6e60",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/api/ParticipantErrors.java",
+      "line": 18
+    },
+    {
+      "key": "201a6ce7-6037-400e-bb12-2d7dff289070",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"calls\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/clients/ParticipantDirectory.java",
+      "line": 8
+    },
+    {
+      "key": "427c2e8b-01bc-432b-ad9e-46336a44495e",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/clients/ParticipantDirectory.java",
+      "line": 29
+    },
+    {
+      "key": "840aa701-bd74-4c6e-8e6d-7d9088bbe4c4",
+      "rule": "java:S5411",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Use a primitive boolean expression here.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/clients/ParticipantDirectory.java",
+      "line": 29
+    },
+    {
+      "key": "d52e626c-04fa-4919-bb8c-c86a9120327c",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"connections\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/CqrsController.java",
+      "line": 19
+    },
+    {
+      "key": "b3a3e980-2c3a-4bac-8d40-b09bc0f1829d",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"ids\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/CqrsController.java",
+      "line": 20
+    },
+    {
+      "key": "9d7db4ac-b024-4843-840c-7b13b6ab3fcc",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"aggregate\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/CqrsController.java",
+      "line": 33
+    },
+    {
+      "key": "60ffdc3e-dbeb-4c4f-bfaa-b4d9fb3883f7",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/CqrsController.java",
+      "line": 50
+    },
+    {
+      "key": "3d3cf10d-9931-44ac-a28f-b1029931437e",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/CqrsController.java",
+      "line": 53
+    },
+    {
+      "key": "64a6b74a-96e0-4c5b-806f-c17afd6d8965",
+      "rule": "java:S6863",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Set a HttpStatus code reflective of the operation.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/CqrsController.java",
+      "line": 53
+    },
+    {
+      "key": "02054a4e-3ca9-4c74-8cbb-3be2e8516f7d",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/CqrsController.java",
+      "line": 69
+    },
+    {
+      "key": "57fb8cbe-d22c-4552-a553-bf09a0d07d4a",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"connections\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/CqrsMetrics.java",
+      "line": 14
+    },
+    {
+      "key": "642ff8a5-fe8b-4997-8ff0-3ef430e3b23c",
+      "rule": "java:S1450",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove the \"description\" field and declare it as a local variable in the relevant methods.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/EventAggregate.java",
+      "line": 15
+    },
+    {
+      "key": "f48cfd45-1352-4fe2-8733-82aa237fbbd8",
+      "rule": "java:S1068",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this unused \"description\" private field.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/EventAggregate.java",
+      "line": 15
+    },
+    {
+      "key": "6188e5f1-3dc6-45aa-a6a8-c4e465e39d11",
+      "rule": "java:S1068",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this unused \"dateDebut\" private field.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/EventAggregate.java",
+      "line": 16
+    },
+    {
+      "key": "a2e1f341-bc7a-4559-9e12-2b0902b74f26",
+      "rule": "java:S1450",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove the \"dateFin\" field and declare it as a local variable in the relevant methods.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/EventAggregate.java",
+      "line": 16
+    },
+    {
+      "key": "d885ea7f-c135-44d5-a7c5-f42f00775fc3",
+      "rule": "java:S1068",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this unused \"dateFin\" private field.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/EventAggregate.java",
+      "line": 16
+    },
+    {
+      "key": "dc40c66a-8b4d-4e74-bd78-d87296cdb271",
+      "rule": "java:S1450",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove the \"dateDebut\" field and declare it as a local variable in the relevant methods.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/EventAggregate.java",
+      "line": 16
+    },
+    {
+      "key": "e2fd7c5d-70fa-4068-bae0-ac1caae49fd8",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"dateFin\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/EventAggregate.java",
+      "line": 16
+    },
+    {
+      "key": "3561e443-dc75-4ab6-b597-3bfd7e84b351",
+      "rule": "java:S1450",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove the \"cout\" field and declare it as a local variable in the relevant methods.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/EventAggregate.java",
+      "line": 17
+    },
+    {
+      "key": "3f7339b9-b0cc-4c01-bcc7-d9b6c030d93d",
+      "rule": "java:S1068",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this unused \"cout\" private field.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/EventAggregate.java",
+      "line": 17
+    },
+    {
+      "key": "d891386d-7c3e-43b8-a242-7756ece48d0b",
+      "rule": "java:S2094",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this empty class, write its code or make it an \"interface\".",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/cqrs/EventMessages.java",
+      "line": 17
+    },
+    {
+      "key": "2fca97cb-2d88-436e-808e-010d6f61959b",
+      "rule": "java:S1128",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this unused import 'java.util.List'.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/persistence/RegistrationRepository.java",
+      "line": 2
+    },
+    {
+      "key": "57fc1745-3721-47d9-984b-82e96970acc8",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"events\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsAssociations.java",
+      "line": 14
+    },
+    {
+      "key": "386fe038-9b74-45d3-baff-ef3f4d608769",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"limit\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsAssociations.java",
+      "line": 15
+    },
+    {
+      "key": "60838a46-1c0b-4206-bd36-5afdf170d120",
+      "rule": "java:S1192",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Define a constant instead of duplicating this literal \"logisticsService\" 3 times.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsAssociations.java",
+      "line": 16
+    },
+    {
+      "key": "a1f7662c-8c64-4d7a-956b-dce9b8d485c6",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsAssociations.java",
+      "line": 18
+    },
+    {
+      "key": "5f2c086b-65de-49ec-8cdf-c48f226e5f10",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsAssociations.java",
+      "line": 19
+    },
+    {
+      "key": "6c3e6209-d103-4c68-af7a-597f985d4a11",
+      "rule": "java:S5411",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Use a primitive boolean expression here.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsAssociations.java",
+      "line": 19
+    },
+    {
+      "key": "6bb1cf7e-7835-4ab4-955d-a808f40ad543",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsAssociations.java",
+      "line": 22
+    },
+    {
+      "key": "d49dbb0e-a8b8-4502-b66d-676f231f214e",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"map\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsAssociations.java",
+      "line": 22
+    },
+    {
+      "key": "f69a7c9f-05db-4178-8900-8d4089d4a788",
+      "rule": "java:S3972",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Move this \"if\" to a new line or add the missing \"else\".",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsAssociations.java",
+      "line": 22
+    },
+    {
+      "key": "53aeb50f-baa4-4bfb-8d2a-5220acb883ca",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"ids\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsAssociations.java",
+      "line": 26
+    },
+    {
+      "key": "2c57b3ba-8043-43b9-9a7c-dccd8c37174b",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"links\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsStore.java",
+      "line": 11
+    },
+    {
+      "key": "6ce44712-41d0-4f4b-a2e9-c3dcd25cddc6",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsStore.java",
+      "line": 14
+    },
+    {
+      "key": "6dd975ae-0e0d-4be8-afbb-3de3deedf165",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/LogisticsStore.java",
+      "line": 16
+    },
+    {
+      "key": "ee71af99-7a71-4798-b0c5-f94dd12a6c0e",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"directory\" on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/RegistrationService.java",
+      "line": 7
+    },
+    {
+      "key": "eb5b2232-81c0-4f17-b021-5a4b63aeb922",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"registrations\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/RegistrationStore.java",
+      "line": 12
+    },
+    {
+      "key": "4f4b628c-a040-446f-86d3-b8c4b8b45e79",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/RegistrationStore.java",
+      "line": 30
+    },
+    {
+      "key": "28b7a5eb-9ca5-4f15-8dbb-cc02803aea48",
+      "rule": "java:S1192",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Define a constant instead of duplicating this literal \"participantService\" 4 times.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/ResilientCalls.java",
+      "line": 20
+    },
+    {
+      "key": "b79540c7-bfcd-41d3-8b88-bf47f08331ea",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/events-service/src/main/java/tn/fst/events/services/ResilientCalls.java",
+      "line": 27
+    },
+    {
+      "key": "ed17a411-f59c-4550-ad6c-8d3e03c406d2",
+      "rule": "java:S2925",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this use of \"Thread.sleep()\".",
+      "component": "event-management-microservices:microservices/events-service/src/test/java/tn/fst/events/EventsHttpTest.java",
+      "line": 28
+    },
+    {
+      "key": "7e88f433-401e-4d9a-a4bf-613f1534afbb",
+      "rule": "java:S1128",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this unused import 'io.github.resilience4j.retry'.",
+      "component": "event-management-microservices:microservices/events-service/src/test/java/tn/fst/events/config/ResilientCallsTest.java",
+      "line": 6
+    },
+    {
+      "key": "578f5398-7b0b-4a4e-8f80-30625c7affa2",
+      "rule": "java:S1128",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this unnecessary import: same package classes are always implicitly imported.",
+      "component": "event-management-microservices:microservices/events-service/src/test/java/tn/fst/events/config/ResilientCallsTest.java",
+      "line": 10
+    },
+    {
+      "key": "9415b493-2290-4e52-8160-a8e830a2fae4",
+      "rule": "java:S2925",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this use of \"Thread.sleep()\".",
+      "component": "event-management-microservices:microservices/events-service/src/test/java/tn/fst/events/config/ResilientCallsTest.java",
+      "line": 48
+    },
+    {
+      "key": "14ecb8fd-a8b7-4688-954d-1af8f640e527",
+      "rule": "java:S2925",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this use of \"Thread.sleep()\".",
+      "component": "event-management-microservices:microservices/events-service/src/test/java/tn/fst/events/config/ResilientCallsTest.java",
+      "line": 57
+    },
+    {
+      "key": "cb05bef3-5d4a-4d43-bf90-eda687604b4f",
+      "rule": "java:S5778",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception.",
+      "component": "event-management-microservices:microservices/events-service/src/test/java/tn/fst/events/cqrs/EventProjectionTest.java",
+      "line": 36
+    },
+    {
+      "key": "946ef017-5fef-4df5-a9bc-27b718204f37",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/ApiErrors.java",
+      "line": 16
+    },
+    {
+      "key": "4a37b667-c941-45fb-ae36-cde3bb4f4674",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/ApiErrors.java",
+      "line": 18
+    },
+    {
+      "key": "d63b5bf6-ee8d-4709-be62-435215848b4c",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/ApiErrors.java",
+      "line": 20
+    },
+    {
+      "key": "96a3c435-1501-4697-942f-657e8c5db9ef",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/ApiErrors.java",
+      "line": 22
+    },
+    {
+      "key": "cdc602d0-16e5-4ba0-a9d4-ee801512ba9e",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/ApiErrors.java",
+      "line": 24
+    },
+    {
+      "key": "6016a060-2196-4482-bff7-51d3f9349a03",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/ApiErrors.java",
+      "line": 25
+    },
+    {
+      "key": "b2eed20e-1bba-4abe-b639-01b5def2d498",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/DependencyErrors.java",
+      "line": 12
+    },
+    {
+      "key": "1e1835f2-bf79-4e5c-97c1-941429cc4515",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/DependencyErrors.java",
+      "line": 13
+    },
+    {
+      "key": "e2f9f13a-33fb-4419-99d9-1820074dba5a",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/DependencyErrors.java",
+      "line": 14
+    },
+    {
+      "key": "fdba3aad-311e-41cf-960e-2d9c5f6dc677",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/DependencyErrors.java",
+      "line": 15
+    },
+    {
+      "key": "dedf761d-c865-4a61-b489-5bb1ddd8837f",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"store\" on a separate line.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/api/FeedbackController.java",
+      "line": 10
+    },
+    {
+      "key": "53faae93-63bc-434a-b529-82a70faa53b5",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"limit\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/integration/DependencyCalls.java",
+      "line": 11
+    },
+    {
+      "key": "e003584d-3dad-494a-9d9e-10cc4f1e74e2",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/integration/DependencyCalls.java",
+      "line": 13
+    },
+    {
+      "key": "0faa37cd-42e7-4bff-b455-071b8cc5f28d",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"participants\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/services/FeedbackService.java",
+      "line": 11
+    },
+    {
+      "key": "26f1ac2d-f1fa-4d6d-9cad-1b72b7042ebc",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/services/FeedbackService.java",
+      "line": 13
+    },
+    {
+      "key": "fb53df0c-59bf-433f-9b00-0aa5d7a320ef",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/services/FeedbackService.java",
+      "line": 16
+    },
+    {
+      "key": "f37b1aef-a44d-4c66-bf2a-67e4c84d318c",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/services/FeedbackService.java",
+      "line": 17
+    },
+    {
+      "key": "c6a1c00c-8861-446d-b03c-9cd4f323352e",
+      "rule": "java:S5411",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Use a primitive boolean expression here.",
+      "component": "event-management-microservices:microservices/feedback-service/src/main/java/tn/fst/feedback/services/FeedbackService.java",
+      "line": 18
+    },
+    {
+      "key": "5b3d8c5f-9cd6-4025-a813-68291343e011",
+      "rule": "java:S9358",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Move the conditional expression inside this operation.",
+      "component": "event-management-microservices:microservices/feedback-service/src/test/java/tn/fst/feedback/FeedbackHttpTest.java",
+      "line": 21
+    },
+    {
+      "key": "fda420fd-b581-4aee-8f58-c089419e7f44",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/logistics-client/src/main/java/tn/fst/logisticsclient/controllers/ClientErrors.java",
+      "line": 15
+    },
+    {
+      "key": "963a36d4-1f05-42f7-8a43-52c3c771d0cd",
+      "rule": "java:S1192",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Define a constant instead of duplicating this literal \"message\" 3 times.",
+      "component": "event-management-microservices:microservices/logistics-client/src/main/java/tn/fst/logisticsclient/controllers/ClientErrors.java",
+      "line": 17
+    },
+    {
+      "key": "d53b2379-8115-4aa5-83c6-e2ea29ea58f0",
+      "rule": "java:S1192",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Define a constant instead of duplicating this literal \"degraded\" 3 times.",
+      "component": "event-management-microservices:microservices/logistics-client/src/main/java/tn/fst/logisticsclient/controllers/ClientErrors.java",
+      "line": 17
+    },
+    {
+      "key": "4f95556a-1be2-48e5-9bb6-2f1c6505956a",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/logistics-client/src/main/java/tn/fst/logisticsclient/controllers/ClientErrors.java",
+      "line": 20
+    },
+    {
+      "key": "89214859-faf5-4c25-9d7d-87c4157f4ed7",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/logistics-client/src/main/java/tn/fst/logisticsclient/controllers/ClientErrors.java",
+      "line": 24
+    },
+    {
+      "key": "4c4d8094-eb1b-4440-8e4f-b31a3cfa2369",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/logistics-client/src/main/java/tn/fst/logisticsclient/controllers/ClientErrors.java",
+      "line": 28
+    },
+    {
+      "key": "02f720c3-5e55-4dc1-a29d-1b2e8a9ef8aa",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/logistics-client/src/main/java/tn/fst/logisticsclient/controllers/ClientErrors.java",
+      "line": 32
+    },
+    {
+      "key": "7bef62b3-c899-4b44-8017-05beeda7efd5",
+      "rule": "java:S1192",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Define a constant instead of duplicating this literal \"logisticsService\" 4 times.",
+      "component": "event-management-microservices:microservices/logistics-client/src/main/java/tn/fst/logisticsclient/services/ResilientCalls.java",
+      "line": 20
+    },
+    {
+      "key": "1818f925-1a4a-4f05-b06d-26c1ebd516e8",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/logistics-client/src/main/java/tn/fst/logisticsclient/services/ResilientCalls.java",
+      "line": 27
+    },
+    {
+      "key": "8bbfef55-c463-4f5f-b864-54d0e0aba07b",
+      "rule": "java:S2925",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this use of \"Thread.sleep()\".",
+      "component": "event-management-microservices:microservices/logistics-client/src/test/java/tn/fst/logisticsclient/FeignHttpTest.java",
+      "line": 31
+    },
+    {
+      "key": "8423d3c2-26ef-4d9c-abc0-a5ec7496be5c",
+      "rule": "java:S1128",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this unused import 'io.github.resilience4j.retry'.",
+      "component": "event-management-microservices:microservices/logistics-client/src/test/java/tn/fst/logisticsclient/config/ResilientCallsTest.java",
+      "line": 6
+    },
+    {
+      "key": "49e7c784-01f2-42df-a290-28d751c9e547",
+      "rule": "java:S1128",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this unnecessary import: same package classes are always implicitly imported.",
+      "component": "event-management-microservices:microservices/logistics-client/src/test/java/tn/fst/logisticsclient/config/ResilientCallsTest.java",
+      "line": 10
+    },
+    {
+      "key": "20635224-5633-439b-a8ff-341ea0400d66",
+      "rule": "java:S2925",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this use of \"Thread.sleep()\".",
+      "component": "event-management-microservices:microservices/logistics-client/src/test/java/tn/fst/logisticsclient/config/ResilientCallsTest.java",
+      "line": 48
+    },
+    {
+      "key": "92e761d1-03c8-486f-8689-d8fe4e20243f",
+      "rule": "java:S2925",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this use of \"Thread.sleep()\".",
+      "component": "event-management-microservices:microservices/logistics-client/src/test/java/tn/fst/logisticsclient/config/ResilientCallsTest.java",
+      "line": 57
+    },
+    {
+      "key": "73b2fa51-bb0f-4926-b597-ee3b9e7d7d52",
+      "rule": "java:S125",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This block of commented-out lines of code should be removed.",
+      "component": "event-management-microservices:microservices/logistics-service/src/main/java/tn/fst/logistics/controllers/LogisticsController.java",
+      "line": 34
+    },
+    {
+      "key": "2d7b3db7-3263-4ab6-9073-526010b532bf",
+      "rule": "java:S125",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This block of commented-out lines of code should be removed.",
+      "component": "event-management-microservices:microservices/logistics-service/src/main/java/tn/fst/logistics/controllers/LogisticsController.java",
+      "line": 41
+    },
+    {
+      "key": "d1950509-ceca-4a7b-ad4e-d2c6921e3494",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/logistics-service/src/main/java/tn/fst/logistics/controllers/LogisticsErrors.java",
+      "line": 12
+    },
+    {
+      "key": "bad00e9a-bd04-40fd-ae1b-4ab9f98f3540",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/logistics-service/src/main/java/tn/fst/logistics/controllers/LogisticsErrors.java",
+      "line": 16
+    },
+    {
+      "key": "cb1d391d-7eb7-4826-bbd9-0a3c3a6aa1bc",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/participant-service/src/main/java/tn/fst/participants/api/ApiErrors.java",
+      "line": 16
+    },
+    {
+      "key": "89f0b547-9a64-4e30-ad76-c8d29e5b79f8",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/participant-service/src/main/java/tn/fst/participants/api/ApiErrors.java",
+      "line": 18
+    },
+    {
+      "key": "d2b51b19-9a97-42b5-8917-cfdd1462420b",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/participant-service/src/main/java/tn/fst/participants/api/ApiErrors.java",
+      "line": 20
+    },
+    {
+      "key": "067a4aaf-f1f8-4af6-9409-8b38c7354252",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/participant-service/src/main/java/tn/fst/participants/api/ApiErrors.java",
+      "line": 22
+    },
+    {
+      "key": "6800e10f-e66d-4163-8992-86d1496168bd",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/participant-service/src/main/java/tn/fst/participants/api/ApiErrors.java",
+      "line": 24
+    },
+    {
+      "key": "afa5d943-ffd8-43d1-b05b-e5ee9485812b",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/participant-service/src/main/java/tn/fst/participants/api/ApiErrors.java",
+      "line": 25
+    },
+    {
+      "key": "740a52ff-bd5a-4782-b771-b32e7a816b5e",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/api/ApiErrors.java",
+      "line": 13
+    },
+    {
+      "key": "3814177d-b33f-4270-9b5f-f9eb4ecccecf",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/api/ApiErrors.java",
+      "line": 15
+    },
+    {
+      "key": "85ce793c-6518-4181-a1ee-17ddb9a959ee",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/api/ApiErrors.java",
+      "line": 17
+    },
+    {
+      "key": "dd92d8fb-a1a0-4b27-a3a3-79588eb2c1f9",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/api/ApiErrors.java",
+      "line": 18
+    },
+    {
+      "key": "70ba1eff-3a5c-43cb-a910-392712176391",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/api/DependencyErrors.java",
+      "line": 12
+    },
+    {
+      "key": "30b2daa1-c987-422e-aef0-aac807631563",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/api/DependencyErrors.java",
+      "line": 13
+    },
+    {
+      "key": "6ebf635c-7b75-452c-b990-5291f1167229",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/api/DependencyErrors.java",
+      "line": 14
+    },
+    {
+      "key": "3aa53e91-a2f8-4057-9d89-e8d675fcf1be",
+      "rule": "java:S1452",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Remove usage of generic wildcard type.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/api/DependencyErrors.java",
+      "line": 15
+    },
+    {
+      "key": "d6a735b9-8eb3-436b-9bd7-908cd6143670",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"limit\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/integration/DependencyCalls.java",
+      "line": 11
+    },
+    {
+      "key": "a7468458-f9b0-46b3-b4b1-06de74f659d6",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/integration/DependencyCalls.java",
+      "line": 13
+    },
+    {
+      "key": "813359b6-2720-4398-bab0-462fbb8ef6f7",
+      "rule": "java:S1128",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this unused import 'java.util.stream'.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 4
+    },
+    {
+      "key": "1be12a95-7717-4bd6-b7c2-f8aee42313ae",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"participants\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 14
+    },
+    {
+      "key": "cb86eaf1-c2bc-4d83-8fe9-c782e643ede6",
+      "rule": "java:S3972",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Move this \"if\" to a new line or add the missing \"else\".",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 18
+    },
+    {
+      "key": "dca29ac0-75bd-49c5-8566-fa66b630fbdd",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"seen\" on a separate line.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 18
+    },
+    {
+      "key": "e569d58c-4c15-4a63-92a1-629c4ef811ae",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 18
+    },
+    {
+      "key": "8ed19df9-ab17-4201-bc9f-39319c751994",
+      "rule": "java:S4276",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Refactor this code to use the more specialised Functional Interface 'ToIntFunction<T>'",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 19
+    },
+    {
+      "key": "fe1ff488-a244-43b4-93d0-1cffbdad99fe",
+      "rule": "java:S3776",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Refactor this method to reduce its Cognitive Complexity from 17 to the 15 allowed.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 19
+    },
+    {
+      "key": "75d8f692-349f-41f2-a222-a36d460bb15f",
+      "rule": "java:S3972",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Move this \"if\" to a new line or add the missing \"else\".",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 20
+    },
+    {
+      "key": "9de5ce28-5bf0-49d9-980b-6714d97edad8",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 20
+    },
+    {
+      "key": "d954a9f6-caa0-4b28-92c9-9c64c932e42c",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"map\" on a separate line.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 20
+    },
+    {
+      "key": "d9daf869-393e-4bfd-b08d-09f2368fca15",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 20
+    },
+    {
+      "key": "e03459b4-81c0-43ed-9d54-61be7030114c",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"values\" on a separate line.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 20
+    },
+    {
+      "key": "e4f47b8f-a950-4284-9945-ba598f872fdf",
+      "rule": "java:S3972",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "message": "Move this \"if\" to a new line or add the missing \"else\".",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 20
+    },
+    {
+      "key": "d8774be6-ced1-4d3f-8e9a-c3925466401b",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"logisticsIds\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 29
+    },
+    {
+      "key": "73a5cc1f-bf6f-4371-b59c-dc02850efb11",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"p\" and all following declarations on a separate line.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 33
+    },
+    {
+      "key": "f48de468-2033-4d45-881c-504043cfe551",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 39
+    },
+    {
+      "key": "09205292-4bfb-412f-ba75-c25e52b0deb0",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"ps\" on a separate line.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 42
+    },
+    {
+      "key": "f7175a3f-7f57-40ca-862b-d97f359743bd",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 42
+    },
+    {
+      "key": "6df94f5f-204f-4572-b40f-76d58edc21bf",
+      "rule": "java:S2681",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 43
+    },
+    {
+      "key": "3916fd01-593f-4e6b-80ec-408e6b1a5156",
+      "rule": "java:S1659",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Declare \"today\" on a separate line.",
+      "component": "event-management-microservices:microservices/statistics-service/src/main/java/tn/fst/statistics/services/StatisticsService.java",
+      "line": 45
+    }
+  ],
+  "hotspots": {
+    "pageIndex": 1,
+    "pageSize": 500,
+    "total": 0
+  },
+  "runtimePreservation": {
+    "applicationRestarted": false,
+    "time": "2026-12-10T08:55:10.5500855Z",
+    "eventHistories": [
+      {
+        "historyEntries": 6,
+        "eventId": 2,
+        "preserved": true
+      },
+      {
+        "historyEntries": 2,
+        "eventId": 5,
+        "preserved": true
+      },
+      {
+        "historyEntries": 2,
+        "eventId": 6,
+        "preserved": true
+      },
+      {
+        "historyEntries": 2,
+        "eventId": 7,
+        "preserved": true
+      },
+      {
+        "historyEntries": 1,
+        "eventId": 1,
+        "preserved": true
+      },
+      {
+        "historyEntries": 4,
+        "eventId": 4,
+        "preserved": true
+      },
+      {
+        "historyEntries": 1,
+        "eventId": 3,
+        "preserved": true
+      }
+    ],
+    "monolithStarted": false,
+    "run": "C:\\Projet-Microsevices\\event-management-microservices\\target\\application-20261209-215101",
+    "runtimeJarsUnchanged": true,
+    "monitorAlive": true,
+    "prometheusUp": 10
+  },
+  "npmAudit": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 19,
+      "high": 1,
+      "critical": 3,
+      "total": 23
+    },
+    "highOrCritical": [
+      {
+        "package": "cross-spawn",
+        "severity": "critical",
+        "range": "7.0.0 - 7.1.0",
+        "fixAvailable": true
+      },
+      {
+        "package": "tar",
+        "severity": "high",
+        "range": "<=8.0.1",
+        "fixAvailable": true
+      },
+      {
+        "package": "tinypool",
+        "severity": "critical",
+        "range": "<=2.1.1",
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "vitest",
+        "severity": "critical",
+        "range": "0.0.95 - 4.1.10",
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      }
+    ]
+  },
+  "frontend": {
+    "tests": 52,
+    "linesPercent": 82.49,
+    "branchesPercent": 75.79,
+    "functionsPercent": 27.39,
+    "productionBuild": "passed",
+    "sourceMapping": {
+      "mapped": 27,
+      "generatedRecords": [
+        {
+          "source": "dist/test-out/20261210T084718866Z-ddcde48e/chunk-M65JKFVJ.js",
+          "reason": "generated test bundle; no repository source"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "One pre-existing CQRS HTTP 202 rule finding remains visible; no suppression.",
+    "Jenkins pipeline added but not executed.",
+    "Backend fixes tested in isolated output; runtime JARs were intentionally not redeployed.",
+    "Community security analysis is limited; npm dependency findings remain separately actionable.",
+    "Scanner emits reactor-artifact and cross-module aggregate source warnings; no unresolved frontend LCOV source paths are accepted.",
+    "Old Sonar container and volumes were not started or modified."
+  ],
+  "worktreeSourceFingerprint": {
+    "files": 218,
+    "sha256": "2dfad23d47e6c632f0926e8b33320b813f1c9b32f1bb46fddb4c34cc847f369e"
+  }
+}
