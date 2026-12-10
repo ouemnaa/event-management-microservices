@@ -14,7 +14,7 @@ import tn.fst.logisticsclient.services.ResilientCalls;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(properties={"spring.config.name=isolated-test", "spring.config.import=", "spring.cloud.config.enabled=false", "eureka.client.enabled=false",
- "spring.cloud.openfeign.client.config.default.read-timeout=50", "logistics.resilience.permits=100",
+ "spring.cloud.openfeign.client.config.default.read-timeout=1000", "logistics.resilience.permits=100",
  "logistics.resilience.retry-delay=1ms"},webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT)
 class FeignHttpTest {
  static HttpServer backend;
@@ -72,7 +72,7 @@ class FeignHttpTest {
   assertThat(get("/client/logistics/1").statusCode()).isEqualTo(502);assertThat(attempts).hasValue(1);
  }
  @Test void timeoutRetriesAndReturns504() throws Exception {
-  delay=150;assertThat(get("/client/logistics/1").statusCode()).isEqualTo(504);assertThat(attempts).hasValue(3);
+  delay=1500;assertThat(get("/client/logistics/1").statusCode()).isEqualTo(504);assertThat(attempts).hasValue(3);
  }
  @Test void openCircuitReturnsFallbackWithoutNetwork() throws Exception {
   calls.breaker().transitionToOpenState();var response=get("/client/logistics/1");

@@ -35,7 +35,7 @@ function Lifecycle([string]$mode,[string]$label){
  $s=State;$args=@('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+(Join-Path $PSScriptRoot 'Start-Application.ps1')+'"'),'-Mode',$mode,'-StateFile',('"'+[IO.Path]::GetFullPath($StateFile)+'"'))
  if($mode -eq 'Start'){
   $args+=@('-StorageFile',('"'+$s.storageFile+'"'))
-  foreach($property in $s.settings.PSObject.Properties){if($property.Name -eq 'NativeObservability'){if($property.Value){$args+='-NativeObservability'}}else{$args+=@('-'+$property.Name,[string]$property.Value)}}
+  foreach($property in $s.settings.PSObject.Properties){if($property.Name -in @('NativeObservability','ArchitectureLab')){if($property.Value){$args+=('-'+$property.Name)}}else{$args+=@('-'+$property.Name,[string]$property.Value)}}
   if($s.withoutAxon){$args+='-WithoutAxon'}
  }
  $child=Start-Process powershell.exe -ArgumentList $args -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $root "$label.log") -RedirectStandardError (Join-Path $root "$label.err.log")
@@ -64,7 +64,7 @@ try{
   if(Test-Path -LiteralPath $EvidenceFile){throw 'Evidence exists; inspect it instead of replacing the baseline'}
   $s=State;$evidence=[pscustomobject]@{started=[DateTime]::UtcNow.ToString('o');phase='preparing';storageId=$s.storageId;checks=@();baseline=$null;crashes=@();stopCheck=$null}
   Save
-  foreach($entry in $s.processes|Where-Object {$_.name -ne 'angular'}){Check "Baseline owned healthy: $($entry.name)" ([bool](Get-RecoveryOwned $entry) -and (Invoke-RestMethod ($entry.url+'/actuator/health') -TimeoutSec 5).status -eq 'UP')}
+  foreach($entry in $s.processes|Where-Object {$_.name -notin @('angular','lab-database-proxy')}){Check "Baseline owned healthy: $($entry.name)" ([bool](Get-RecoveryOwned $entry) -and (Invoke-RestMethod ($entry.url+'/actuator/health') -TimeoutSec 5).status -eq 'UP')}
   $evidence.baseline=Snapshot;$evidence.phase='prepared';Save
   Check 'Baseline actual CQRS connection ready' ([bool](Read-Api '/api/v1/events/cqrs/status').axonConnected)
   exit

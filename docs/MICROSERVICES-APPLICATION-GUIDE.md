@@ -190,3 +190,8 @@ Earlier failed attempts remain separate from successful evidence. Build/test log
 
 
 Final verification totals for this milestone: **25 Angular tests + 31 Events/CQRS Maven tests**, **19 launcher/API assertions + 11 real-browser assertions + 53 business runtime assertions**. All final runs passed. Launcher partial-mode Preflight and Status were also exercised; script syntax checks passed. Final cleanup found zero listeners on the verification application/telemetry/MySQL ports, and the existing MySQL80 service remained running. The working tree is checkpointed with focused Conventional Commits; no push is performed.
+
+
+## Interactive Architecture Lab
+
+The opt-in local demonstration workspace is at `/architecture-lab`. See [MICROSERVICES-ARCHITECTURE-LAB.md](MICROSERVICES-ARCHITECTURE-LAB.md) for the allowlisted scenario catalog, actual acceptance evidence, safety boundary and approved activation commands. Normal startup keeps privileged execution disabled. Never run disruptive experiments during unrelated application use.

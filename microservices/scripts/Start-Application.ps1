@@ -1,6 +1,6 @@
 param(
  [ValidateSet('Preflight','Build','Start','Status','Stop','DemoData')][string]$Mode='Preflight',
- [switch]$NativeObservability,[switch]$WithoutAxon,[switch]$InitializeDatabases,
+ [switch]$NativeObservability,[switch]$WithoutAxon,[switch]$InitializeDatabases,[switch]$ArchitectureLab,[int]$LabDatabaseProxyPort=18771,
  [int]$GatewayPort=18080,[int]$FrontendPort=4200,[int]$LogisticsPort=18081,[int]$ReplicaPort=18082,
  [int]$DatabasePort=3306,[string]$DatabaseHost='127.0.0.1',
  [string]$MySql='C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe',
@@ -15,12 +15,14 @@ $axon=Join-Path $repo 'microservices/infrastructure/axon/compose.yml'
 . (Join-Path $PSScriptRoot 'ApplicationStorage.ps1')
 . (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
 . (Join-Path $PSScriptRoot 'ApplicationRecovery.ps1')
+. (Join-Path $PSScriptRoot 'ArchitectureLab.ps1')
 function Read-State{if(Test-Path $StateFile){Read-RecoveryState $StateFile}else{$null}}
 function Save-State{$parent=Split-Path $StateFile;New-Item -ItemType Directory -Force $parent|Out-Null;Write-RecoveryState $StateFile $state}
 function Get-Owned($entry){$p=Get-Process -Id $entry.pid -ErrorAction SilentlyContinue;if($p -and $p.StartTime.ToUniversalTime().Ticks -eq [long]$entry.startTicks -and $p.Path -eq $entry.executable){return $p};return $null}
 function Stop-State($saved){
  # Validate the complete container stop plan before stopping any application process.
  $containers=@(foreach($stack in @($saved.stacks)){Get-ApplicationOwnedContainers $stack $repo})
+ Stop-ArchitectureLab $saved $StateFile $repo
  # Disable first, then reload the state under the same lock used for spawn/publication.
  if(Test-Path -LiteralPath $StateFile){Disable-ApplicationRecovery $StateFile;$saved=Read-State}
  if($saved.recovery -and $saved.recovery.monitor){$monitor=Get-RecoveryOwned $saved.recovery.monitor;if($monitor){if(-not$monitor.WaitForExit(15000)){Stop-Process -Id $monitor.Id -Force;$null=$monitor.WaitForExit(5000)}}}
@@ -56,6 +58,7 @@ Get-CimInstance Win32_OperatingSystem|Select-Object FreePhysicalMemory,TotalVisi
 Get-Service MySQL80 -ErrorAction SilentlyContinue|Select-Object Name,Status|Format-Table -AutoSize|Out-String|Write-Output
 $ports=@(8888,8761,$GatewayPort,$FrontendPort,$LogisticsPort,$ReplicaPort,8083,8084,8085,8086,8087,19090,13000,19411)
 if(-not$WithoutAxon){$ports+=8024,8124}
+if($ArchitectureLab){if($WithoutAxon){throw "Architecture Lab requires the full Axon application"};$ports+=$LabDatabaseProxyPort}
 if(($ports|Select-Object -Unique).Count -ne $ports.Count){throw 'Configured ports must be distinct'}
 $ownedInfrastructurePorts=@()
 if($Mode -eq 'Start' -and $dockerAvailable -and (Test-Path -LiteralPath $StorageFile)){
@@ -87,7 +90,7 @@ if(-not$WithoutAxon -and -not$storage.axon){throw 'This storage manifest has no 
 if(-not$WithoutAxon -and $env:AXON_CONTEXT -and $env:AXON_CONTEXT -ne $storage.axon.context){throw 'AXON_CONTEXT conflicts with pinned storage'}
 if($InitializeDatabases){& (Join-Path $PSScriptRoot 'Initialize-BusinessDatabases.ps1') -MySql $MySql -DatabaseHost $DatabaseHost -DatabasePort $DatabasePort -IncludeFeedback}
 $run=Join-Path $repo ('target/application-'+(Get-Date -Format yyyyMMdd-HHmmss));New-Item -ItemType Directory -Force $run|Out-Null
-$state=[pscustomobject]@{status='starting';run=$run;gateway="http://127.0.0.1:$GatewayPort";frontend="http://127.0.0.1:$FrontendPort";processes=@();stacks=@();recovery=@{enabled=$false;status='startup';monitor=$null;heartbeatUtc=$null;maxAttempts=3;pollSeconds=2};withoutAxon=[bool]$WithoutAxon;storageId=$storage.storageId;storageFile=[IO.Path]::GetFullPath($StorageFile);settings=@{GatewayPort=$GatewayPort;FrontendPort=$FrontendPort;LogisticsPort=$LogisticsPort;ReplicaPort=$ReplicaPort;DatabaseHost=$DatabaseHost;DatabasePort=$DatabasePort;NativeObservability=[bool]$NativeObservability}};Save-State
+$state=[pscustomobject]@{status='starting';run=$run;gateway="http://127.0.0.1:$GatewayPort";frontend="http://127.0.0.1:$FrontendPort";processes=@();stacks=@();recovery=@{enabled=$false;status='startup';monitor=$null;heartbeatUtc=$null;maxAttempts=3;pollSeconds=2};withoutAxon=[bool]$WithoutAxon;storageId=$storage.storageId;storageFile=[IO.Path]::GetFullPath($StorageFile);lab=@{proxyDirectory=(Join-Path $run "lab-proxy")};settings=@{ArchitectureLab=[bool]$ArchitectureLab;LabDatabaseProxyPort=$LabDatabaseProxyPort;GatewayPort=$GatewayPort;FrontendPort=$FrontendPort;LogisticsPort=$LogisticsPort;ReplicaPort=$ReplicaPort;DatabaseHost=$DatabaseHost;DatabasePort=$DatabasePort;NativeObservability=[bool]$NativeObservability}};Save-State
 $environment=@{}
 function Set-Env($name,$value){if(-not$environment.ContainsKey($name)){$environment[$name]=[Environment]::GetEnvironmentVariable($name,'Process')};[Environment]::SetEnvironmentVariable($name,$value,'Process')}
 function Start-Owned($name,$file,$arguments,$directory,$url){
@@ -97,8 +100,18 @@ function Start-Owned($name,$file,$arguments,$directory,$url){
  if($entry.recoverable){$entry.launchFile=Save-RecoveryLaunch $entry $file $arguments $directory $run $repo;Save-State}
 }
 function Wait-Ready($url,[int]$seconds=120){$deadline=(Get-Date).AddSeconds($seconds);do{try{$r=Invoke-WebRequest -UseBasicParsing -Uri $url -Headers $(if($url.StartsWith($state.gateway+'/') -or $url.StartsWith($state.frontend+'/api/')){$gatewayHeaders}else{@{}}) -TimeoutSec 3;if($r.StatusCode -eq 200){return}}catch{};Start-Sleep -Milliseconds 500}while((Get-Date)-lt$deadline);throw "Readiness timed out: $url. Logs: $run"}
-function Start-Java($module,$port,$label=$module){$args=@('-Xmx256m','-jar',(Join-Path $repo "microservices/$module/target/$module-0.0.1-SNAPSHOT.jar"),"--server.port=$port");if($module -eq 'events-service'){$args+='--spring.profiles.active=cqrs'};Start-Owned $label 'java' $args $repo "http://127.0.0.1:$port";Wait-Ready "http://127.0.0.1:$port/actuator/health"}
+function Start-Java($module,$port,$label=$module){
+ $args=@('-Xmx256m','-jar',(Join-Path $repo "microservices/$module/target/$module-0.0.1-SNAPSHOT.jar"),"--server.port=$port")
+ if($module -eq 'events-service'){$args+='--spring.profiles.active=cqrs'}
+ if($ArchitectureLab){
+  if($module -in @('logistics-service','logistics-client')){$args+='--spring.profiles.active=demo'}
+  if($module -eq 'api-gateway'){$args+='--spring.profiles.active=architecture-lab';$args+='--architecture-lab.enabled=true';$args+=('--architecture-lab.state-file='+[IO.Path]::GetFullPath($StateFile))}
+  if($module -in @('events-service','participant-service','logistics-service','feedback-service')){$args+='--management.endpoint.health.show-components=always'}
+ }
+ Start-Owned $label 'java' $args $repo "http://127.0.0.1:$port";Wait-Ready "http://127.0.0.1:$port/actuator/health"
+}
 try{
+ Set-Env 'ARCHITECTURE_LAB_ENABLED' $(if($ArchitectureLab){'true'}else{'false'})
  Set-Env 'GATEWAY_USERNAME' $gatewayCredentials.username;Set-Env 'GATEWAY_PASSWORD_HASH' $gatewayCredentials.hash
  foreach($entry in (Get-ApplicationStorageEnvironment $storage).GetEnumerator()){Set-Env $entry.Key $entry.Value}
  Set-Env 'CONFIG_SERVER_URL' 'http://127.0.0.1:8888';Set-Env 'EUREKA_URL' 'http://127.0.0.1:8761/eureka/';Set-Env 'ZIPKIN_ENDPOINT' 'http://127.0.0.1:19411/api/v2/spans';Set-Env 'AXON_SERVERS' $(if($WithoutAxon){'127.0.0.1:1'}else{"localhost:$($storage.axon.grpcPort)"});Set-Env 'SERVER_PORT' $null
@@ -120,7 +133,7 @@ try{
   $tools=Join-Path $repo 'target/observability-tools';$prom=Join-Path $tools 'prometheus-3.5.0.windows-amd64/prometheus.exe';$graf=Join-Path $tools 'grafana-12.3.0';if(-not(Test-Path $prom)){throw 'Run Install-ObservabilityTools.ps1 first'}
   $config=(Get-Content (Join-Path $observability 'prometheus/prometheus.yml') -Raw).Replace('/etc/prometheus/targets.json',$targetsFile.Replace('\','/'));$configFile=Join-Path $run 'prometheus.yml';Set-Content $configFile $config
   Start-Owned 'prometheus' $prom @("--config.file=$configFile",'--web.listen-address=127.0.0.1:19090',"--storage.tsdb.path=$($storage.observability.prometheusPath)") $repo 'http://127.0.0.1:19090'
-  Set-Env 'QUERY_PORT' '19411';Start-Owned 'zipkin' 'java' @('-Xmx256m','-jar',(Join-Path $tools 'zipkin.jar')) $repo 'http://127.0.0.1:19411'
+  Set-Env 'QUERY_PORT' '19411';Set-Env 'MEM_MAX_SPANS' '10000';Start-Owned 'zipkin' 'java' @('-Xmx256m','-XX:ActiveProcessorCount=2','-XX:+ExitOnOutOfMemoryError','-jar',(Join-Path $tools 'zipkin.jar')) $repo 'http://127.0.0.1:19411'
   foreach($pair in @(@('GF_SERVER_HTTP_ADDR','127.0.0.1'),@('GF_SERVER_HTTP_PORT','13000'),@('GF_SECURITY_ADMIN_USER','demo-admin'),@('GF_AUTH_ANONYMOUS_ENABLED','false'),@('GF_USERS_ALLOW_SIGN_UP','false'),@('GF_PATHS_DATA',"$($storage.observability.grafanaPath)"),@('GF_PATHS_LOGS',"$run/grafana-logs"),@('GF_PATHS_PROVISIONING',"$observability/grafana/provisioning"),@('PROMETHEUS_URL','http://127.0.0.1:19090'),@('DASHBOARDS_PATH',"$observability/grafana/dashboards"))){Set-Env $pair[0] $pair[1]}
   if(-not$env:GRAFANA_ADMIN_PASSWORD){throw 'Set GRAFANA_ADMIN_PASSWORD even for native Grafana; it is never stored in launcher state'};Set-Env 'GF_SECURITY_ADMIN_PASSWORD' $env:GRAFANA_ADMIN_PASSWORD
   New-Item -ItemType Directory -Force $env:GF_PATHS_DATA,$env:GF_PATHS_LOGS|Out-Null
@@ -132,6 +145,13 @@ try{
   $stack.containerIds=@((Get-ApplicationOwnedContainers $stack $repo).Id);Save-State
  }
  Wait-Ready 'http://127.0.0.1:19090/-/ready';Wait-Ready 'http://127.0.0.1:13000/api/health';Wait-Ready 'http://127.0.0.1:19411/health'
+ if($ArchitectureLab){
+  New-Item -ItemType Directory -Force $state.lab.proxyDirectory|Out-Null
+  Start-Owned 'lab-database-proxy' 'python.exe' @((Join-Path $PSScriptRoot 'probes/database_fault_proxy.py'),[string]$LabDatabaseProxyPort,$DatabaseHost,[string]$DatabasePort,$state.lab.proxyDirectory) $repo "http://127.0.0.1:$LabDatabaseProxyPort"
+  $deadline=[DateTime]::UtcNow.AddSeconds(10)
+  while(-not(Test-Path (Join-Path $state.lab.proxyDirectory 'proxy-ready'))){if([DateTime]::UtcNow -gt $deadline){throw 'Lab-only database proxy failed to become ready'};Start-Sleep -Milliseconds 100}
+  Set-Env 'LOGISTICS_DB_URL' "jdbc:mysql://127.0.0.1:$LabDatabaseProxyPort/logistics_db?connectTimeout=1000&socketTimeout=3000"
+ }
  Start-Java 'config-server' 8888;Wait-Ready 'http://127.0.0.1:8888/events-service/default';Start-Java 'eureka-server' 8761
  Start-Java 'participant-service' 8085;Start-Java 'events-service' 8084;Start-Java 'logistics-service' $LogisticsPort;Start-Java 'logistics-service' $ReplicaPort 'logistics-replica';Start-Java 'logistics-client' 8083;Start-Java 'feedback-service' 8086;Start-Java 'statistics-service' 8087;Start-Java 'api-gateway' $GatewayPort
  Wait-Ready "$($state.gateway)/api/v1/events";Wait-Ready "$($state.gateway)/api/v1/participants"

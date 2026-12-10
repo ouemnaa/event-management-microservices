@@ -7,6 +7,7 @@ import { EventDetailComponent } from './features/event-detail.component';
 import { EventsListComponent } from './features/events-list.component';
 
 export const routes: Routes = [
+  { path: 'architecture-lab', loadComponent: () => import('./features/architecture-lab.component').then(m => m.ArchitectureLabComponent), title: 'Architecture Lab | Eventra' },
   { path: 'management', component: ManagementComponent, title: 'Participants and resources' },
   { path: 'logistics', component: Logistics, title: 'Logistics' },
   { path: 'dashboard', component: DashboardComponent, title: 'Dashboard · Events' },

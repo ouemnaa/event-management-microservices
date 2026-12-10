@@ -41,7 +41,8 @@ services:
     restart: "on-failure:3"
     ports: ['127.0.0.1:${ZIPKIN_PORT:-19411}:9411']
     environment:
-      JAVA_OPTS: -Xms64m -Xmx256m
+      JAVA_OPTS: -Xms64m -Xmx256m -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError
+      MEM_MAX_SPANS: 10000
     healthcheck:
       test: ['CMD', 'docker-healthcheck']
       interval: 5s

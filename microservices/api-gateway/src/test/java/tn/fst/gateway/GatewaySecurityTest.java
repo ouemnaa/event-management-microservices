@@ -16,6 +16,11 @@ class GatewaySecurityTest extends GatewaySecurityFixture {
   return client.send(request.build(),HttpResponse.BodyHandlers.ofString());
  }
  @Test void businessReadRequiresAuthentication()throws Exception{assertThat(request("/api/v1/events",null,"GET",null).statusCode()).isEqualTo(401);}
+ @Test void labRemainsProtectedAndDisabledOutsideExplicitProfile()throws Exception{
+  assertThat(request("/lab/status",null,"GET",null).statusCode()).isEqualTo(401);
+  assertThat(request("/lab/status",basic(),"GET",null).statusCode()).isEqualTo(404);
+  assertThat(request("/lab/runs",basic(),"POST",null).statusCode()).isEqualTo(403);
+ }
  @Test void invalidCredentialsAreRejected()throws Exception{assertThat(request("/auth/session","Basic aW52YWxpZDppbnZhbGlk","GET",null).statusCode()).isEqualTo(401);}
  @Test void authenticatedIdentityAndMaskedCsrfAvailable()throws Exception{var r=request("/auth/session",basic(),"GET",null);assertThat(r.statusCode()).isEqualTo(200);assertThat(r.body()).contains(USER,"csrfToken");assertThat(r.headers().firstValue("Cache-Control").orElse("")).contains("no-store");}
  @Test void csrfRequiredEvenWithValidBasic()throws Exception{assertThat(request("/api/v1/events",basic(),"POST",null).statusCode()).isEqualTo(403);}

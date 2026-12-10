@@ -1,0 +1,5319 @@
+{
+  "date": "2026-12-10",
+  "url": "http://localhost:4200/architecture-lab",
+  "source": "FRESH_LIVE",
+  "acceptance": {
+    "started": "2026-12-10T15:47:14.811Z",
+    "checks": [
+      {
+        "name": "Authenticated navigation exposes Architecture Lab",
+        "passed": true
+      },
+      {
+        "name": "Lab status rejects unauthorized callers",
+        "passed": true
+      },
+      {
+        "name": "HTTP shell-like operation is rejected",
+        "passed": true
+      },
+      {
+        "name": "Actual architecture snapshot includes all owning databases",
+        "passed": true
+      },
+      {
+        "name": "All actual business instances are registered",
+        "passed": true
+      },
+      {
+        "name": "Verified prior actual discovery run before resume",
+        "passed": true,
+        "details": {
+          "id": "fd3ed24b-e337-4712-8632-9525361b2d3c"
+        }
+      },
+      {
+        "name": "Verified prior actual gateway run before resume",
+        "passed": true,
+        "details": {
+          "id": "7704227b-ccd0-4a6c-8459-7ea29c2804c2"
+        }
+      },
+      {
+        "name": "Verified prior actual feign run before resume",
+        "passed": true,
+        "details": {
+          "id": "0a322ce1-3d8e-4f6f-a666-bc21424e3916"
+        }
+      },
+      {
+        "name": "Verified prior actual balance run before resume",
+        "passed": true,
+        "details": {
+          "id": "adb92bd4-2895-424f-a1cf-0c9f48311d63"
+        }
+      },
+      {
+        "name": "Verified prior actual rate-limit run before resume",
+        "passed": true,
+        "details": {
+          "id": "233aaa21-7cb8-405d-a738-01003fefcd33"
+        }
+      },
+      {
+        "name": "Verified prior actual circuit run before resume",
+        "passed": true,
+        "details": {
+          "id": "836ae9a9-848f-4ead-90fb-fde12e2a26a6"
+        }
+      },
+      {
+        "name": "Verified prior actual five-failures run before resume",
+        "passed": true,
+        "details": {
+          "id": "b1f1c27d-1c9c-4b29-bee1-3b38f96ca2fe"
+        }
+      },
+      {
+        "name": "Verified prior actual recovery run before resume",
+        "passed": true,
+        "details": {
+          "id": "0cdc37f2-4bbb-4abb-8634-8b665ba80087"
+        }
+      },
+      {
+        "name": "Verified prior actual cqrs run before resume",
+        "passed": true,
+        "details": {
+          "id": "63c96e32-22b5-4c9c-8cf9-07997b88031c"
+        }
+      },
+      {
+        "name": "Fresh real tracing assertions pass",
+        "passed": true,
+        "details": {
+          "id": "e26be671-63b3-4c9a-95fd-5adef68057b6",
+          "assertions": 11,
+          "durationMs": 5466
+        }
+      },
+      {
+        "name": "tracing publishes successful restoration checks",
+        "passed": true
+      },
+      {
+        "name": "Conflicting concurrent scenario is rejected",
+        "passed": true
+      },
+      {
+        "name": "Cancellation during actual datasource fault restores normal health",
+        "passed": true
+      },
+      {
+        "name": "Actual report export contains neither credentials nor auth headers",
+        "passed": true
+      },
+      {
+        "name": "Application returns to actual healthy state",
+        "passed": true,
+        "details": [
+          {
+            "id": "lab-database-proxy",
+            "health": "UP"
+          },
+          {
+            "id": "config-server",
+            "health": "UP"
+          },
+          {
+            "id": "eureka-server",
+            "health": "UP"
+          },
+          {
+            "id": "participant-service",
+            "health": "UP"
+          },
+          {
+            "id": "events-service",
+            "health": "UP"
+          },
+          {
+            "id": "logistics-service",
+            "health": "UP"
+          },
+          {
+            "id": "logistics-replica",
+            "health": "UP"
+          },
+          {
+            "id": "logistics-client",
+            "health": "UP"
+          },
+          {
+            "id": "feedback-service",
+            "health": "UP"
+          },
+          {
+            "id": "statistics-service",
+            "health": "UP"
+          },
+          {
+            "id": "api-gateway",
+            "health": "UP"
+          },
+          {
+            "id": "angular",
+            "health": "UP"
+          },
+          {
+            "id": "events_db",
+            "health": "UP"
+          },
+          {
+            "id": "participants_db",
+            "health": "UP"
+          },
+          {
+            "id": "logistics_db",
+            "health": "UP"
+          },
+          {
+            "id": "feedback_db",
+            "health": "UP"
+          },
+          {
+            "id": "axon-server",
+            "health": "UP"
+          },
+          {
+            "id": "grafana",
+            "health": "UP"
+          },
+          {
+            "id": "zipkin",
+            "health": "UP"
+          },
+          {
+            "id": "prometheus",
+            "health": "UP"
+          }
+        ]
+      },
+      {
+        "name": "Recovery remains enabled",
+        "passed": true
+      },
+      {
+        "name": "Lab fits a mobile viewport",
+        "passed": true
+      },
+      {
+        "name": "No browser exceptions",
+        "passed": true,
+        "details": []
+      },
+      {
+        "name": "Browser business requests go through same-origin Gateway proxy",
+        "passed": true
+      }
+    ],
+    "executions": [
+      {
+        "id": "fd3ed24b-e337-4712-8632-9525361b2d3c",
+        "scenario": "discovery",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "150C8C56214B2126F53BFE0F87C1999E49B8842CE0CDA11A50CD18A4A1998CBA",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:30:05.3024537Z",
+        "finished": "2026-12-10T15:30:10.2881094Z",
+        "durationMs": 4974,
+        "requests": [
+          {
+            "traceId": "1188b25b81be414199b634bdede3c3d4",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 245.46
+          },
+          {
+            "traceId": "4c8808d13d2c47a8a3e06dd3f0a570b4",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 151.24
+          },
+          {
+            "traceId": "6a0f86ec240a4d238bb2b5df9b19b6b5",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 175.72
+          },
+          {
+            "traceId": "a4f75ad2281d468fa2f09324f47be3c5",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 119.27
+          },
+          {
+            "traceId": "a6ea70a50354499d9343c57ea1e9c578",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 108.1
+          },
+          {
+            "traceId": "8c67ac047f2e424d91cefe0d1d9377e8",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 149.54
+          },
+          {
+            "traceId": "595da9c64c8840c293b78a56394bca69",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 110.47
+          },
+          {
+            "traceId": "e5ae6357a5054149a86fe0a2e3353ef9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 104.36
+          },
+          {
+            "traceId": "484b5c8b05a141638aa910f0ed8b720d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 105.3
+          },
+          {
+            "traceId": "0e186f82a41047daa47bc2d72e558fe9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 110.72
+          },
+          {
+            "traceId": "d0eb6beacfd74b6185b82ef932496103",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 114.58
+          },
+          {
+            "traceId": "29598114514c42fe845a3941453e52cd",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 107.71
+          },
+          {
+            "traceId": "b15199c3c7d94650b519b69bad0a74a2",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 104.27
+          },
+          {
+            "traceId": "737f0c913fe747069fe109d580448a79",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 104.13
+          },
+          {
+            "traceId": "e09951c671af44df88338aec200b738a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 106.79
+          },
+          {
+            "traceId": "983bb3cb3fc64318a398c2aa1ffdd494",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 109.42
+          },
+          {
+            "traceId": "54d3c6eb9cd24347aff0ccdbe755731f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 113.03
+          },
+          {
+            "traceId": "5a4696c3f0424da493f751fdb9cfb61f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 100.66
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:30:08.5695145Z",
+            "name": "Actual health/Eureka config-server",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:08.6083030Z",
+            "name": "Actual health/Eureka eureka-server",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:08.6759345Z",
+            "name": "Actual health/Eureka participant-service",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:08.7164810Z",
+            "name": "Actual health/Eureka events-service",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:08.7521091Z",
+            "name": "Actual health/Eureka logistics-service",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:08.7846994Z",
+            "name": "Actual health/Eureka logistics-replica",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:08.8232048Z",
+            "name": "Actual health/Eureka logistics-client",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:08.8542067Z",
+            "name": "Actual health/Eureka feedback-service",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:08.8855579Z",
+            "name": "Actual health/Eureka statistics-service",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:08.9194355Z",
+            "name": "Actual health/Eureka api-gateway",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:09.0808147Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:09.2405847Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:09.3875561Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:09.5387499Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:09.6942603Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:09.8483028Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:10.0105778Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:10.1792778Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED"
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          }
+        ],
+        "traces": []
+      },
+      {
+        "id": "7704227b-ccd0-4a6c-8459-7ea29c2804c2",
+        "scenario": "gateway",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "150C8C56214B2126F53BFE0F87C1999E49B8842CE0CDA11A50CD18A4A1998CBA",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:30:13.3887298Z",
+        "finished": "2026-12-10T15:30:17.2504296Z",
+        "durationMs": 3855,
+        "requests": [
+          {
+            "traceId": "943e468e80ea49cba70a214ed4f1735f",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 179.78
+          },
+          {
+            "traceId": "9ec1c158bec149acb087560f0220ebbd",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 109.92
+          },
+          {
+            "traceId": "1aa464d82e9044c18ae43563d21db292",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 105.28
+          },
+          {
+            "traceId": "81fe3b6ec17d40f48e094aa4994fb2dc",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 106.91
+          },
+          {
+            "traceId": "b7371a23927c4596aef0ca6782bdc9bd",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 105.55
+          },
+          {
+            "traceId": "d9e83da243944d2faf362a67e595f44d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 104.49
+          },
+          {
+            "traceId": "648b091d2dd7453585c6e6793463c94a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 106.05
+          },
+          {
+            "traceId": "50a8e9364ff54b46bb2f18105e8b5a9d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 106.12
+          },
+          {
+            "traceId": "01d603abb89740f092014155336b5182",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 101.96
+          },
+          {
+            "traceId": "d4b97de4797241c1b353e015c85002c3",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 99.65
+          },
+          {
+            "traceId": "3c17e41e922d4e179e1826e7d1f0612d",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 401,
+            "durationMs": 47.73
+          },
+          {
+            "traceId": "008bb9f0e44f4d3f9bbee3d82835a63e",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 401,
+            "durationMs": 2.06
+          },
+          {
+            "traceId": "ad32597ee19547c4860d8ceb4001fc36",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 117.13
+          },
+          {
+            "traceId": "f19bd3aab3ab486dafe8727d264e86ab",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 104.38
+          },
+          {
+            "traceId": "ffc1913c13bc4dc19b54d155bda9e3fb",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 99.73
+          },
+          {
+            "traceId": "e0e70af88e9942e69928317d091e1a79",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 102.5
+          },
+          {
+            "traceId": "e8bf135b26554459b5a5597c0fbe9034",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 105.97
+          },
+          {
+            "traceId": "048f5b114555464a9d5ab9fe8890b06d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 115.35
+          },
+          {
+            "traceId": "a4e7dec859554512b517d83edd803c4d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 105.41
+          },
+          {
+            "traceId": "c93a201ed20a4c1aacdd83ded3e893bf",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 109.31
+          },
+          {
+            "traceId": "49021774f17044ca88aebca5b9d3779d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 108.78
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:30:15.7498936Z",
+            "name": "Unauthenticated business request rejected",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:15.7983367Z",
+            "name": "Invalid credentials rejected",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:15.9615645Z",
+            "name": "Authenticated Gateway routing succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:16.1073571Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:16.2538469Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:16.3878731Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:16.5202184Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:16.6809481Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:16.8185343Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:16.9667650Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:17.1168327Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED"
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          }
+        ],
+        "traces": []
+      },
+      {
+        "id": "0a322ce1-3d8e-4f6f-a666-bc21424e3916",
+        "scenario": "feign",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "150C8C56214B2126F53BFE0F87C1999E49B8842CE0CDA11A50CD18A4A1998CBA",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:30:20.1752667Z",
+        "finished": "2026-12-10T15:30:24.0685709Z",
+        "durationMs": 3886,
+        "requests": [
+          {
+            "traceId": "d01048b0622749a592a68d033365222e",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 135.87
+          },
+          {
+            "traceId": "6053478ecbfc4b2ca1616b494abc3adf",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 99.94
+          },
+          {
+            "traceId": "f4168fcd887b40db804723caba8e822c",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 106.36
+          },
+          {
+            "traceId": "4946755ca3ef42428c0d5d9de0c13a8f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 106.55
+          },
+          {
+            "traceId": "4993478af1344809b670c8ea9647f2af",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 103.98
+          },
+          {
+            "traceId": "7741c9a730f943f1abeb4ddf136553e1",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 109.85
+          },
+          {
+            "traceId": "acb64a3ccd194c62ad812aeefebcfcdb",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 109.94
+          },
+          {
+            "traceId": "3d18fce1a0f94ac3a7f8f816f212b6f9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 111.94
+          },
+          {
+            "traceId": "47464bc59c3d45aaaf943cf1b3e475b9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 107.25
+          },
+          {
+            "traceId": "e29ac8a851b54c52adcccdc35beaf9ec",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 102.22
+          },
+          {
+            "traceId": "7bb30847eabc4797abc8f885b0d575e8",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 129.89
+          },
+          {
+            "traceId": "f20ee24ba33547c19b49b773e4f61e1b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 103.17
+          },
+          {
+            "traceId": "f364820b295a442a80bec2cd26badd5f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 103.69
+          },
+          {
+            "traceId": "baa55f33d2e24aefbba77e57101e462f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 112.28
+          },
+          {
+            "traceId": "4822056c1816431e95750480af902203",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 105.45
+          },
+          {
+            "traceId": "ea7db9f8f66e49a18656d11ae41b24f0",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 109.21
+          },
+          {
+            "traceId": "520c8b97465e4d189c50f64eb3db5419",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 116.16
+          },
+          {
+            "traceId": "faa571e0be614ab89c6ba6593f747610",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 103.9
+          },
+          {
+            "traceId": "70e26c5687a546d4801eff15058754d9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 105.39
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:30:22.5860212Z",
+            "name": "Actual Feign resource response matches numeric identifier",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:22.7300893Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:22.8711542Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:23.0202545Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:23.3130381Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:23.4836596Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:23.6598754Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:23.7973371Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:23.9377332Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED"
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          }
+        ],
+        "traces": []
+      },
+      {
+        "id": "adb92bd4-2895-424f-a1cf-0c9f48311d63",
+        "scenario": "balance",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "150C8C56214B2126F53BFE0F87C1999E49B8842CE0CDA11A50CD18A4A1998CBA",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:30:26.9876245Z",
+        "finished": "2026-12-10T15:30:38.0951781Z",
+        "durationMs": 11102,
+        "requests": [
+          {
+            "traceId": "a622f2d35c4b480eb03f5875337b6070",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 137.68
+          },
+          {
+            "traceId": "77bdd6a070d749adb2f0d0b1a5be95b7",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 95.06
+          },
+          {
+            "traceId": "f389150352084494a6eae77454d901b3",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 106.84
+          },
+          {
+            "traceId": "7920d6964c404ab7a49addaa0a026774",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 108.08
+          },
+          {
+            "traceId": "38757f2194994af6adde967b752892b7",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 104.37
+          },
+          {
+            "traceId": "4c16ad85f8b1410a888fff0fd353f341",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 99.56
+          },
+          {
+            "traceId": "2e28f4fdb0cb41dd998439ab5fa6f1e6",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 105.08
+          },
+          {
+            "traceId": "b7027358334e49a4aafb7f7789077d4b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 103.04
+          },
+          {
+            "traceId": "e257198576e74d8497a84ca899920ba1",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 107.14
+          },
+          {
+            "traceId": "256ff592861a42f6ac9dc17ebb9cf19d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 115.61
+          },
+          {
+            "traceId": "24ae6dde383745cea0587b17cdbad1eb",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 103.06
+          },
+          {
+            "traceId": "409b1c89e13741399a0879f1baeb3220",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 103.86
+          },
+          {
+            "traceId": "45a3a52cc7e5443c9199f225b66a8d1f",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 90.96
+          },
+          {
+            "traceId": "ed3739f86745443395afb191fa1c6bbc",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 96.55
+          },
+          {
+            "traceId": "1fe01898baf14d9a91c124a457ecb78c",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 109.39
+          },
+          {
+            "traceId": "9d46879526fe4e089301d7111fc5c21b",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 95.34
+          },
+          {
+            "traceId": "816ef698224749eab5844d1c3e2b0347",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 90.8
+          },
+          {
+            "traceId": "a9c5ce373a6f4f6591edfda618e2d71b",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 99.29
+          },
+          {
+            "traceId": "23a1caa9334f467a92887c40f798296b",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 97.43
+          },
+          {
+            "traceId": "72fd904fc4f54088b829d4a52848812d",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 94.02
+          },
+          {
+            "traceId": "c88753c1b0ac4b95a8a0548eebc678e1",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 90.95
+          },
+          {
+            "traceId": "c5048915af734c87b6b5e04fa04a4246",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 112.36
+          },
+          {
+            "traceId": "cde45bb0893041398dc4cc3f8e92cf0d",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 95.88
+          },
+          {
+            "traceId": "dd1c594da6f54954a520651f20c4f209",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 95.49
+          },
+          {
+            "traceId": "f539e3b258ae443d8c4c48dd2243e41c",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 91.58
+          },
+          {
+            "traceId": "f3c9b70468d346c5b1275d81f305a3e0",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 91.77
+          },
+          {
+            "traceId": "75a6b19b804f4cbd96dc89856e741f3b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 115.01
+          },
+          {
+            "traceId": "3558b3e2718249ee88f8d8b87182645d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 106.67
+          },
+          {
+            "traceId": "5e9d0ad6ce5549439abbf1c11f0451a7",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 119.41
+          },
+          {
+            "traceId": "e31d7d8e4fc04b54afc87a19d584c064",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 112.61
+          },
+          {
+            "traceId": "d4404df40f534a9e801a771710c2a1c0",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 103.28
+          },
+          {
+            "traceId": "b943f6fdec1d49e69232d835237da77b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 103.27
+          },
+          {
+            "traceId": "f126b2e61b9d41448662ecc7d05346ea",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 100.94
+          },
+          {
+            "traceId": "8325b838a79e4137a76c0813afcd872f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 108.49
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:30:29.7058817Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:30.1938857Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:30.6471807Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:31.0977322Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:31.5958217Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:32.0488018Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:32.5085936Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:32.9941746Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:33.4742601Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:33.9350887Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:34.4108457Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:34.9276053Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:35.3969303Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:35.8753847Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:36.3330687Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:36.7775002Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:36.7935066Z",
+            "name": "Both real Logistics instances serve requests",
+            "details": {
+              "18081": 8,
+              "18082": 8
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:36.9567089Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:37.1084481Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:37.2573733Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:37.4016391Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:37.5495386Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:37.6966371Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:37.8332127Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:37.9702891Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED",
+          "distribution": {
+            "18081": 8,
+            "18082": 8
+          }
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          }
+        ],
+        "traces": []
+      },
+      {
+        "id": "233aaa21-7cb8-405d-a738-01003fefcd33",
+        "scenario": "rate-limit",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "150C8C56214B2126F53BFE0F87C1999E49B8842CE0CDA11A50CD18A4A1998CBA",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:30:40.4148797Z",
+        "finished": "2026-12-10T15:30:47.3739520Z",
+        "durationMs": 6952,
+        "requests": [
+          {
+            "traceId": "f7beede0d2414e5d9e02c206661df436",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 129.39
+          },
+          {
+            "traceId": "6bb86dee65664bb4b829589307d33ad3",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 96.68
+          },
+          {
+            "traceId": "fd6696b057284161a544162f86dded97",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 101.62
+          },
+          {
+            "traceId": "1cc4f08f4d2d4d17954aa30aa2eb9837",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 108.78
+          },
+          {
+            "traceId": "ddb5726aa9f84df7915353055e65d13f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 105.66
+          },
+          {
+            "traceId": "b808dce168cf4cff85dd7b796be6df0a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 107.7
+          },
+          {
+            "traceId": "0df69373542741eea75065b762a7f509",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 106.38
+          },
+          {
+            "traceId": "b144f7d1e32440d9ae026510fbccfe31",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 103.33
+          },
+          {
+            "traceId": "1c93d08fc02f477c86a8236ce4e91c6e",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 102.64
+          },
+          {
+            "traceId": "847bdd8376964e48a9d33ffff6bbd9d2",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 101.56
+          },
+          {
+            "traceId": "7b35cbdd5b6c4b0cad5a89c766ed8cfd",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 95.18
+          },
+          {
+            "traceId": "0c78855ea79e4dcabaa26581e9af8f73",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 97.3
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 104.66,
+            "status": 200
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 106.75,
+            "status": 200
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 106.77,
+            "status": 429
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 106.78,
+            "status": 200
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 106.79,
+            "status": 429
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 106.8,
+            "status": 200
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 107.61,
+            "status": 429
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 107.64,
+            "status": 429
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 107.65,
+            "status": 429
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 107.66,
+            "status": 200
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 107.67,
+            "status": 429
+          },
+          {
+            "traceId": null,
+            "batch": "12 concurrent requests; duration measured until response collection",
+            "path": "/client/instance",
+            "method": "GET",
+            "durationMs": 107.68,
+            "status": 429
+          },
+          {
+            "traceId": "21f88c9f59c84cafa640883b8ebc4df4",
+            "method": "GET",
+            "path": "/client/instance",
+            "status": 200,
+            "durationMs": 92.46
+          },
+          {
+            "traceId": "9d93c44c555a4fe6832646bae691bc01",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 110.11
+          },
+          {
+            "traceId": "4e7108b8ee63406a98bbb16f05ce22bd",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 109.93
+          },
+          {
+            "traceId": "2bf7d10c9bc247f898c36cd801c38968",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 105.42
+          },
+          {
+            "traceId": "4b54dfe175e149d7998f493b71f26ef7",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 99.82
+          },
+          {
+            "traceId": "c6c1cd4441784091a1a5e3d17c7530d9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 115.53
+          },
+          {
+            "traceId": "f2f585981d57480cb201a0ccf4f4802d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 107.67
+          },
+          {
+            "traceId": "4db46f4d4b1343a69f72643f7d90ca63",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 104.01
+          },
+          {
+            "traceId": "2932bb5fdd434646956727b686624845",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 104.14
+          },
+          {
+            "traceId": "9efd4e88a15b4295a5bd1f446eaf9c2a",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 97.89
+          },
+          {
+            "traceId": "cb31a3ebe21740f29fdc3ffc800f9e6e",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 99.59
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:30:43.0075777Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:44.4380454Z",
+            "name": "Real rate limiter accepts and rejects requests",
+            "details": [
+              200,
+              200,
+              429,
+              200,
+              429,
+              200,
+              429,
+              429,
+              429,
+              200,
+              429,
+              429
+            ],
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:45.7951954Z",
+            "name": "Rate limiter recovers after refresh window",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:45.9556809Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:46.1135362Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:46.2576497Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:46.4024456Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:46.5655545Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:46.7190349Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:46.8620752Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:30:46.9997451Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED",
+          "rateCodes": [
+            200,
+            200,
+            429,
+            200,
+            429,
+            200,
+            429,
+            429,
+            429,
+            200,
+            429,
+            429
+          ]
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Real consumer CircuitBreaker"
+          },
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          }
+        ],
+        "traces": []
+      },
+      {
+        "id": "836ae9a9-848f-4ead-90fb-fde12e2a26a6",
+        "scenario": "circuit",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "150C8C56214B2126F53BFE0F87C1999E49B8842CE0CDA11A50CD18A4A1998CBA",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:30:49.9890559Z",
+        "finished": "2026-12-10T15:31:34.6134538Z",
+        "durationMs": 44618,
+        "requests": [
+          {
+            "traceId": "42c2ffa65e5f4391af8f3bb5da2e2eca",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 142.71
+          },
+          {
+            "traceId": "239f5d7fe60d4153bbfb7768d8165bde",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 94.77
+          },
+          {
+            "traceId": "2a6ca58bafca49bd8088afed9b94a575",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 102.35
+          },
+          {
+            "traceId": "f7a10c002e6f4a5e969d01196a53e7dc",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 104.1
+          },
+          {
+            "traceId": "eeca41e7ad9241ffb1112e4a5f36a508",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 106.44
+          },
+          {
+            "traceId": "afa85dabf79b4ec88c49573a21198d5a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 103.68
+          },
+          {
+            "traceId": "93b631647b514e929301d0ec773e3bae",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 104.25
+          },
+          {
+            "traceId": "a1cffb7c5a244fd2b2f369ced02615cf",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 105.1
+          },
+          {
+            "traceId": "fda385729511443dac3781a16b44d503",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 108.08
+          },
+          {
+            "traceId": "2ca9f87e989c4229901e47d711bc9629",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 123.79
+          },
+          {
+            "traceId": "9a829ba78d504e46bcb6a505cc717125",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 102.47
+          },
+          {
+            "traceId": "fe38175fafac45ffaa9374b241b2b322",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 97.22
+          },
+          {
+            "traceId": "0fbecf083e16449bb86626cbb2ea6a4d",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 98.07
+          },
+          {
+            "traceId": "c5fc2920999546bfbad89607ed1e6088",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 105.02
+          },
+          {
+            "traceId": "5e9aeb12c3a84f37994c3452e78f2e23",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 113.01
+          },
+          {
+            "traceId": "4a519145c1b14685a6776494470e463f",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 99.1
+          },
+          {
+            "traceId": "44c5f4fc9cfb4ed6ada3766b3d208650",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 105.73
+          },
+          {
+            "traceId": "a1c98a5250fd42baa66f8f6063a92211",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 109.96
+          },
+          {
+            "traceId": "a048c2357c8c4698bf809d39c54e9ab7",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 103.79
+          },
+          {
+            "traceId": "936fc0c359694cb5b23a1667e00e6be3",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 114.47
+          },
+          {
+            "traceId": "9b75951ee3dd41dbb87382e9a7344e86",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 101.05
+          },
+          {
+            "traceId": "aae375a1dd72412ba0646dbfedcfdbb6",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 107.72
+          },
+          {
+            "traceId": "e4303261812b48fda073e8e963242123",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 89.97
+          },
+          {
+            "traceId": "907ae336c682477f8b62d7dd124f54cb",
+            "method": "GET",
+            "path": "/client/faults/bad-url",
+            "status": 503,
+            "durationMs": 1153.12
+          },
+          {
+            "traceId": "e537489decc64da9aca06212ae09e749",
+            "method": "GET",
+            "path": "/client/faults/bad-url",
+            "status": 503,
+            "durationMs": 1123.2
+          },
+          {
+            "traceId": "4d90c5be1e9545ddb688deea385a17d7",
+            "method": "GET",
+            "path": "/client/faults/bad-url",
+            "status": 503,
+            "durationMs": 1110.49
+          },
+          {
+            "traceId": "e84d37f71e804818a996b1d90202b135",
+            "method": "GET",
+            "path": "/client/faults/bad-url",
+            "status": 503,
+            "durationMs": 1140.13
+          },
+          {
+            "traceId": "127d2de4b9404706836796e4e8b3276a",
+            "method": "GET",
+            "path": "/client/faults/bad-url",
+            "status": 503,
+            "durationMs": 1128.45
+          },
+          {
+            "traceId": "54e95d8b3eb54827a75448771bb98b5c",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 106.86
+          },
+          {
+            "traceId": "314fb793a63741d081ebbc8672a98cc6",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 503,
+            "durationMs": 81.82
+          },
+          {
+            "traceId": "c0cd198ddc5145b5875472540c6e01b3",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 92.64
+          },
+          {
+            "traceId": "6539bd6422ab47a9854c0bcd03083069",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 107.12
+          },
+          {
+            "traceId": "4ca239044eff44f08f745dbc3e6b3a4e",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 99.56
+          },
+          {
+            "traceId": "2f9efa7b2cb243dcbfe65d1e0fc0f98f",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 105.85
+          },
+          {
+            "traceId": "8b0d9fa52e984f10b08abe1c8a8c92cf",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 95.14
+          },
+          {
+            "traceId": "9f7d777a308f4535aa0f980b38eb6fed",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 98.76
+          },
+          {
+            "traceId": "12e84efd227642f1b46ec40c63078b87",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 98.9
+          },
+          {
+            "traceId": "a81fe908f585441eaa421597f5706490",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 103.91
+          },
+          {
+            "traceId": "fbf11d87f3044e22881ce4685ce18bfc",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 114.84
+          },
+          {
+            "traceId": "fb48408424244bee86e676ddbb18ee70",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 105.3
+          },
+          {
+            "traceId": "50a0357720f74c508ae05331d0b063c0",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 102.59
+          },
+          {
+            "traceId": "2080b8a6563449ffaa4bf7a6ed682c28",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 102.15
+          },
+          {
+            "traceId": "f465a6636e8b4982ab14f54407852c22",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 105.31
+          },
+          {
+            "traceId": "d03b6f37038e46948780ab62e4d6d0e9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 107.93
+          },
+          {
+            "traceId": "1223cee8910f4c6eb79dfa64d48d92ba",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 102.43
+          },
+          {
+            "traceId": "0ca8f66cbfe84434a1597725a5b076f2",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 93.62
+          },
+          {
+            "traceId": "bf0e6c90cdea42638d012e0eef33234a",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 95.49
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:30:52.4967644Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:05.5620704Z",
+            "name": "Ten consecutive healthy calls isolate the real breaker window",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:17.4403544Z",
+            "name": "Repeated network failures open actual breaker",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:17.6904824Z",
+            "name": "Open circuit fallback performs no physical attempt",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:32.9657287Z",
+            "name": "Consumer recovers through HALF_OPEN to CLOSED",
+            "details": [
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED",
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED",
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED",
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED"
+            ],
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:33.2363789Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:33.3971446Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:33.5317630Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:33.6632270Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:33.8086371Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:33.9626273Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:34.1134173Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:34.2623199Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED",
+          "transitions": [
+            "CLOSED_TO_OPEN",
+            "OPEN_TO_HALF_OPEN",
+            "HALF_OPEN_TO_CLOSED"
+          ]
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Real consumer CircuitBreaker"
+          },
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          }
+        ],
+        "traces": []
+      },
+      {
+        "id": "b1f1c27d-1c9c-4b29-bee1-3b38f96ca2fe",
+        "scenario": "five-failures",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "150C8C56214B2126F53BFE0F87C1999E49B8842CE0CDA11A50CD18A4A1998CBA",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:31:37.0492832Z",
+        "finished": "2026-12-10T15:34:16.2051395Z",
+        "durationMs": 159151,
+        "requests": [
+          {
+            "traceId": "742ba4a4eb9043d9951fd55301cbe693",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 130.89
+          },
+          {
+            "traceId": "f49bdfcb34be4614b9568bb4336f9d12",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 96
+          },
+          {
+            "traceId": "64fbb8c6718544fcb624db706f64b304",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 107.65
+          },
+          {
+            "traceId": "98704c32d3ea4ef9937b0499f0b618eb",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 104.37
+          },
+          {
+            "traceId": "a3049eb9ddfd41879f360a206a850073",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 99.57
+          },
+          {
+            "traceId": "87d37ba972504a419f636eb0f3967d26",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 102.36
+          },
+          {
+            "traceId": "90a5df3cd2054e15ae0a44970591f0c8",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 100.87
+          },
+          {
+            "traceId": "2899f262b9444267b44be52d10e9a53d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 103.41
+          },
+          {
+            "traceId": "572a2d7687df4361aac5310a70244e8f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 103.64
+          },
+          {
+            "traceId": "8054b9d44cc84de494dd482d6b7e8cb4",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 112.51
+          },
+          {
+            "traceId": "7c9eb6005aae44c899a5b0f4a4b3583f",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 88.62
+          },
+          {
+            "traceId": "9079c83dc3b8430eb6c2a5f7020129d8",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 95.38
+          },
+          {
+            "traceId": "f37ee62724744f708fc70a5b7ac5729f",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 135.35
+          },
+          {
+            "traceId": "5acce9b51a8b400fadf5b266f877d8a9",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 107.45
+          },
+          {
+            "traceId": "ec574aee728b49df9eb815728a964b66",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 107.14
+          },
+          {
+            "traceId": "9a8aa188ccfb467a89b86f42b61bc2a7",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 111.46
+          },
+          {
+            "traceId": "cc6541e2410f46cf960f2009703c1f71",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 98.02
+          },
+          {
+            "traceId": "3fefaa944f2f438ba4f8870cc9abd9ba",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 111.91
+          },
+          {
+            "traceId": "58e097123d6349aa850c30bbb7af271d",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 107.43
+          },
+          {
+            "traceId": "f8cccb8be17d485a8e29de12cb503393",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 110.43
+          },
+          {
+            "traceId": "6bf436034c7d43d6baca2a944d62a6dc",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 99.87
+          },
+          {
+            "traceId": "c184df8a237344359ef0fe2be9f555a2",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 145.17
+          },
+          {
+            "traceId": "ae4cd10d598647f49c945a00b7a1ff74",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 97.84
+          },
+          {
+            "traceId": "2d5c888491e746f69ec8c1dc4aad5612",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 91.97
+          },
+          {
+            "traceId": "2b9627d6f50a4453958b3e077a5a5952",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 92.06
+          },
+          {
+            "traceId": "349d58f49bbc4c03a9c3d590a26dec6a",
+            "method": "GET",
+            "path": "/client/faults/corrupted",
+            "status": 502,
+            "durationMs": 110.07
+          },
+          {
+            "traceId": "cf3ef72ac7604636a30a4856d2f7c70c",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 97.28
+          },
+          {
+            "traceId": "49fc6dcf0d1f490e8b22d3efb9aac26c",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 92.93
+          },
+          {
+            "traceId": "a6fe3ab5fb5e49e0a0ff127bc6f8bf32",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 94.02
+          },
+          {
+            "traceId": "9033508c8ce040e58cada3a9f8da299a",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 123.26
+          },
+          {
+            "traceId": "9861ea2340564cfdbf1a70580724f118",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 103.48
+          },
+          {
+            "traceId": "cb827a08c9ba4ec6b31d239fa0530f8b",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 104.42
+          },
+          {
+            "traceId": "abfb68cdc18047769dcc34fcd139c542",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 99.42
+          },
+          {
+            "traceId": "3a1a1a35ff664e058d3a820279998638",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 98.08
+          },
+          {
+            "traceId": "611dcfe6e4434ee3b91ad8a9787eff02",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 106.37
+          },
+          {
+            "traceId": "b34462221ad94658b811b56b49d6423b",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 132.23
+          },
+          {
+            "traceId": "adb48243fa0b4f2a947ec6b5abb4e50c",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 114.72
+          },
+          {
+            "traceId": "a1aa7a4c59b044578b2979a7040f9bb6",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 121.4
+          },
+          {
+            "traceId": "4addb4d64a794dbbba60dafbb674dc7c",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 98.33
+          },
+          {
+            "traceId": "80c0f71abfa14644ad6a37f2674f0ec2",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 93.33
+          },
+          {
+            "traceId": "cce0c315382e4e479ab11c1fc3978041",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 95.1
+          },
+          {
+            "traceId": "0316a971f622476faebf77ef4bc97bcd",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 115.29
+          },
+          {
+            "traceId": "84fd6164cd7749acbb49421d02459f37",
+            "method": "GET",
+            "path": "/client/faults/bad-url",
+            "status": 503,
+            "durationMs": 1148.21
+          },
+          {
+            "traceId": "91943ad212a9402b8c824847d47173f4",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 96.01
+          },
+          {
+            "traceId": "3514fa1d1bf44d7b8c72cec2414e56b6",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 110.47
+          },
+          {
+            "traceId": "f42fd39a1fb340f8a5498f40e54a0ebd",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 92.07
+          },
+          {
+            "traceId": "7340d379526f4e69bb0d3fd57a0ae5c4",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 102.73
+          },
+          {
+            "traceId": "df5321d00010458ea22d054046d2ab06",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 109.55
+          },
+          {
+            "traceId": "20ca5df40bed44b18fd9327bba4944eb",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 102.4
+          },
+          {
+            "traceId": "000c60da18a347e59cfcf24e7e81401c",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 99.73
+          },
+          {
+            "traceId": "a42597e2fa36479fb6d59fc1c474a456",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 106.51
+          },
+          {
+            "traceId": "0cfe882e7a9844358ccc85d6afa91790",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 97.97
+          },
+          {
+            "traceId": "5f8e1398cf8c438ebbda64d44b94d8ac",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 104.91
+          },
+          {
+            "traceId": "89f9728493084415809b5d804228a3ef",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 98.8
+          },
+          {
+            "traceId": "e91e7bf5f88545dbb72633bab9007f0b",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 104.37
+          },
+          {
+            "traceId": "373939515f684909a0b11244f2af324e",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 102.27
+          },
+          {
+            "traceId": "16b12f323ea24d219001235001bce100",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 102.4
+          },
+          {
+            "traceId": "1fea69f37f5a42eb8e46cd7f9382d23d",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 95.21
+          },
+          {
+            "traceId": "6f1893ec50cd497e8b164f90add596b0",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 95.57
+          },
+          {
+            "traceId": "bc8fccc6ca2d4f72ac73e36e59a5043d",
+            "method": "GET",
+            "path": "/client/faults/slow",
+            "status": 504,
+            "durationMs": 16129.33
+          },
+          {
+            "traceId": "96e0b20912a5411b8c19481ee0de4568",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 96.14
+          },
+          {
+            "traceId": "3ee430005bad47afabeabacfa0b2ae8c",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 99.33
+          },
+          {
+            "traceId": "2a9a3bdce2f14422b152f9e71f90cf83",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 93.36
+          },
+          {
+            "traceId": "bff053bc42f8469ea8f295afa7be45ad",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 107.09
+          },
+          {
+            "traceId": "9125a4044f274a298a5b3afc24bf8ff6",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 107.07
+          },
+          {
+            "traceId": "83bd4353db3f4fde9f9f555e27c0d47f",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 104.21
+          },
+          {
+            "traceId": "15fd5a1f835447119be336833fc63195",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 103.81
+          },
+          {
+            "traceId": "b7dc5b7fcca74749869a26921183b925",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 100.18
+          },
+          {
+            "traceId": "1d942eb0a6b749d69aeb952b3fe3e6e2",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 97.57
+          },
+          {
+            "traceId": "7e817baef7dd4229b5adc3389b9e251f",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 111.6
+          },
+          {
+            "traceId": "3e0513706dab479c86afe26c6df4f44b",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 109.93
+          },
+          {
+            "traceId": "79362f104e2a4cd69cd5cce17c08f64c",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 101.98
+          },
+          {
+            "traceId": "0212f83d331643898bd6b0d3a13acbd9",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 121.21
+          },
+          {
+            "traceId": "59772232047c40f4b7b235ee37906c07",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 100.9
+          },
+          {
+            "traceId": "168cccf4df4543eab3008b585fa3afcf",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 98.54
+          },
+          {
+            "traceId": "63db49eeac254f00bca99572532a33db",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 88.92
+          },
+          {
+            "traceId": "7311667cca354fc88967e16bb12bc061",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 503,
+            "durationMs": 1135.91
+          },
+          {
+            "traceId": "6aa8c8f2254b4127bda0853a03f2406b",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 97.08
+          },
+          {
+            "traceId": "2be841dd0c04420bb6f83982a76faacf",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 208.14
+          },
+          {
+            "traceId": "d7f1c961bcfd4a0987da7902672819c5",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 210.19
+          },
+          {
+            "traceId": "6471a0c8d1f84e02a7c2ca1a891fcb9d",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 111.25
+          },
+          {
+            "traceId": "0a05bee05b62409c84d5ccd9ea5316f3",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 89.82
+          },
+          {
+            "traceId": "48f7d933ebfd40f68c7896387440b290",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 87.35
+          },
+          {
+            "traceId": "761d09950f6c4556b4e7b137daf66b39",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 105.86
+          },
+          {
+            "traceId": "fbab1e630d174f198d3a234a169deae9",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 95.16
+          },
+          {
+            "traceId": "e544030eef9f4ec4964ae34d950c063a",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 117.82
+          },
+          {
+            "traceId": "72e25fd746d14f5bbb1d1a50f0dfb46c",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 118.54
+          },
+          {
+            "traceId": "99031c3e0e074569975b2599fa492593",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 99.51
+          },
+          {
+            "traceId": "05605836846c4cbc87185c30e88c11b3",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 114.96
+          },
+          {
+            "traceId": "09cfd1d7940c47298389344f0b1fe5a8",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 138.74
+          },
+          {
+            "traceId": "76d3eccaf66a475e85689d6a16ce8777",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 114.13
+          },
+          {
+            "traceId": "d74c72ed43c045bc87df3abf2268dd4c",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 115.66
+          },
+          {
+            "traceId": "eb57f66e3f0b43c5a6988dfc9dc36487",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 109.78
+          },
+          {
+            "traceId": "40535729f33940daaaf5cd73d713c5d4",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 99.83
+          },
+          {
+            "traceId": "5140dc0d205a4f5bab4f605e37fd4b0f",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 105.7
+          },
+          {
+            "traceId": "30e8cf66d2bf431a8eef26cfb8453feb",
+            "method": "GET",
+            "path": "/logistics/11",
+            "status": 503,
+            "durationMs": 2135.88
+          },
+          {
+            "traceId": "16bffe19f9a64e6b93e54ad15dbcaf06",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 92.63
+          },
+          {
+            "traceId": "161ad5ff1edf43659e6600671c07ab5d",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 91.2
+          },
+          {
+            "traceId": "3b2aeae385864185bebb715e3b5424c8",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 102.09
+          },
+          {
+            "traceId": "4bc507c5e5b6491292723cf032b18b4e",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 503,
+            "durationMs": 7208.57
+          },
+          {
+            "traceId": "1b40f5f17fff482590bbfabda68563f9",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 150.46
+          },
+          {
+            "traceId": "d65b1dc28b3945468c00df61f6b22fbb",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 180.53
+          },
+          {
+            "traceId": "048cb896649c476b9448448a0dc3be0e",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 191.09
+          },
+          {
+            "traceId": "414e5726c62043548ec988a93b7f1079",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 204.44
+          },
+          {
+            "traceId": "82355b0b13cc4900964c71fddfa96e2f",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 133.13
+          },
+          {
+            "traceId": "b14bb8e1fbd84e2b928f4eb677bc66f0",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 158.23
+          },
+          {
+            "traceId": "10bb21ce6e714c30be1d78a1206c8055",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 168.97
+          },
+          {
+            "traceId": "d490318121f840f2ae9938cfd47da842",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 165.74
+          },
+          {
+            "traceId": "f32388c8715e4d97bc6c97b381abdef2",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 170.46
+          },
+          {
+            "traceId": "52497cd3f1ef44ec9adac600146c577f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 153.02
+          },
+          {
+            "traceId": "e45921af82774242b3a63c69211630d5",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 163.37
+          },
+          {
+            "traceId": "03a47e918b594f5ab2b7fd6cce128c0a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 173.8
+          },
+          {
+            "traceId": "5c061ce05bf345dfb207fa0509426eb5",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 203.27
+          },
+          {
+            "traceId": "e63a7cedebe048cfacaa14a9b826924d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 195.16
+          },
+          {
+            "traceId": "6700e09b2ef641f99c4fd195916c1227",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 140.8
+          },
+          {
+            "traceId": "e5b9e61e780447b5a0f85a963c2f22bf",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 177.32
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:31:39.5929589Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:52.4915627Z",
+            "name": "Ten consecutive healthy calls isolate the real breaker window",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:52.7630391Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:54.3578269Z",
+            "name": "/client/faults/corrupted response status 502",
+            "details": {
+              "expected": 502,
+              "actual": 502
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:54.3843847Z",
+            "name": "/client/faults/corrupted physical attempts",
+            "details": {
+              "expected": 1,
+              "attemptIntervalsMs": [],
+              "actual": 1,
+              "requestDurationMs": 110.0704,
+              "configuredRetryDelayMs": 500
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:54.4122433Z",
+            "name": "/client/faults/corrupted measured lower-bound duration",
+            "details": {
+              "actualMs": 110.0704,
+              "minimumMs": 0
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:31:54.6760904Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:07.6511247Z",
+            "name": "Ten consecutive healthy calls isolate the real breaker window",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:07.9079491Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:10.5885035Z",
+            "name": "/client/faults/bad-url response status 503",
+            "details": {
+              "expected": 503,
+              "actual": 503
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:10.6163194Z",
+            "name": "/client/faults/bad-url physical attempts",
+            "details": {
+              "expected": 3,
+              "attemptIntervalsMs": [
+                532,
+                523
+              ],
+              "actual": 3,
+              "requestDurationMs": 1148.2139,
+              "configuredRetryDelayMs": 500
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:10.6584900Z",
+            "name": "/client/faults/bad-url measured retry spacing is at least 500 ms",
+            "details": {
+              "attemptIntervalsMs": [
+                532,
+                523
+              ],
+              "configuredRetryDelayMs": 500
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:10.6866108Z",
+            "name": "/client/faults/bad-url measured lower-bound duration",
+            "details": {
+              "actualMs": 1148.2139,
+              "minimumMs": 1000
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:10.9581367Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:23.9834887Z",
+            "name": "Ten consecutive healthy calls isolate the real breaker window",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:24.2525073Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:41.8830555Z",
+            "name": "/client/faults/slow response status 504",
+            "details": {
+              "expected": 504,
+              "actual": 504
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:41.9065719Z",
+            "name": "/client/faults/slow physical attempts",
+            "details": {
+              "expected": 3,
+              "attemptIntervalsMs": [
+                5516,
+                5513
+              ],
+              "actual": 3,
+              "requestDurationMs": 16129.3289,
+              "configuredRetryDelayMs": 500
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:41.9305707Z",
+            "name": "/client/faults/slow measured retry spacing is at least 500 ms",
+            "details": {
+              "attemptIntervalsMs": [
+                5516,
+                5513
+              ],
+              "configuredRetryDelayMs": 500
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:41.9525784Z",
+            "name": "/client/faults/slow measured lower-bound duration",
+            "details": {
+              "actualMs": 16129.3289,
+              "minimumMs": 15000
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:42.2092661Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:55.1189238Z",
+            "name": "Ten consecutive healthy calls isolate the real breaker window",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:55.5101495Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:58.1265986Z",
+            "name": "/client/logistics/11 response status 503",
+            "details": {
+              "expected": 503,
+              "actual": 503
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:58.1397310Z",
+            "name": "/client/logistics/11 physical attempts",
+            "details": {
+              "expected": 3,
+              "attemptIntervalsMs": [
+                534,
+                518
+              ],
+              "actual": 3,
+              "requestDurationMs": 1135.9062000000001,
+              "configuredRetryDelayMs": 500
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:58.1636844Z",
+            "name": "/client/logistics/11 measured retry spacing is at least 500 ms",
+            "details": {
+              "attemptIntervalsMs": [
+                534,
+                518
+              ],
+              "configuredRetryDelayMs": 500
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:32:58.1823769Z",
+            "name": "/client/logistics/11 measured lower-bound duration",
+            "details": {
+              "actualMs": 1135.9062000000001,
+              "minimumMs": 1000
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:33:32.7099094Z",
+            "name": "Consumer recovers through HALF_OPEN to CLOSED",
+            "details": [
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED",
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED",
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED",
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED"
+            ],
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:33:33.1079015Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:33:46.3216275Z",
+            "name": "Ten consecutive healthy calls isolate the real breaker window",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:33:48.8732612Z",
+            "name": "Real datasource outage returns explicit DATABASE_UNAVAILABLE 503",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:33:49.1225124Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:33:57.9060664Z",
+            "name": "/client/logistics/11 response status 503",
+            "details": {
+              "expected": 503,
+              "actual": 503
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:33:57.9414521Z",
+            "name": "/client/logistics/11 physical attempts",
+            "details": {
+              "expected": 3,
+              "attemptIntervalsMs": [
+                2561,
+                2547
+              ],
+              "actual": 3,
+              "requestDurationMs": 7208.5676,
+              "configuredRetryDelayMs": 500
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:33:57.9697274Z",
+            "name": "/client/logistics/11 measured retry spacing is at least 500 ms",
+            "details": {
+              "attemptIntervalsMs": [
+                2561,
+                2547
+              ],
+              "configuredRetryDelayMs": 500
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:33:57.9968619Z",
+            "name": "/client/logistics/11 measured lower-bound duration",
+            "details": {
+              "actualMs": 7208.5676,
+              "minimumMs": 1000
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:34:13.5627218Z",
+            "name": "Consumer recovers through HALF_OPEN to CLOSED",
+            "details": [
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED",
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED",
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED",
+              "CLOSED_TO_OPEN",
+              "OPEN_TO_HALF_OPEN",
+              "HALF_OPEN_TO_CLOSED"
+            ],
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:34:13.8075952Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:34:14.0403525Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:34:14.3019672Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:34:14.5096320Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:34:14.7284497Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:34:14.9764939Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:34:15.2555414Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:34:15.5597623Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED"
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "detectionMs": 750.2817,
+            "previousPid": 28804,
+            "restored": true,
+            "name": "logistics-service",
+            "restartMs": 3698.3013,
+            "totalMs": 22066.8836,
+            "replacementPid": 76192
+          },
+          {
+            "detectionMs": 785.5562,
+            "previousPid": 17020,
+            "restored": true,
+            "name": "logistics-replica",
+            "restartMs": 4053.5908000000004,
+            "totalMs": 22068.420400000003,
+            "replacementPid": 76368
+          },
+          {
+            "restored": true,
+            "name": "Real consumer CircuitBreaker"
+          },
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          }
+        ],
+        "traces": []
+      },
+      {
+        "id": "0cdc37f2-4bbb-4abb-8634-8b665ba80087",
+        "scenario": "recovery",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "150C8C56214B2126F53BFE0F87C1999E49B8842CE0CDA11A50CD18A4A1998CBA",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:34:20.1144135Z",
+        "finished": "2026-12-10T15:35:11.8659499Z",
+        "durationMs": 51746,
+        "requests": [
+          {
+            "traceId": "ec037c0ee462421ebf35c161cee3de56",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 497.22
+          },
+          {
+            "traceId": "9cbe41e6762649ebabaccfee3813ca05",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 133.54
+          },
+          {
+            "traceId": "889b99c3540c4096bb6719ad6ef3af3f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 154.44
+          },
+          {
+            "traceId": "7b9411e49cb74777897b823e7c31e6d4",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 155.35
+          },
+          {
+            "traceId": "311b83c5b0bf4980869c95c8fe10c571",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 136.95
+          },
+          {
+            "traceId": "b37eacbd9eb4413688c2c7f5476a4cf2",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 136.24
+          },
+          {
+            "traceId": "ec6457df507b4dc6a91f22d2add46008",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 137.24
+          },
+          {
+            "traceId": "5c6ad20fe4d44bd89ad422fbd2dbd001",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 176.48
+          },
+          {
+            "traceId": "8e5927ffe9bf4e628a67aab325f9e96d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 279.37
+          },
+          {
+            "traceId": "3fc3750925de448d9e9572eb348afaa4",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 162.92
+          },
+          {
+            "traceId": "62b0e25d0cd04595bf13e4285947bcf8",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 163.09
+          },
+          {
+            "traceId": "d819b43fde204e50ae57faf252370ac7",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 168.48
+          },
+          {
+            "traceId": "e212647dff89497cb28c37dee686a5f5",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 157.11
+          },
+          {
+            "traceId": "830b2eea6a474c6caf016cf47e798712",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 202.6
+          },
+          {
+            "traceId": "cc301974571943459fb0fb9fb9c5bdbb",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 148.04
+          },
+          {
+            "traceId": "65183b9bba6040be94a2dde4cb65a7a6",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 160.48
+          },
+          {
+            "traceId": "01562862f7f44cec88e325cdc8db2837",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 180.35
+          },
+          {
+            "traceId": "649ab4c2e0ca496682a45bc8489d0ea3",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 178.89
+          },
+          {
+            "traceId": "3fe4ecf0dac94cc7b78a9c718f9be9df",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 192.34
+          },
+          {
+            "traceId": "f80a6d1667024a39b5664da7f4ec1cbd",
+            "method": "GET",
+            "path": "/api/v1/event-stats/summary",
+            "status": 503,
+            "durationMs": 1254.82
+          },
+          {
+            "traceId": "6ef58b88e6724ad19ee898eac4d74bc2",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 443.56
+          },
+          {
+            "traceId": "cdd4e8e393a948b9a361cb6c23ffa187",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 157.09
+          },
+          {
+            "traceId": "c44a9eedc4dd448fadabb464e47f4cb5",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 170.86
+          },
+          {
+            "traceId": "f78af538f5f34dc2897062af1ff5b2be",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 194.3
+          },
+          {
+            "traceId": "5ac4e8765a4c4c88b0a27563d15871ed",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 177.11
+          },
+          {
+            "traceId": "03717eb296804686b9ed751886bc79b7",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 170.21
+          },
+          {
+            "traceId": "d2c4131b8b0c469a9a03a4598c748aaa",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 161.21
+          },
+          {
+            "traceId": "f50048b06f054783871a3b7cee61f0fe",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 157.07
+          },
+          {
+            "traceId": "d78de5cb74fa4825956ae7ff07c83dd3",
+            "method": "GET",
+            "path": "/api/v1/event-stats/summary",
+            "status": 200,
+            "durationMs": 944.09
+          },
+          {
+            "traceId": "b1bb23f84b69487c87ca2dd2794006e2",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 164.72
+          },
+          {
+            "traceId": "fbe25038d7384998a2e6b7525c8d0e96",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 174.53
+          },
+          {
+            "traceId": "096d90ccb091407cb6a45a19d8f5e776",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 174.77
+          },
+          {
+            "traceId": "74dad3d4b15743568a25f8fcd021ff37",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 182.93
+          },
+          {
+            "traceId": "5c1c6bfd43084139b38acf56a4c88bc3",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 168.5
+          },
+          {
+            "traceId": "7c1b137d36294ece8c107d7065987add",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 246.28
+          },
+          {
+            "traceId": "93a5226d6f684a95a01b2374118e35d8",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 157.88
+          },
+          {
+            "traceId": "dd3415cd07274543bde7d8688ca7c7a0",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 148.84
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:34:26.6835522Z",
+            "name": "Dependent statistics fail explicitly during crash",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:06.2541463Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:06.4631407Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:06.6951420Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:06.9415338Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:07.1729599Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:07.4113056Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:07.6320350Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:07.8346851Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:08.8300573Z",
+            "name": "Statistics recovers after automatic restart",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:09.0440667Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:09.2652596Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:09.4928023Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:09.7275862Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:09.9411577Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:10.2410150Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:10.4501207Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:10.6516503Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED"
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "detectionMs": 2146.8349000000003,
+            "previousPid": 48060,
+            "restored": true,
+            "name": "events-service",
+            "restartMs": 5512.5715,
+            "totalMs": 40385.0224,
+            "replacementPid": 60176
+          },
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          }
+        ],
+        "traces": []
+      },
+      {
+        "id": "63c96e32-22b5-4c9c-8cf9-07997b88031c",
+        "scenario": "cqrs",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "150C8C56214B2126F53BFE0F87C1999E49B8842CE0CDA11A50CD18A4A1998CBA",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:35:14.2922197Z",
+        "finished": "2026-12-10T15:35:25.8007567Z",
+        "durationMs": 11502,
+        "requests": [
+          {
+            "traceId": "bcddd240880b4d06a2c2b56ec39dcf01",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 173.81
+          },
+          {
+            "traceId": "33fd04ff10f3402aaf334aa2058faf1f",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 135.27
+          },
+          {
+            "traceId": "94022d51548f46d0a42943bd7a971bae",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 142.16
+          },
+          {
+            "traceId": "6752c331432f41a6bd397e824e17f1df",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 143.92
+          },
+          {
+            "traceId": "d79f2a705e454c63915c657a7a666e12",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 133.8
+          },
+          {
+            "traceId": "ff2cca2ded9649ea812ff19801f4ea5f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 155.34
+          },
+          {
+            "traceId": "f6173ac3556e4c7db7620b8e7417657f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 152.75
+          },
+          {
+            "traceId": "6a8a920dcac04382a68cbfbc48459e34",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 153.77
+          },
+          {
+            "traceId": "89b57a877e064ea192b693f2f5054be3",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 149.56
+          },
+          {
+            "traceId": "7a32264edcae4ea19c84e63ef6994116",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 141.77
+          },
+          {
+            "traceId": "57217dbe9e224b35978426df5dfa51bc",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 192.9
+          },
+          {
+            "traceId": "48a66e310faf4c5aa017b5906a21c815",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 206.01
+          },
+          {
+            "traceId": "ba3a3d5e03da4feab4cce6b26b8c9bc2",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 205.35
+          },
+          {
+            "traceId": "02abe214f0ea4a5dbf3197927c3074aa",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 166.43
+          },
+          {
+            "traceId": "ffbeb5ca47dc40338cf7ad657b4a4590",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 176.77
+          },
+          {
+            "traceId": "41c2ed8eaad44a74a7c1c02cdc3f9fde",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 190.7
+          },
+          {
+            "traceId": "19c0af74366349fabdba18334ff8992d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 173.24
+          },
+          {
+            "traceId": "69e26af4fa9840e09d4b8a788f8e8659",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 181.37
+          },
+          {
+            "traceId": "b89c86c53e1445e89222d5687fc44c18",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 172.18
+          },
+          {
+            "traceId": "7bf1b58047064e6f821f6fd7401059f1",
+            "method": "POST",
+            "path": "/api/v1/events/cqrs/commands",
+            "status": 202,
+            "durationMs": 578.79
+          },
+          {
+            "traceId": "3d5331b9da64455cb9232f18e84d1b5c",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/9",
+            "status": 200,
+            "durationMs": 221.3
+          },
+          {
+            "traceId": "5c2bd1278daa4961b44bb4d0735dad15",
+            "method": "PUT",
+            "path": "/api/v1/events/cqrs/commands/9",
+            "status": 202,
+            "durationMs": 188.94
+          },
+          {
+            "traceId": "0ababc4dba4940dc9e23b07ba697b625",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/9",
+            "status": 200,
+            "durationMs": 207.36
+          },
+          {
+            "traceId": "4caee252cd954e5a995632e06d18dd70",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/9/history",
+            "status": 200,
+            "durationMs": 174.57
+          },
+          {
+            "traceId": "18123a6868504e07a31ab5569581f192",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 197.56
+          },
+          {
+            "traceId": "b79db77f26164ee5948193b74c25580f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 216.24
+          },
+          {
+            "traceId": "a41e4ecf7c474d199f25ba5bdda8ff87",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 253.8
+          },
+          {
+            "traceId": "5030fb009890459b9fba411eae640d18",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 159.37
+          },
+          {
+            "traceId": "8e387574bfa64da38082c4a442e41b8e",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 186.52
+          },
+          {
+            "traceId": "ccf7d7e7816142b2ab38c6004456bc01",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 158.99
+          },
+          {
+            "traceId": "987f904f60384d89b832c47db854e03d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 153.27
+          },
+          {
+            "traceId": "27c2c1aacb9a4ec0a9daf7aae875a86b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 187.11
+          },
+          {
+            "traceId": "c56639ca282e48288976113e3272cf8d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 155.64
+          },
+          {
+            "traceId": "86de057efc944fbcb44cb8f34dd6fb0f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 180.61
+          },
+          {
+            "traceId": "a6fce9c1310149eabf07ad0f3d8c17fa",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 166.89
+          },
+          {
+            "traceId": "5ab2dee78e784efc8d9f989c58c83cb1",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 168.51
+          },
+          {
+            "traceId": "f40d364ea68e4497bfe9f2ce89c84828",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 178
+          },
+          {
+            "traceId": "566f10a7d5204f20ba9f108b4259a810",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 160.92
+          },
+          {
+            "traceId": "d5bdef7df29f4747a4789506052b8c12",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 149.64
+          },
+          {
+            "traceId": "b385cb191fda424d8acd67b0f35349db",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 168.5
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:35:19.5946320Z",
+            "name": "Axon create command accepted",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:20.8439612Z",
+            "name": "Axon update command accepted",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:21.8749736Z",
+            "name": "Projection and actual two-entry Axon history are consistent",
+            "details": {
+              "eventId": 9,
+              "numericIdPreserved": true,
+              "projectedCost": 25.5,
+              "projectedEnd": "2020-01-02",
+              "sequence": [
+                0,
+                1
+              ],
+              "projectedStart": "2020-01-01",
+              "historyTypes": [
+                "EventCreatedEvent",
+                "EventUpdatedEvent"
+              ]
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:22.1365907Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:22.4149963Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:22.7168430Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:22.9330053Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:23.1738313Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:23.3836982Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:23.5895592Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:23.8327324Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:24.0519276Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:24.2891532Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:24.5123347Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:24.7333455Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:24.9648191Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:25.1729893Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:25.3710160Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:35:25.5894571Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED",
+          "retained": "Identifiable CQRS Event retained: deletion is unsupported."
+        },
+        "createdEventIds": [
+          9
+        ],
+        "error": null,
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          }
+        ],
+        "traces": []
+      },
+      {
+        "id": "e26be671-63b3-4c9a-95fd-5adef68057b6",
+        "scenario": "tracing",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "11A64476304B96546C194EAA6BAA6A8367218B72796E83F4571D346D0CA83688",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:47:18.6345902Z",
+        "finished": "2026-12-10T15:47:24.1072920Z",
+        "durationMs": 5466,
+        "requests": [
+          {
+            "traceId": "52e6af6ef3ad4aabb0288c7be1a411c4",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 142.98
+          },
+          {
+            "traceId": "bdcf2bbb1033423db2d1e94ffd408e9c",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 102.08
+          },
+          {
+            "traceId": "a28b87cdaba04f118fbf8546e238673a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 181.95
+          },
+          {
+            "traceId": "5be3e6d4ba854306befe7743aa89941b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/9/history",
+            "status": 200,
+            "durationMs": 167.71
+          },
+          {
+            "traceId": "b6c1d3d28bb3487a8559318f0bb3a6b7",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 126.54
+          },
+          {
+            "traceId": "0fb76c88338a4548bc0be1ea260e3529",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 127.77
+          },
+          {
+            "traceId": "91a31fbe954a4173a9f604a50f384f66",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 109.56
+          },
+          {
+            "traceId": "b6f198b41b8b46279da04d41f23f01a1",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 127.25
+          },
+          {
+            "traceId": "a9eb6885621a41129194b54465000fb0",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 133.33
+          },
+          {
+            "traceId": "3e8c18764485414db1113c355aa0d295",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 155.48
+          },
+          {
+            "traceId": "f3b0510793e048afb5e2d9ee8f4ff600",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 144.36
+          },
+          {
+            "traceId": "0ae40d0ad6354a9cbbad3295092b500a",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 130.14
+          },
+          {
+            "traceId": "9be59d9b97704faf998ace42c61915b3",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 124.73
+          },
+          {
+            "traceId": "4f1911d64d7240a99ae265ab960f0059",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/9/history",
+            "status": 200,
+            "durationMs": 109.15
+          },
+          {
+            "traceId": "116e4fa150dc48e4b9d2221bb3b7ec9b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 141.56
+          },
+          {
+            "traceId": "929076eeba7943c799a57d7428bfbd76",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 115.37
+          },
+          {
+            "traceId": "1e5b4a7a76f24d6f827fede041637f8a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 145.69
+          },
+          {
+            "traceId": "bbbe6a3276b1458e8933c2a6a32e1938",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 115.86
+          },
+          {
+            "traceId": "45a5d75475a34dfd8f054888fa024b73",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 120.11
+          },
+          {
+            "traceId": "a6b7843d989a4bd6b4f6319d50a9d058",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 112.78
+          },
+          {
+            "traceId": "9cdbde2fa96f4bff9a30d0f4fe79df47",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 113.39
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:47:21.6433687Z",
+            "name": "Traced real business request succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:22.2845225Z",
+            "name": "Zipkin contains the actual Gateway -> Feign -> Logistics trace",
+            "details": {
+              "traceId": "0ae40d0ad6354a9cbbad3295092b500a",
+              "services": [
+                "logistics-client",
+                "api-gateway",
+                "logistics-service"
+              ],
+              "spans": 10
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:22.4806124Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:22.6331371Z",
+            "name": "Existing Event 9 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:22.8363099Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:23.0593347Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:23.2506094Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:23.4110203Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:23.5924826Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:23.7439532Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:23.9055866Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED"
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          },
+          {
+            "restored": true,
+            "name": "Actual Axon, Grafana and Zipkin health"
+          }
+        ],
+        "traces": [
+          {
+            "traceId": "0ae40d0ad6354a9cbbad3295092b500a",
+            "url": "http://127.0.0.1:19411/zipkin/traces/0ae40d0ad6354a9cbbad3295092b500a",
+            "spanCount": 10,
+            "services": [
+              "logistics-client",
+              "api-gateway",
+              "logistics-service"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c036729f-5f09-43b3-9d5c-c0ae72d1eec4",
+        "scenario": "database",
+        "status": "CANCELLED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "11A64476304B96546C194EAA6BAA6A8367218B72796E83F4571D346D0CA83688",
+          "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+          "workingTreeDirty": true
+        },
+        "started": "2026-12-10T15:47:26.6745825Z",
+        "finished": "2026-12-10T15:47:46.9964393Z",
+        "durationMs": 20315,
+        "requests": [
+          {
+            "traceId": "1d150680a4454437852cfd77634c3d75",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 134.65
+          },
+          {
+            "traceId": "0e36c07511c0473f9d23b170e527414d",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 108.45
+          },
+          {
+            "traceId": "29f5984b3bdc4eaab463cc3729be501c",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 125.32
+          },
+          {
+            "traceId": "544dd2ec8a0745e3bfc983512682e7bf",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/9/history",
+            "status": 200,
+            "durationMs": 167.29
+          },
+          {
+            "traceId": "6a9501ee2f504d2c8ec5a4dfa1b2eb7a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 119.99
+          },
+          {
+            "traceId": "e6ab9c943dfd43aca7cb616f06377ca3",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 122.23
+          },
+          {
+            "traceId": "cc3f459258e543e3b9904c74e894efe5",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 128.02
+          },
+          {
+            "traceId": "07b287d2450b4fe8a1f478d8c654f7ae",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 117.33
+          },
+          {
+            "traceId": "360866a352e84e5e93d7f824402454c5",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 139.79
+          },
+          {
+            "traceId": "4b36b405feac4cb980d062bc3a2235d8",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 123.02
+          },
+          {
+            "traceId": "666b6b6b2dea4aaa99ce3a543fce05a0",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 131.9
+          },
+          {
+            "traceId": "e67a0066df62489d935d92fc9955b440",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 124.03
+          },
+          {
+            "traceId": "39e2aadd093044399d46d5ab6a66f7a0",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 133.22
+          },
+          {
+            "traceId": "de2a3cad127d4f38a17c0a3e88dfa09e",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 154.03
+          },
+          {
+            "traceId": "e931d398796a48eb99c2360bf6795a49",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 162.73
+          },
+          {
+            "traceId": "b89ee58886884beab7f545220c9d0d94",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 161.81
+          },
+          {
+            "traceId": "e77e59a9901b4b99b28e975a10a2e0e0",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 218.72
+          },
+          {
+            "traceId": "12f79f457e324cc89da59ae141d129d7",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 123.68
+          },
+          {
+            "traceId": "04001e8ac87b4c92b0e24fc2940ef5a9",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 209.76
+          },
+          {
+            "traceId": "40c33f3bed0d48488bd75f1eebe5be63",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 116.53
+          },
+          {
+            "traceId": "e24d448f057b466cb340da7d6a6075c0",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 215.62
+          },
+          {
+            "traceId": "459d858754c84916aad4f5882e5fec84",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 122.14
+          },
+          {
+            "traceId": "d4b8eb673abe4ddfae7f8b6989a4c3d0",
+            "method": "GET",
+            "path": "/client/logistics/11",
+            "status": 200,
+            "durationMs": 175.29
+          },
+          {
+            "traceId": "0b714a26f2a44c0fad2c982676f51253",
+            "method": "GET",
+            "path": "/logistics/11",
+            "status": 503,
+            "durationMs": 2159.3
+          },
+          {
+            "traceId": "f9b932b6743747abaf7318b7cd1582b2",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 139.23
+          },
+          {
+            "traceId": "6d3dedfe403d4d63ba5c364d090b314c",
+            "method": "GET",
+            "path": "/client/demo/state",
+            "status": 200,
+            "durationMs": 118.53
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-10T15:47:29.7050090Z",
+            "name": "Real CircuitBreaker is CLOSED before fault",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:43.2725155Z",
+            "name": "Ten consecutive healthy calls isolate the real breaker window",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-10T15:47:45.8667197Z",
+            "name": "Real datasource outage returns explicit DATABASE_UNAVAILABLE 503",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED"
+        },
+        "createdEventIds": [],
+        "error": "Cancelled; cleanup still runs.",
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Logistics database proxy"
+          },
+          {
+            "restored": true,
+            "name": "Real consumer CircuitBreaker"
+          },
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          },
+          {
+            "restored": true,
+            "name": "Actual Axon, Grafana and Zipkin health"
+          }
+        ],
+        "traces": []
+      }
+    ],
+    "success": true,
+    "resumedFrom": "results.json",
+    "previousFailures": [
+      {
+        "id": "ed62fbac-f061-4c53-bf4c-0f1e72f80c32",
+        "scenario": "tracing",
+        "status": "FAILED"
+      }
+    ],
+    "finished": "2026-12-10T15:47:48.600Z"
+  },
+  "readOnlyBrowserReview": {
+    "started": "2026-12-10T15:51:28.318Z",
+    "checks": [
+      {
+        "name": "Authenticated navigation exposes Architecture Lab",
+        "passed": true
+      },
+      {
+        "name": "Lab status rejects unauthorized callers",
+        "passed": true
+      },
+      {
+        "name": "HTTP shell-like operation is rejected",
+        "passed": true
+      },
+      {
+        "name": "Actual architecture snapshot includes all owning databases",
+        "passed": true
+      },
+      {
+        "name": "All actual business instances are registered",
+        "passed": true
+      },
+      {
+        "name": "Retained CQRS Event renders real creation and update history",
+        "passed": true,
+        "details": {
+          "eventId": 9
+        }
+      },
+      {
+        "name": "Existing /dashboard view remains reachable",
+        "passed": true
+      },
+      {
+        "name": "Existing /events view remains reachable",
+        "passed": true
+      },
+      {
+        "name": "Existing /management view remains reachable",
+        "passed": true
+      },
+      {
+        "name": "Existing /logistics view remains reachable",
+        "passed": true
+      },
+      {
+        "name": "Actual missing-data result renders BLOCKED rather than PASSED",
+        "passed": true,
+        "details": {
+          "id": "61595f68-7aaf-4fdc-b40b-5b26290bf7c0"
+        }
+      },
+      {
+        "name": "Read-only review fits a mobile viewport",
+        "passed": true
+      },
+      {
+        "name": "Read-only workflows have no browser exceptions",
+        "passed": true,
+        "details": []
+      },
+      {
+        "name": "Read-only business calls use same-origin Gateway proxy",
+        "passed": true
+      }
+    ],
+    "executions": [],
+    "success": true,
+    "finished": "2026-12-10T15:51:39.475Z"
+  },
+  "finalState": {
+    "recoveryEnabled": true,
+    "healthyNodes": 20,
+    "nodes": [
+      {
+        "id": "lab-database-proxy",
+        "url": "http://127.0.0.1:18771",
+        "health": "UP",
+        "registered": false,
+        "port": 18771,
+        "recovery": "ready",
+        "restartAttempts": 0
+      },
+      {
+        "id": "config-server",
+        "url": "http://127.0.0.1:8888",
+        "health": "UP",
+        "registered": false,
+        "port": 8888,
+        "recovery": "ready",
+        "restartAttempts": 0
+      },
+      {
+        "id": "eureka-server",
+        "url": "http://127.0.0.1:8761",
+        "health": "UP",
+        "registered": false,
+        "port": 8761,
+        "recovery": "ready",
+        "restartAttempts": 0
+      },
+      {
+        "id": "participant-service",
+        "url": "http://127.0.0.1:8085",
+        "health": "UP",
+        "registered": true,
+        "port": 8085,
+        "recovery": "ready",
+        "restartAttempts": 0
+      },
+      {
+        "id": "events-service",
+        "url": "http://127.0.0.1:8084",
+        "health": "UP",
+        "registered": true,
+        "port": 8084,
+        "recovery": "ready",
+        "restartAttempts": 1
+      },
+      {
+        "id": "logistics-service",
+        "url": "http://127.0.0.1:18081",
+        "health": "UP",
+        "registered": true,
+        "port": 18081,
+        "recovery": "ready",
+        "restartAttempts": 1
+      },
+      {
+        "id": "logistics-replica",
+        "url": "http://127.0.0.1:18082",
+        "health": "UP",
+        "registered": true,
+        "port": 18082,
+        "recovery": "ready",
+        "restartAttempts": 1
+      },
+      {
+        "id": "logistics-client",
+        "url": "http://127.0.0.1:8083",
+        "health": "UP",
+        "registered": true,
+        "port": 8083,
+        "recovery": "ready",
+        "restartAttempts": 0
+      },
+      {
+        "id": "feedback-service",
+        "url": "http://127.0.0.1:8086",
+        "health": "UP",
+        "registered": true,
+        "port": 8086,
+        "recovery": "ready",
+        "restartAttempts": 0
+      },
+      {
+        "id": "statistics-service",
+        "url": "http://127.0.0.1:8087",
+        "health": "UP",
+        "registered": true,
+        "port": 8087,
+        "recovery": "ready",
+        "restartAttempts": 0
+      },
+      {
+        "id": "api-gateway",
+        "url": "http://127.0.0.1:18080",
+        "health": "UP",
+        "registered": true,
+        "port": 18080,
+        "recovery": "ready",
+        "restartAttempts": 0
+      },
+      {
+        "id": "angular",
+        "url": "http://127.0.0.1:4200",
+        "health": "UP",
+        "registered": false,
+        "port": 4200,
+        "recovery": "ready",
+        "restartAttempts": 0
+      },
+      {
+        "health": "UP",
+        "owner": "events-service",
+        "source": "Actual datasource health endpoint",
+        "id": "events_db"
+      },
+      {
+        "health": "UP",
+        "owner": "participant-service",
+        "source": "Actual datasource health endpoint",
+        "id": "participants_db"
+      },
+      {
+        "health": "UP",
+        "owner": "logistics-service",
+        "source": "Actual datasource health endpoint",
+        "id": "logistics_db"
+      },
+      {
+        "health": "UP",
+        "owner": "feedback-service",
+        "source": "Actual datasource health endpoint",
+        "id": "feedback_db"
+      },
+      {
+        "source": "Actual infrastructure health response",
+        "id": "axon-server",
+        "health": "UP"
+      },
+      {
+        "source": "Actual infrastructure health response",
+        "id": "grafana",
+        "health": "UP"
+      },
+      {
+        "source": "Actual infrastructure health response",
+        "id": "zipkin",
+        "health": "UP"
+      },
+      {
+        "source": "Actual scrape target health",
+        "id": "prometheus",
+        "health": "UP"
+      }
+    ],
+    "projectionConsistent": true,
+    "storageId": "bfd8ef52-a089-4f77-b3db-9adf89e10341",
+    "cqrsHistoryCount": 2,
+    "cqrsEventId": 9,
+    "ownedContainerIdentitiesValid": true,
+    "observedUtc": "2026-12-10T15:50:25.8846746Z",
+    "status": "running",
+    "originalHistoryIdsPreserved": [
+      7,
+      3,
+      2,
+      1,
+      4,
+      6,
+      5
+    ],
+    "prometheusTargetsUp": 10,
+    "storageMountsValid": true,
+    "outageMarkerPresent": false,
+    "fixtureArchived": true
+  },
+  "approvedFixture": {
+    "approved": true,
+    "description": "ARCH-LAB approved resilience fixture 2026-12-10",
+    "createdUtc": "2026-12-10T10:12:25.1934969Z",
+    "idLog": 11,
+    "archived": true,
+    "archivedAt": "2026-12-10T15:49:26.5813803Z"
+  },
+  "blockedPrerequisiteRun": {
+    "id": "61595f68-7aaf-4fdc-b40b-5b26290bf7c0",
+    "scenario": "feign",
+    "status": "BLOCKED",
+    "source": "FRESH_LIVE",
+    "sourceRevision": {
+      "runtimeArtifacts": {
+        "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+        "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+        "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+        "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+      },
+      "scenarioScriptSha256": "11A64476304B96546C194EAA6BAA6A8367218B72796E83F4571D346D0CA83688",
+      "commit": "e7348b5bf8893bd64a23ccbe89880eca5a39ab04",
+      "workingTreeDirty": true
+    },
+    "started": "2026-12-10T15:51:00.6925421Z",
+    "finished": "2026-12-10T15:51:01.9395563Z",
+    "durationMs": 1240,
+    "requests": [
+      {
+        "traceId": "8b886bfa15a04dc0819bae6ab09ceb5d",
+        "method": "GET",
+        "path": "/logistics",
+        "status": 200,
+        "durationMs": 134.64
+      }
+    ],
+    "assertions": [],
+    "details": {
+      "phase": "RESTORED"
+    },
+    "createdEventIds": [],
+    "error": "BLOCKED: No active Logistics resource exists. Create an approved fixture through the business API first.",
+    "cleanup": [
+      {
+        "restored": true,
+        "name": "Business service health"
+      },
+      {
+        "restored": true,
+        "name": "Ten actual Prometheus scrape targets"
+      },
+      {
+        "restored": true,
+        "name": "Actual Axon, Grafana and Zipkin health"
+      }
+    ],
+    "traces": []
+  },
+  "zipkinRestoration": {
+    "health": "UP",
+    "storageId": "bfd8ef52-a089-4f77-b3db-9adf89e10341",
+    "kernelOomKilled": false,
+    "exitOnOutOfMemory": true,
+    "spanLimit": 10000,
+    "otherContainerIdsUnchanged": true,
+    "time": "2026-12-10T15:44:42.0039325Z",
+    "previousId": "4f46f9be55feda0f8548dc42c18cca18972ed1e69ceb726581bb86cf15fd4bcc",
+    "replacementId": "7f422da570f724e91cc3c0f45da3cfa04878f20b48862ce3dc5d979853955d58",
+    "originalExitCode": 0,
+    "reason": "JVM OutOfMemoryError in owned Zipkin logs",
+    "visibleCpus": 2
+  },
+  "tests": {
+    "backendModules": {
+      "api-gateway": 31,
+      "config-server": 1,
+      "eureka-server": 1,
+      "events-service": 52,
+      "feedback-service": 7,
+      "logistics-client": 22,
+      "logistics-service": 14,
+      "participant-service": 3,
+      "statistics-service": 4
+    },
+    "backendTotal": 135,
+    "angular": 59,
+    "angularProductionBuild": "PASSED",
+    "labGuards": 8,
+    "storageGuards": 24,
+    "supervisorGuards": 19,
+    "runningZipkinRestorationRefused": true,
+    "scenarioAssertions": 183
+  },
+  "previousAttempts": [
+    {
+      "status": "FAILED",
+      "reason": "No active Logistics resource; subsequently created one with explicit user approval."
+    },
+    {
+      "status": "FAILED",
+      "reason": "Angular dev-server ECONNRESET and transient Windows report reads; HTTP/1.1 and bounded read retries deployed in separately approved cycle."
+    },
+    {
+      "status": "FAILED",
+      "reason": "Breaker samples accumulated between fault cases; runner now warms through real recovery and ten healthy calls, without changing resilience settings."
+    },
+    {
+      "status": "FAILED",
+      "reason": "Owned Zipkin JVM OOM with Docker exit 0; separately approved Zipkin-only restoration, capped memory and CPU, exit-on-OOM."
+    },
+    {
+      "status": "FAILED",
+      "reason": "PowerShell quote/array-count and browser report-read assumptions corrected; final fresh tracing verifies ten actual spans and three services."
+    }
+  ],
+  "scopeNotes": [
+    "Exactly one new CQRS Event (#9) is retained; deletion unsupported.",
+    "The approved unassigned Logistics fixture (#11) was archived through Gateway, never physically deleted.",
+    "Prior successful executions were re-read from the actual server by UUID before resume; their per-run revisions/artifact hashes remain unchanged.",
+    "Earlier failed records remain in local execution history; they are not rewritten as passes.",
+    "Native Zipkin option was configured but not runtime-tested; no new long-duration soak or forced JVM OOM test was performed.",
+    "Pre-existing frontend redesign is outside this milestone commit.",
+    "No fresh Sonar analysis of the Architecture Lab is claimed."
+  ]
+}

@@ -70,7 +70,7 @@ function Frontend-Fingerprint{
 }
 function Invoke-Launcher($mode,$label){
  $args=@('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$launcher+'"'),'-Mode',$mode,'-StateFile',('"'+[IO.Path]::GetFullPath($StateFile)+'"'),'-StorageFile',('"'+[IO.Path]::GetFullPath($StorageFile)+'"'))
- if($mode -eq 'Start' -and $evidence.settings){foreach($p in $evidence.settings.PSObject.Properties){if($p.Name -eq 'NativeObservability'){if($p.Value){$args+='-NativeObservability'}}else{$args+=@('-'+$p.Name,[string]$p.Value)}}}
+ if($mode -eq 'Start' -and $evidence.settings){foreach($p in $evidence.settings.PSObject.Properties){if($p.Name -in @('NativeObservability','ArchitectureLab')){if($p.Value){$args+=('-'+$p.Name)}}else{$args+=@('-'+$p.Name,[string]$p.Value)}}}
  $process=Start-Process powershell.exe -ArgumentList $args -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $root "$label.log") -RedirectStandardError (Join-Path $root "$label.err.log")
  # Cache the native handle before exit. Windows Start-Process redirected children can
  # otherwise lose the handle needed by ExitCode after WaitForExit/Refresh.

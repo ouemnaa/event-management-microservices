@@ -25,6 +25,6 @@ public class DemoController {
     @GetMapping("/demo/state")
     public Map<String, Object> state() {
         return Map.of("state", calls.breaker().getState().name(), "attempts", calls.attempts(),
-            "transitions", calls.transitions(), "bufferedCalls", calls.breaker().getMetrics().getNumberOfBufferedCalls());
+            "transitions", calls.transitions(), "bufferedCalls", calls.breaker().getMetrics().getNumberOfBufferedCalls(),"attemptTimeline",calls.timeline());
     }
 }
