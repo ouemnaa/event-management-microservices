@@ -1,8 +1,16 @@
-param([string]$GatewayUrl='http://127.0.0.1:18080',[string]$Manifest=(Join-Path $PSScriptRoot '../../target/application-demo-records.json'))
+param([string]$GatewayUrl='http://127.0.0.1:18080',[string]$Manifest=(Join-Path $PSScriptRoot '../../target/application-demo-records.json'),[switch]$PlanOnly)
 $ErrorActionPreference='Stop'
 $GatewayUrl=$GatewayUrl.TrimEnd('/')
 . (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
 $gatewaySession=New-Object Microsoft.PowerShell.Commands.WebRequestSession
+if($PlanOnly){
+ # Preview only: no API writes, manifest changes, databases or services are touched.
+ Write-Output 'Planned dataset: 2 CQRS Events (completed and upcoming), 4 Participants (all roles), 8 registrations, 2 resources (reserved and available), 2 resource associations and 1 eligible Feedback.'
+ Write-Output "Gateway: $GatewayUrl"
+ Write-Output "Tracking manifest: $Manifest"
+ Write-Output 'Existing tracked records are reused. Creates with uncertain outcomes are never automatically retried. Existing records are never edited or deleted.'
+ return
+}
 # Record each successful API create immediately. Never delete or overwrite business data.
 if(Test-Path $Manifest){$state=Get-Content $Manifest -Raw|ConvertFrom-Json;if($state.gateway -ne $GatewayUrl){throw 'Manifest belongs to another Gateway; use a different -Manifest'}}else{$state=[pscustomobject]@{gateway=$GatewayUrl;records=@{}}}
 $records=@{};if($state.records){if($state.records -isnot [System.Collections.IDictionary]){$state.records.PSObject.Properties|ForEach-Object {$records[$_.Name]=$_.Value}}}
