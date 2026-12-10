@@ -1,3 +1,9 @@
+import { ChangeDetectorRef } from '@angular/core';
+import { finalize } from 'rxjs';
+import { DialogFocusDirective } from '../../core/dialog-focus.directive';
+import { ConfirmationService } from '../../core/confirmation.service';
+import { IconComponent } from '../../core/icon.component';
+import { apiErrorMessage } from '../../core/api-error';
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,11 +13,13 @@ import { Logistics as LogisticsModel } from '../../models/logistics.model';
 @Component({
   selector: 'app-logistics',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IconComponent, DialogFocusDirective],
   templateUrl: './logistics.html',
   styleUrl: './logistics.scss'
 })
 export class Logistics implements OnInit {
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly confirmation = inject(ConfirmationService);
   private service = inject(LogisticsService);
 
   logistics: LogisticsModel[] = [];
@@ -22,6 +30,9 @@ export class Logistics implements OnInit {
   editing = false;
   showForm = false;
   reservedOnly = false;
+  query = '';
+  sortOrder = 'name';
+  saving = false;
   loading = false;
 
   message = '';
@@ -46,14 +57,15 @@ export class Logistics implements OnInit {
     this.loading = true;
     this.error = '';
 
-    this.service.getAll().subscribe({
+    this.service.getAll().pipe(finalize(() => this.changeDetector.markForCheck())).subscribe({
       next: (data) => {
         this.logistics = data;
         this.applyFilter();
         this.loading = false;
       },
       error: (err) => {
-        this.error = 'Impossible de récupérer les logistiques. Vérifiez que le backend Spring Boot est démarré.';
+        this.error = apiErrorMessage(err, 'Resources are unavailable.');
+        this.logistics = []; this.filteredLogistics = [];
         this.loading = false;
         console.error(err);
       }
@@ -61,9 +73,8 @@ export class Logistics implements OnInit {
   }
 
   applyFilter(): void {
-    this.filteredLogistics = this.reservedOnly
-      ? this.logistics.filter(item => item.reserve)
-      : [...this.logistics];
+    const q = this.query.toLowerCase().trim();
+    this.filteredLogistics = this.logistics.filter(item => (!this.reservedOnly || item.reserve) && item.description.toLowerCase().includes(q)).sort((a, b) => this.sortOrder === 'cost' ? (b.prixUnit * b.quantite - a.prixUnit * a.quantite) : a.description.localeCompare(b.description));
   }
 
   toggleFilter(): void {
@@ -93,42 +104,45 @@ export class Logistics implements OnInit {
   }
 
   save(): void {
-    if (!this.form.description.trim() || this.form.quantite <= 0 || !Number.isInteger(this.form.quantite) || this.form.prixUnit < 0) {
-      this.error = 'Veuillez vérifier les informations du formulaire.';
+    if (this.saving) return;
+    if (!this.form.description.trim() || this.form.quantite <= 0 || !Number.isInteger(this.form.quantite) || this.form.prixUnit < 0 || !Number.isFinite(this.form.prixUnit) || !Number.isFinite(this.form.quantite) || Math.abs(this.form.prixUnit * 100 - Math.round(this.form.prixUnit * 100)) > 0.0001) {
+      this.error = 'Enter a description, a positive integer quantity and a nonnegative price with at most two decimals.';
       return;
     }
 
+    this.saving = true; this.error = '';
     const request = this.editing
       ? this.service.update(this.form)
       : this.service.add(this.form);
 
-    request.subscribe({
+    request.pipe(finalize(() => this.changeDetector.markForCheck())).subscribe({
       next: () => {
+        this.saving = false;
         this.message = this.editing
-          ? 'Logistique modifiée avec succès.'
-          : 'Logistique ajoutée avec succès.';
+          ? 'Resource updated successfully.'
+          : 'Resource created successfully.';
         this.closeForm();
         this.loadLogistics();
       },
       error: (err) => {
-        this.error = 'Une erreur est survenue lors de l’enregistrement.';
+        this.saving = false; this.error = apiErrorMessage(err, 'Resource could not be saved.');
         console.error(err);
       }
     });
   }
 
-  deleteItem(id?: number): void {
+  async deleteItem(id?: number): Promise<void> {
     if (id === undefined) return;
 
-    if (!confirm('Voulez-vous vraiment archiver cette ressource ?')) return;
+    if (!await this.confirmation.confirm('Archive this resource? Its reservation will be cleared. Historical associations are retained.', 'Archive resource')) return;
 
-    this.service.delete(id).subscribe({
+    this.service.delete(id).pipe(finalize(() => this.changeDetector.markForCheck())).subscribe({
       next: () => {
-        this.message = 'Logistique supprimée avec succès.';
+        this.message = 'Resource archived. Reservation cleared; historical associations are retained.';
         this.loadLogistics();
       },
       error: (err) => {
-        this.error = 'Erreur lors de la suppression.';
+        this.error = apiErrorMessage(err, 'Resource could not be archived.');
         console.error(err);
       }
     });
@@ -140,12 +154,12 @@ export class Logistics implements OnInit {
     this.selectedId = id;
     this.totalCost = null;
 
-    this.service.getTotalCost(id).subscribe({
+    this.service.getTotalCost(id).pipe(finalize(() => this.changeDetector.markForCheck())).subscribe({
       next: (cost) => {
         this.totalCost = cost;
       },
       error: (err) => {
-        this.error = 'Impossible de calculer le coût total.';
+        this.error = apiErrorMessage(err, 'Resource cost is unavailable.');
         console.error(err);
       }
     });
