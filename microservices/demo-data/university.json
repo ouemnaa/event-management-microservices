@@ -1,0 +1,512 @@
+{
+  "version": "fst-university-v1",
+  "fictional": true,
+  "events": [
+    {
+      "key": "event-01",
+      "title": "FST Hackathon",
+      "description": "FST Hackathon - Build inclusive campus applications in a 48-hour team challenge; mentors review architecture, usability and deployment. [FST demonstration]",
+      "startOffset": -60,
+      "endOffset": -58,
+      "budget": 8500,
+      "update": true,
+      "registrations": 24,
+      "feedback": 8
+    },
+    {
+      "key": "event-02",
+      "title": "AI & Machine Learning Conference",
+      "description": "AI & Machine Learning Conference - Research talks and practical sessions on responsible AI, Arabic language models and applied machine learning. [FST demonstration]",
+      "startOffset": -45,
+      "endOffset": -44,
+      "budget": 6200,
+      "update": true,
+      "registrations": 18,
+      "feedback": 6
+    },
+    {
+      "key": "event-03",
+      "title": "Cybersecurity Workshop",
+      "description": "Cybersecurity Workshop - Hands-on defensive security labs covering secure APIs, incident response and ethical vulnerability analysis. [FST demonstration]",
+      "startOffset": -30,
+      "endOffset": -29,
+      "budget": 3400,
+      "update": true,
+      "registrations": 12,
+      "feedback": 5
+    },
+    {
+      "key": "event-04",
+      "title": "Competitive Programming Contest",
+      "description": "Competitive Programming Contest - Team-based algorithmic contest with ranked problems, editorial discussions and coaching for regional competitions. [FST demonstration]",
+      "startOffset": -21,
+      "endOffset": -21,
+      "budget": 2100,
+      "update": false,
+      "registrations": 20,
+      "feedback": 7
+    },
+    {
+      "key": "event-05",
+      "title": "Engineering Career Fair",
+      "description": "Engineering Career Fair - Meet Tunisian engineering employers, attend CV clinics and discuss internship projects with industry mentors. [FST demonstration]",
+      "startOffset": -14,
+      "endOffset": -13,
+      "budget": 7200,
+      "update": false,
+      "registrations": 15,
+      "feedback": 4
+    },
+    {
+      "key": "event-06",
+      "title": "Software Architecture Conference",
+      "description": "Software Architecture Conference - Case studies on bounded contexts, event sourcing and resilient microservices, followed by architecture reviews. [FST demonstration]",
+      "startOffset": -7,
+      "endOffset": -6,
+      "budget": 4800,
+      "update": false,
+      "registrations": 9,
+      "feedback": 3
+    },
+    {
+      "key": "event-07",
+      "title": "Cloud Computing Bootcamp",
+      "description": "Cloud Computing Bootcamp - Deploy observable cloud-native applications, compare container workflows and practise resilience exercises. [FST demonstration]",
+      "startOffset": -2,
+      "endOffset": 1,
+      "budget": 5600,
+      "update": true,
+      "registrations": 16,
+      "feedback": 0
+    },
+    {
+      "key": "event-08",
+      "title": "Student Research & Innovation Forum",
+      "description": "Student Research & Innovation Forum - Student teams present research prototypes, engineering posters and sustainable campus innovations. [FST demonstration]",
+      "startOffset": -1,
+      "endOffset": 2,
+      "budget": 3900,
+      "update": false,
+      "registrations": 11,
+      "feedback": 0
+    },
+    {
+      "key": "event-09",
+      "title": "DevOps & Observability Summit",
+      "description": "DevOps & Observability Summit - Workshops on CI pipelines, service metrics, distributed tracing and safe incident diagnosis. [FST demonstration]",
+      "startOffset": 5,
+      "endOffset": 6,
+      "budget": 6400,
+      "update": true,
+      "registrations": 19,
+      "feedback": 0
+    },
+    {
+      "key": "event-10",
+      "title": "Robotics & Embedded Systems Lab",
+      "description": "Robotics & Embedded Systems Lab - Practical robot-control and embedded sensing projects with supervised demonstrations. [FST demonstration]",
+      "startOffset": 12,
+      "endOffset": 13,
+      "budget": 3600,
+      "update": false,
+      "registrations": 8,
+      "feedback": 0
+    },
+    {
+      "key": "event-11",
+      "title": "Data Engineering & Analytics Day",
+      "description": "Data Engineering & Analytics Day - Build reliable data pipelines, discuss data quality and present reproducible analytics projects. [FST demonstration]",
+      "startOffset": 20,
+      "endOffset": 20,
+      "budget": 3200,
+      "update": true,
+      "registrations": 14,
+      "feedback": 0
+    },
+    {
+      "key": "event-12",
+      "title": "Green Tech & Entrepreneurship Forum",
+      "description": "Green Tech & Entrepreneurship Forum - Explore sustainable engineering ideas and validate student startup proposals with local mentors. [FST demonstration]",
+      "startOffset": 32,
+      "endOffset": 33,
+      "budget": 4500,
+      "update": false,
+      "registrations": 6,
+      "feedback": 0
+    }
+  ],
+  "participants": [
+    {
+      "key": "person-01",
+      "prenom": "Ahmed",
+      "nom": "Ben Salem",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-02",
+      "prenom": "Youssef",
+      "nom": "Trabelsi",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-03",
+      "prenom": "Mohamed",
+      "nom": "Jaziri",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-04",
+      "prenom": "Aziz",
+      "nom": "Mansouri",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-05",
+      "prenom": "Omar",
+      "nom": "Gharbi",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-06",
+      "prenom": "Amine",
+      "nom": "Ben Amor",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-07",
+      "prenom": "Khalil",
+      "nom": "Ayari",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-08",
+      "prenom": "Sami",
+      "nom": "Hammami",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-09",
+      "prenom": "Fares",
+      "nom": "Chaabane",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-10",
+      "prenom": "Walid",
+      "nom": "Khelifi",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-11",
+      "prenom": "Sarra",
+      "nom": "Ben Ali",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-12",
+      "prenom": "Mariem",
+      "nom": "Dridi",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-13",
+      "prenom": "Ines",
+      "nom": "Bouazizi",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-14",
+      "prenom": "Nour",
+      "nom": "Mejri",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-15",
+      "prenom": "Yasmine",
+      "nom": "Belhaj",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-16",
+      "prenom": "Amira",
+      "nom": "Saidi",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-17",
+      "prenom": "Salma",
+      "nom": "Bouhlel",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-18",
+      "prenom": "Rania",
+      "nom": "Mabrouk",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-19",
+      "prenom": "Hana",
+      "nom": "Kacem",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-20",
+      "prenom": "Eya",
+      "nom": "Zouari",
+      "tache": "INVITE"
+    },
+    {
+      "key": "person-21",
+      "prenom": "Emna",
+      "nom": "Ferchichi",
+      "tache": "ORGANISATEUR"
+    },
+    {
+      "key": "person-22",
+      "prenom": "Aymen",
+      "nom": "Baccouche",
+      "tache": "ORGANISATEUR"
+    },
+    {
+      "key": "person-23",
+      "prenom": "Nesrine",
+      "nom": "Chouchane",
+      "tache": "ORGANISATEUR"
+    },
+    {
+      "key": "person-24",
+      "prenom": "Seif",
+      "nom": "Ben Youssef",
+      "tache": "ORGANISATEUR"
+    },
+    {
+      "key": "person-25",
+      "prenom": "Safa",
+      "nom": "Haddad",
+      "tache": "ORGANISATEUR"
+    },
+    {
+      "key": "person-26",
+      "prenom": "Malek",
+      "nom": "Bouzid",
+      "tache": "ORGANISATEUR"
+    },
+    {
+      "key": "person-27",
+      "prenom": "Asma",
+      "nom": "Jemmali",
+      "tache": "ORGANISATEUR"
+    },
+    {
+      "key": "person-28",
+      "prenom": "Anis",
+      "nom": "Messaoudi",
+      "tache": "ORGANISATEUR"
+    },
+    {
+      "key": "person-29",
+      "prenom": "Leila",
+      "nom": "Guedri",
+      "tache": "ANIMATEUR"
+    },
+    {
+      "key": "person-30",
+      "prenom": "Bilel",
+      "nom": "Sassi",
+      "tache": "ANIMATEUR"
+    },
+    {
+      "key": "person-31",
+      "prenom": "Meriem",
+      "nom": "Ben Salah",
+      "tache": "ANIMATEUR"
+    },
+    {
+      "key": "person-32",
+      "prenom": "Hamza",
+      "nom": "Tlili",
+      "tache": "ANIMATEUR"
+    },
+    {
+      "key": "person-33",
+      "prenom": "Dorra",
+      "nom": "Rekik",
+      "tache": "ANIMATEUR"
+    },
+    {
+      "key": "person-34",
+      "prenom": "Islem",
+      "nom": "Chebbi",
+      "tache": "ANIMATEUR"
+    },
+    {
+      "key": "person-35",
+      "prenom": "Sonia",
+      "nom": "Zribi",
+      "tache": "SERVEUR"
+    },
+    {
+      "key": "person-36",
+      "prenom": "Tarek",
+      "nom": "Abidi",
+      "tache": "SERVEUR"
+    }
+  ],
+  "resources": [
+    {
+      "key": "resource-01",
+      "description": "FST Demo | Student laptops (event hire)",
+      "quantite": 24,
+      "prixUnit": 45,
+      "reserve": true,
+      "event": 0
+    },
+    {
+      "key": "resource-02",
+      "description": "FST Demo | HD projectors",
+      "quantite": 3,
+      "prixUnit": 85,
+      "reserve": true,
+      "event": 0
+    },
+    {
+      "key": "resource-03",
+      "description": "FST Demo | Auditorium chairs",
+      "quantite": 120,
+      "prixUnit": 3.5,
+      "reserve": true,
+      "event": 0
+    },
+    {
+      "key": "resource-04",
+      "description": "FST Demo | Workshop tables",
+      "quantite": 20,
+      "prixUnit": 12,
+      "reserve": false,
+      "event": 1
+    },
+    {
+      "key": "resource-05",
+      "description": "FST Demo | Wireless microphones",
+      "quantite": 4,
+      "prixUnit": 35,
+      "reserve": true,
+      "event": 1
+    },
+    {
+      "key": "resource-06",
+      "description": "FST Demo | Managed network switches",
+      "quantite": 3,
+      "prixUnit": 55,
+      "reserve": true,
+      "event": 2
+    },
+    {
+      "key": "resource-07",
+      "description": "FST Demo | Wi-Fi access points",
+      "quantite": 6,
+      "prixUnit": 25,
+      "reserve": false,
+      "event": 2
+    },
+    {
+      "key": "resource-08",
+      "description": "FST Demo | Conference room Ibn Khaldoun",
+      "quantite": 1,
+      "prixUnit": 350,
+      "reserve": true,
+      "event": 3
+    },
+    {
+      "key": "resource-09",
+      "description": "FST Demo | Presentation display screens",
+      "quantite": 2,
+      "prixUnit": 90,
+      "reserve": false,
+      "event": 4
+    },
+    {
+      "key": "resource-10",
+      "description": "FST Demo | Conference room El Khawarizmi",
+      "quantite": 1,
+      "prixUnit": 300,
+      "reserve": true,
+      "event": 5
+    },
+    {
+      "key": "resource-11",
+      "description": "FST Demo | Extension cables",
+      "quantite": 30,
+      "prixUnit": 4.5,
+      "reserve": true,
+      "event": 6
+    },
+    {
+      "key": "resource-12",
+      "description": "FST Demo | Laptop charging stations",
+      "quantite": 4,
+      "prixUnit": 40,
+      "reserve": false,
+      "event": 7
+    },
+    {
+      "key": "resource-13",
+      "description": "FST Demo | Portable speakers",
+      "quantite": 2,
+      "prixUnit": 65,
+      "reserve": true,
+      "event": 8
+    },
+    {
+      "key": "resource-14",
+      "description": "FST Demo | Poster display stands",
+      "quantite": 12,
+      "prixUnit": 10,
+      "reserve": false,
+      "event": 10
+    },
+    {
+      "key": "resource-15",
+      "description": "FST Demo | Spare engineering laptops",
+      "quantite": 8,
+      "prixUnit": 50,
+      "reserve": false,
+      "event": null
+    },
+    {
+      "key": "resource-16",
+      "description": "FST Demo | Backup projector",
+      "quantite": 1,
+      "prixUnit": 80,
+      "reserve": false,
+      "event": null
+    },
+    {
+      "key": "resource-17",
+      "description": "FST Demo | Ethernet patch cables",
+      "quantite": 60,
+      "prixUnit": 2.5,
+      "reserve": true,
+      "event": null
+    },
+    {
+      "key": "resource-18",
+      "description": "FST Demo | Portable whiteboards",
+      "quantite": 4,
+      "prixUnit": 18,
+      "reserve": false,
+      "event": null
+    }
+  ],
+  "comments": [
+    "Strong practical content and helpful mentors; allow more time for the final discussion.",
+    "Well organised sessions with clear examples that connected theory to real projects.",
+    "The speakers were engaging; the room acoustics could be improved.",
+    "Useful technical exercises, although the setup instructions needed more detail.",
+    "Excellent teamwork and constructive feedback from the organising team.",
+    "Relevant topics and good pacing; I would welcome a deeper follow-up workshop.",
+    "The core programme was valuable, but check-in and coffee breaks ran late.",
+    "Clear demonstrations and accessible explanations for students from different specialities."
+  ]
+}

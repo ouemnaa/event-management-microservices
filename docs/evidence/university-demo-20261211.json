@@ -1,0 +1,2864 @@
+{
+  "date": "2026-12-11",
+  "source": "FRESH_LIVE",
+  "parentRevision": "b817c6abd318f586ef1ee64b0d06e4544fe619f9",
+  "capturedBeforeCommit": true,
+  "verification": {
+    "source": "FRESH_LIVE",
+    "verifiedUtc": "2026-12-11T08:13:27.075095+00:00",
+    "anchorDate": "2026-12-11",
+    "version": "fst-university-v1",
+    "counts": {
+      "events": 12,
+      "participants": 36,
+      "resources": 18,
+      "registrations": 172,
+      "feedback": 33,
+      "cqrsUpdates": 6,
+      "assignedResources": 14,
+      "unassignedResources": 4,
+      "reservedResources": 10
+    },
+    "datasetEvents": [
+      {
+        "idEvent": 10,
+        "title": "FST Hackathon",
+        "description": "FST Hackathon - Build inclusive campus applications in a 48-hour team challenge; mentors review architecture, usability and deployment. [FST demonstration]",
+        "dateDebut": "2026-10-12",
+        "dateFin": "2026-10-14",
+        "budget": 8500.0,
+        "registrations": 24,
+        "assignedResources": 3,
+        "reservedCost": 1755.0,
+        "feedbackCount": 8,
+        "averageRating": 3.75,
+        "historyEntries": 2
+      },
+      {
+        "idEvent": 11,
+        "title": "AI & Machine Learning Conference",
+        "description": "AI & Machine Learning Conference - Research talks and practical sessions on responsible AI, Arabic language models and applied machine learning. [FST demonstration]",
+        "dateDebut": "2026-10-27",
+        "dateFin": "2026-10-28",
+        "budget": 6200.0,
+        "registrations": 18,
+        "assignedResources": 2,
+        "reservedCost": 140.0,
+        "feedbackCount": 6,
+        "averageRating": 3.8333333333333335,
+        "historyEntries": 2
+      },
+      {
+        "idEvent": 12,
+        "title": "Cybersecurity Workshop",
+        "description": "Cybersecurity Workshop - Hands-on defensive security labs covering secure APIs, incident response and ethical vulnerability analysis. [FST demonstration]",
+        "dateDebut": "2026-11-11",
+        "dateFin": "2026-11-12",
+        "budget": 3400.0,
+        "registrations": 12,
+        "assignedResources": 2,
+        "reservedCost": 165.0,
+        "feedbackCount": 5,
+        "averageRating": 3.6,
+        "historyEntries": 2
+      },
+      {
+        "idEvent": 13,
+        "title": "Competitive Programming Contest",
+        "description": "Competitive Programming Contest - Team-based algorithmic contest with ranked problems, editorial discussions and coaching for regional competitions. [FST demonstration]",
+        "dateDebut": "2026-11-20",
+        "dateFin": "2026-11-20",
+        "budget": 2100.0,
+        "registrations": 20,
+        "assignedResources": 1,
+        "reservedCost": 350.0,
+        "feedbackCount": 7,
+        "averageRating": 3.857142857142857,
+        "historyEntries": 1
+      },
+      {
+        "idEvent": 14,
+        "title": "Engineering Career Fair",
+        "description": "Engineering Career Fair - Meet Tunisian engineering employers, attend CV clinics and discuss internship projects with industry mentors. [FST demonstration]",
+        "dateDebut": "2026-11-27",
+        "dateFin": "2026-11-28",
+        "budget": 7200.0,
+        "registrations": 15,
+        "assignedResources": 1,
+        "reservedCost": 0.0,
+        "feedbackCount": 4,
+        "averageRating": 3.5,
+        "historyEntries": 1
+      },
+      {
+        "idEvent": 15,
+        "title": "Software Architecture Conference",
+        "description": "Software Architecture Conference - Case studies on bounded contexts, event sourcing and resilient microservices, followed by architecture reviews. [FST demonstration]",
+        "dateDebut": "2026-12-04",
+        "dateFin": "2026-12-05",
+        "budget": 4800.0,
+        "registrations": 9,
+        "assignedResources": 1,
+        "reservedCost": 300.0,
+        "feedbackCount": 3,
+        "averageRating": 4.0,
+        "historyEntries": 1
+      },
+      {
+        "idEvent": 16,
+        "title": "Cloud Computing Bootcamp",
+        "description": "Cloud Computing Bootcamp - Deploy observable cloud-native applications, compare container workflows and practise resilience exercises. [FST demonstration]",
+        "dateDebut": "2026-12-09",
+        "dateFin": "2026-12-12",
+        "budget": 5600.0,
+        "registrations": 16,
+        "assignedResources": 1,
+        "reservedCost": 135.0,
+        "feedbackCount": 0,
+        "averageRating": 0,
+        "historyEntries": 2
+      },
+      {
+        "idEvent": 17,
+        "title": "Student Research & Innovation Forum",
+        "description": "Student Research & Innovation Forum - Student teams present research prototypes, engineering posters and sustainable campus innovations. [FST demonstration]",
+        "dateDebut": "2026-12-10",
+        "dateFin": "2026-12-13",
+        "budget": 3900.0,
+        "registrations": 11,
+        "assignedResources": 1,
+        "reservedCost": 0.0,
+        "feedbackCount": 0,
+        "averageRating": 0,
+        "historyEntries": 1
+      },
+      {
+        "idEvent": 18,
+        "title": "DevOps & Observability Summit",
+        "description": "DevOps & Observability Summit - Workshops on CI pipelines, service metrics, distributed tracing and safe incident diagnosis. [FST demonstration]",
+        "dateDebut": "2026-12-16",
+        "dateFin": "2026-12-17",
+        "budget": 6400.0,
+        "registrations": 19,
+        "assignedResources": 1,
+        "reservedCost": 130.0,
+        "feedbackCount": 0,
+        "averageRating": 0,
+        "historyEntries": 2
+      },
+      {
+        "idEvent": 19,
+        "title": "Robotics & Embedded Systems Lab",
+        "description": "Robotics & Embedded Systems Lab - Practical robot-control and embedded sensing projects with supervised demonstrations. [FST demonstration]",
+        "dateDebut": "2026-12-23",
+        "dateFin": "2026-12-24",
+        "budget": 3600.0,
+        "registrations": 8,
+        "assignedResources": 0,
+        "reservedCost": 0.0,
+        "feedbackCount": 0,
+        "averageRating": 0,
+        "historyEntries": 1
+      },
+      {
+        "idEvent": 20,
+        "title": "Data Engineering & Analytics Day",
+        "description": "Data Engineering & Analytics Day - Build reliable data pipelines, discuss data quality and present reproducible analytics projects. [FST demonstration]",
+        "dateDebut": "2026-12-31",
+        "dateFin": "2026-12-31",
+        "budget": 3200.0,
+        "registrations": 14,
+        "assignedResources": 1,
+        "reservedCost": 0.0,
+        "feedbackCount": 0,
+        "averageRating": 0,
+        "historyEntries": 2
+      },
+      {
+        "idEvent": 21,
+        "title": "Green Tech & Entrepreneurship Forum",
+        "description": "Green Tech & Entrepreneurship Forum - Explore sustainable engineering ideas and validate student startup proposals with local mentors. [FST demonstration]",
+        "dateDebut": "2027-01-12",
+        "dateFin": "2027-01-13",
+        "budget": 4500.0,
+        "registrations": 6,
+        "assignedResources": 0,
+        "reservedCost": 0.0,
+        "feedbackCount": 0,
+        "averageRating": 0,
+        "historyEntries": 1
+      }
+    ],
+    "globalStatistics": {
+      "nbEvents": 21,
+      "nbEventsAVenir": 7,
+      "nbParticipants": 36,
+      "nbLogistics": 18,
+      "nbLogisticsReservees": 10,
+      "tauxReservation": 55.55555555555556,
+      "coutTotalLogistiqueReservee": 3125.0,
+      "participantsParTache": {
+        "INVITE": 20,
+        "ORGANISATEUR": 8,
+        "SERVEUR": 2,
+        "ANIMATEUR": 6
+      },
+      "nbFeedbacks": 33
+    },
+    "weightedAverageRating": 3.757575757575758,
+    "datasetRoleDistribution": {
+      "INVITE": 20,
+      "ORGANISATEUR": 8,
+      "ANIMATEUR": 6,
+      "SERVEUR": 2
+    },
+    "originalRecordHashesPreserved": true,
+    "checks": [
+      {
+        "name": "Preserved original events #8",
+        "passed": true
+      },
+      {
+        "name": "Preserved original events #9",
+        "passed": true
+      },
+      {
+        "name": "Preserved original events #2",
+        "passed": true
+      },
+      {
+        "name": "Preserved original events #5",
+        "passed": true
+      },
+      {
+        "name": "Preserved original events #6",
+        "passed": true
+      },
+      {
+        "name": "Preserved original events #7",
+        "passed": true
+      },
+      {
+        "name": "Preserved original events #1",
+        "passed": true
+      },
+      {
+        "name": "Preserved original events #4",
+        "passed": true
+      },
+      {
+        "name": "Preserved original events #3",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #1",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #2",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #3",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #4",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #5",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #6",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #7",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #8",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #9",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #10",
+        "passed": true
+      },
+      {
+        "name": "Preserved original participants #11",
+        "passed": true
+      },
+      {
+        "name": "Preserved original associations #8",
+        "passed": true
+      },
+      {
+        "name": "Preserved original associations #9",
+        "passed": true
+      },
+      {
+        "name": "Preserved original associations #2",
+        "passed": true
+      },
+      {
+        "name": "Preserved original associations #5",
+        "passed": true
+      },
+      {
+        "name": "Preserved original associations #6",
+        "passed": true
+      },
+      {
+        "name": "Preserved original associations #7",
+        "passed": true
+      },
+      {
+        "name": "Preserved original associations #1",
+        "passed": true
+      },
+      {
+        "name": "Preserved original associations #4",
+        "passed": true
+      },
+      {
+        "name": "Preserved original associations #3",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Axon history #8",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Feedback #8",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Axon history #9",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Feedback #9",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Axon history #2",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Feedback #2",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Axon history #5",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Feedback #5",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Axon history #6",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Feedback #6",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Axon history #7",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Feedback #7",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Axon history #1",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Feedback #1",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Axon history #4",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Feedback #4",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Axon history #3",
+        "passed": true
+      },
+      {
+        "name": "Preserved original Feedback #3",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #12",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #13",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #14",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #15",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #16",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #17",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #18",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #19",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #20",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #21",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #22",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #23",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #24",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #25",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #26",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #27",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #28",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #29",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #30",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #31",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #32",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #33",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #34",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #35",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #36",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #37",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #38",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #39",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #40",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #41",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #42",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #43",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #44",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #45",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #46",
+        "passed": true
+      },
+      {
+        "name": "Fictional participant active and correct #47",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #12",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #13",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #14",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #15",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #16",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #17",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #18",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #19",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #20",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #21",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #22",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #23",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #24",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #25",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #26",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #27",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #28",
+        "passed": true
+      },
+      {
+        "name": "Active resource correct #29",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #10",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #10",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #10",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #10",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #10",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #10",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #10",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #11",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #11",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #11",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #11",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #11",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #11",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #11",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #12",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #12",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #12",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #12",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #12",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #12",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #12",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #13",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #13",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #13",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #13",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #13",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #13",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #13",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #14",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #14",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #14",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #14",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #14",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #14",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #14",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #15",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #15",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #15",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #15",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #15",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #15",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #15",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #16",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #16",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #16",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #16",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #16",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #16",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #16",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #17",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #17",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #17",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #17",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #17",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #17",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #17",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #18",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #18",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #18",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #18",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #18",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #18",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #18",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #19",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #19",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #19",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #19",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #19",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #19",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #19",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #20",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #20",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #20",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #20",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #20",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #20",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #20",
+        "passed": true
+      },
+      {
+        "name": "CQRS sequence and history #21",
+        "passed": true
+      },
+      {
+        "name": "Exact registrations #21",
+        "passed": true
+      },
+      {
+        "name": "Exclusive resource assignments #21",
+        "passed": true
+      },
+      {
+        "name": "Feedback eligibility/count #21",
+        "passed": true
+      },
+      {
+        "name": "Exact ratings and meaningful comments #21",
+        "passed": true
+      },
+      {
+        "name": "Event-specific composed statistics #21",
+        "passed": true
+      },
+      {
+        "name": "Owning Event cost matches Statistics #21",
+        "passed": true
+      },
+      {
+        "name": "One Event maximum per resource",
+        "passed": true
+      },
+      {
+        "name": "Global counts and Tunis upcoming semantics",
+        "passed": true
+      },
+      {
+        "name": "Global roles, reservation rate and actual reserved cost",
+        "passed": true
+      },
+      {
+        "name": "Global Feedback count reconciles all Events",
+        "passed": true
+      },
+      {
+        "name": "Active resources available for Architecture Lab",
+        "passed": true
+      },
+      {
+        "name": "Actual application nodes healthy",
+        "passed": true
+      }
+    ],
+    "signature": "1bdac67c059d83ae154d2e5fca2a33afb8f27af5bdf1e9504844cb7346a4c5b4",
+    "businessWritesThisRun": 0,
+    "requestLedger": [
+      {
+        "method": "GET",
+        "path": "/api/v1/events",
+        "status": 200,
+        "durationMs": 105
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/snapshots",
+        "status": 200,
+        "durationMs": 112
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/participants?includeArchived=true",
+        "status": 200,
+        "durationMs": 122
+      },
+      {
+        "method": "GET",
+        "path": "/logistics",
+        "status": 200,
+        "durationMs": 99
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/8/history",
+        "status": 200,
+        "durationMs": 410
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/8",
+        "status": 200,
+        "durationMs": 95
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/9/history",
+        "status": 200,
+        "durationMs": 142
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/9",
+        "status": 200,
+        "durationMs": 107
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/2/history",
+        "status": 200,
+        "durationMs": 108
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/2",
+        "status": 200,
+        "durationMs": 95
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/5/history",
+        "status": 200,
+        "durationMs": 105
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/5",
+        "status": 200,
+        "durationMs": 92
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/6/history",
+        "status": 200,
+        "durationMs": 127
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/6",
+        "status": 200,
+        "durationMs": 113
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/7/history",
+        "status": 200,
+        "durationMs": 951
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/7",
+        "status": 200,
+        "durationMs": 115
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/1/history",
+        "status": 200,
+        "durationMs": 127
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/1",
+        "status": 200,
+        "durationMs": 116
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/4/history",
+        "status": 200,
+        "durationMs": 144
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/4",
+        "status": 200,
+        "durationMs": 114
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/3/history",
+        "status": 200,
+        "durationMs": 493
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/3",
+        "status": 200,
+        "durationMs": 106
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/event-stats",
+        "status": 200,
+        "durationMs": 148
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/10",
+        "status": 200,
+        "durationMs": 100
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/10/history",
+        "status": 200,
+        "durationMs": 338
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/10",
+        "status": 200,
+        "durationMs": 130
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/10/logistics/cost",
+        "status": 200,
+        "durationMs": 103
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/11",
+        "status": 200,
+        "durationMs": 101
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/11/history",
+        "status": 200,
+        "durationMs": 126
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/11",
+        "status": 200,
+        "durationMs": 126
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/11/logistics/cost",
+        "status": 200,
+        "durationMs": 119
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/12",
+        "status": 200,
+        "durationMs": 107
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/12/history",
+        "status": 200,
+        "durationMs": 193
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/12",
+        "status": 200,
+        "durationMs": 110
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/12/logistics/cost",
+        "status": 200,
+        "durationMs": 108
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/13",
+        "status": 200,
+        "durationMs": 95
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/13/history",
+        "status": 200,
+        "durationMs": 399
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/13",
+        "status": 200,
+        "durationMs": 99
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/13/logistics/cost",
+        "status": 200,
+        "durationMs": 99
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/14",
+        "status": 200,
+        "durationMs": 96
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/14/history",
+        "status": 200,
+        "durationMs": 128
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/14",
+        "status": 200,
+        "durationMs": 98
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/14/logistics/cost",
+        "status": 200,
+        "durationMs": 95
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/15",
+        "status": 200,
+        "durationMs": 93
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/15/history",
+        "status": 200,
+        "durationMs": 117
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/15",
+        "status": 200,
+        "durationMs": 111
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/15/logistics/cost",
+        "status": 200,
+        "durationMs": 100
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/16",
+        "status": 200,
+        "durationMs": 140
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/16/history",
+        "status": 200,
+        "durationMs": 137
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/16",
+        "status": 200,
+        "durationMs": 115
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/16/logistics/cost",
+        "status": 200,
+        "durationMs": 103
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/17",
+        "status": 200,
+        "durationMs": 98
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/17/history",
+        "status": 200,
+        "durationMs": 102
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/17",
+        "status": 200,
+        "durationMs": 116
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/17/logistics/cost",
+        "status": 200,
+        "durationMs": 121
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/18",
+        "status": 200,
+        "durationMs": 91
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/18/history",
+        "status": 200,
+        "durationMs": 110
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/18",
+        "status": 200,
+        "durationMs": 113
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/18/logistics/cost",
+        "status": 200,
+        "durationMs": 130
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/19",
+        "status": 200,
+        "durationMs": 130
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/19/history",
+        "status": 200,
+        "durationMs": 103
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/19",
+        "status": 200,
+        "durationMs": 113
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/19/logistics/cost",
+        "status": 200,
+        "durationMs": 92
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/20",
+        "status": 200,
+        "durationMs": 108
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/20/history",
+        "status": 200,
+        "durationMs": 116
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/20",
+        "status": 200,
+        "durationMs": 95
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/20/logistics/cost",
+        "status": 200,
+        "durationMs": 116
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/21",
+        "status": 200,
+        "durationMs": 121
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/21/history",
+        "status": 200,
+        "durationMs": 122
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/feedback/event/21",
+        "status": 200,
+        "durationMs": 127
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/21/logistics/cost",
+        "status": 200,
+        "durationMs": 89
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/event-stats/summary",
+        "status": 200,
+        "durationMs": 153
+      },
+      {
+        "method": "GET",
+        "path": "/lab/status",
+        "status": 200,
+        "durationMs": 213
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/10/history",
+        "status": 200,
+        "durationMs": 106
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/11/history",
+        "status": 200,
+        "durationMs": 124
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/12/history",
+        "status": 200,
+        "durationMs": 101
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/13/history",
+        "status": 200,
+        "durationMs": 108
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/14/history",
+        "status": 200,
+        "durationMs": 135
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/15/history",
+        "status": 200,
+        "durationMs": 141
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/16/history",
+        "status": 200,
+        "durationMs": 109
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/17/history",
+        "status": 200,
+        "durationMs": 104
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/18/history",
+        "status": 200,
+        "durationMs": 103
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/19/history",
+        "status": 200,
+        "durationMs": 99
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/20/history",
+        "status": 200,
+        "durationMs": 147
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/events/cqrs/queries/21/history",
+        "status": 200,
+        "durationMs": 101
+      }
+    ],
+    "healthyNodes": 20,
+    "activeResourceIds": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "participantIds": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "passed": true
+  },
+  "browser": {
+    "started": "2026-12-11T08:13:28.386Z",
+    "checks": [
+      {
+        "name": "Dashboard event/participant totals match actual Statistics API",
+        "passed": true
+      },
+      {
+        "name": "Dashboard reservation count and cost match owning data",
+        "passed": true
+      },
+      {
+        "name": "Weighted average Feedback is displayed from real reviews",
+        "passed": true
+      },
+      {
+        "name": "All twelve university Events are searchable",
+        "passed": true
+      },
+      {
+        "name": "Completed dataset filter shows actual date distribution",
+        "passed": true
+      },
+      {
+        "name": "Ongoing dataset filter shows actual date distribution",
+        "passed": true
+      },
+      {
+        "name": "Upcoming dataset filter shows actual date distribution",
+        "passed": true
+      },
+      {
+        "name": "Created and updated Axon history appears on the real Event page",
+        "passed": true
+      },
+      {
+        "name": "Completed Event renders eligible varied Feedback",
+        "passed": true
+      },
+      {
+        "name": "Event shows actual reserved logistics cost",
+        "passed": true
+      },
+      {
+        "name": "Fictional Tunisian participants are searchable",
+        "passed": true
+      },
+      {
+        "name": "Role filtering reflects actual registrations/people data",
+        "passed": true
+      },
+      {
+        "name": "Reserved inventory filter matches backend count",
+        "passed": true
+      },
+      {
+        "name": "Unassigned available resources remain visible",
+        "passed": true
+      },
+      {
+        "name": "Architecture Lab feign executes against active resources without BLOCKED",
+        "passed": true,
+        "details": {
+          "id": "74d1a364-d77d-4b55-a945-8ef046ac3296"
+        }
+      },
+      {
+        "name": "Architecture Lab balance executes against active resources without BLOCKED",
+        "passed": true,
+        "details": {
+          "id": "0d03c185-089f-456c-8dd0-d00f310c9f67"
+        }
+      },
+      {
+        "name": "All actual services remain healthy with recovery enabled",
+        "passed": true
+      },
+      {
+        "name": "No browser runtime exceptions",
+        "passed": true,
+        "details": []
+      },
+      {
+        "name": "Browser business calls stay on same-origin Gateway proxy",
+        "passed": true
+      }
+    ],
+    "labRuns": [
+      {
+        "id": "74d1a364-d77d-4b55-a945-8ef046ac3296",
+        "scenario": "feign",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "11A64476304B96546C194EAA6BAA6A8367218B72796E83F4571D346D0CA83688",
+          "commit": "b817c6abd318f586ef1ee64b0d06e4544fe619f9",
+          "workingTreeDirty": false
+        },
+        "started": "2026-12-11T08:13:35.7952232Z",
+        "finished": "2026-12-11T08:13:53.6453235Z",
+        "durationMs": 17743,
+        "requests": [
+          {
+            "traceId": "4d6f93334c3c46c691219b14fc62c233",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 264.3
+          },
+          {
+            "traceId": "a310392c7d2248aea5824f961c6dcc67",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 115.85
+          },
+          {
+            "traceId": "7a7e28bb761844098ef1de2a90ab7774",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 118.56
+          },
+          {
+            "traceId": "6b9c3412b39e49b9b996f961d7839d5b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/9/history",
+            "status": 200,
+            "durationMs": 121.15
+          },
+          {
+            "traceId": "e2f4feb6ca504a8f873a89018ac54f77",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 130.52
+          },
+          {
+            "traceId": "5124fd74d17241b2922ba544d8f58bcd",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 171.91
+          },
+          {
+            "traceId": "24e91cd86c1b4f88839f074284fcac16",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 202.49
+          },
+          {
+            "traceId": "758f90c1ed3c485f9034069981d815ed",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 156.37
+          },
+          {
+            "traceId": "a1adedeb37f44961af07ff710575e503",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/10/history",
+            "status": 200,
+            "durationMs": 114.06
+          },
+          {
+            "traceId": "eb190293f81e4f93a523b55f469674ec",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/11/history",
+            "status": 200,
+            "durationMs": 138.69
+          },
+          {
+            "traceId": "c840b7233d304ae6acfdd0cb591d30ac",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/12/history",
+            "status": 200,
+            "durationMs": 114.72
+          },
+          {
+            "traceId": "0c59bb17bf384a54af9b055028ba6f75",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/13/history",
+            "status": 200,
+            "durationMs": 124.67
+          },
+          {
+            "traceId": "52f814efd0d94050a77ffc8b22faedab",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/14/history",
+            "status": 200,
+            "durationMs": 126.07
+          },
+          {
+            "traceId": "2db2011210244c53b9ef9e34fef9da6b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/15/history",
+            "status": 200,
+            "durationMs": 146.27
+          },
+          {
+            "traceId": "359207b3627d46a3921aa95321956934",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/16/history",
+            "status": 200,
+            "durationMs": 145.61
+          },
+          {
+            "traceId": "ab299ba717804bbfafca84ac9ca35730",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/17/history",
+            "status": 200,
+            "durationMs": 120.69
+          },
+          {
+            "traceId": "508e70a0f46642cb98e49ff09c22e36c",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/18/history",
+            "status": 200,
+            "durationMs": 121.52
+          },
+          {
+            "traceId": "90f514a2c06e4915abf48900701b940b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/19/history",
+            "status": 200,
+            "durationMs": 121.75
+          },
+          {
+            "traceId": "c5eea7c6bf9a4dc99c9da09bb92c7b9e",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/20/history",
+            "status": 200,
+            "durationMs": 135.39
+          },
+          {
+            "traceId": "edc9161b72f64a0a84bc93bb0b62fdbc",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/21/history",
+            "status": 200,
+            "durationMs": 104.59
+          },
+          {
+            "traceId": "e19f07403bd54ddb9224fbbc12e7ad20",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 127.28
+          },
+          {
+            "traceId": "eef017fc51a04d4db330f03bfdf84a77",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 227.38
+          },
+          {
+            "traceId": "045c8a4e47b241a69620e13366e51399",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 107.06
+          },
+          {
+            "traceId": "d6d00e9dac4c45dd998fbf5285053a7d",
+            "method": "GET",
+            "path": "/client/logistics/12",
+            "status": 200,
+            "durationMs": 1512.08
+          },
+          {
+            "traceId": "35c67aaa32a9404bbac4616cfc426d05",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/16/history",
+            "status": 200,
+            "durationMs": 144
+          },
+          {
+            "traceId": "ce1c69f6d5e248228a7c58db35c40d33",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 126
+          },
+          {
+            "traceId": "c7a10df66f204767b1ca76dc98347e92",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 108.36
+          },
+          {
+            "traceId": "58943538683740acb420ad93994d11c9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/21/history",
+            "status": 200,
+            "durationMs": 132.61
+          },
+          {
+            "traceId": "7e19ea6c967149b5a37ab786e050c362",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/18/history",
+            "status": 200,
+            "durationMs": 120.47
+          },
+          {
+            "traceId": "05e5303382944aee85fe20f57410b16f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/12/history",
+            "status": 200,
+            "durationMs": 141.46
+          },
+          {
+            "traceId": "994b322f94f641bea0025080f1730233",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/10/history",
+            "status": 200,
+            "durationMs": 169.9
+          },
+          {
+            "traceId": "c85942a9ad0e4cf9a034c424394027d8",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 148.05
+          },
+          {
+            "traceId": "9f03f90a33614ecc8b3b2632767fac74",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 142.92
+          },
+          {
+            "traceId": "b42d521a51734a0c8e0697a8d83d9eeb",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 137.65
+          },
+          {
+            "traceId": "171a0116f6e6446187abb572ba848996",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/17/history",
+            "status": 200,
+            "durationMs": 143.7
+          },
+          {
+            "traceId": "4bc94787b9b84fbdaa20c924363def2d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/15/history",
+            "status": 200,
+            "durationMs": 138.88
+          },
+          {
+            "traceId": "79b2a4b718204abe89f87235d86be729",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 107.71
+          },
+          {
+            "traceId": "a2e9d7bc827948448814fb282d37d704",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/9/history",
+            "status": 200,
+            "durationMs": 119.82
+          },
+          {
+            "traceId": "1747c9c08080420d9d88f57483819f4b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/14/history",
+            "status": 200,
+            "durationMs": 140.72
+          },
+          {
+            "traceId": "bf75a194a99742d2a36ced0cc29a1829",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/20/history",
+            "status": 200,
+            "durationMs": 108.22
+          },
+          {
+            "traceId": "90fc63c5848c46b7b8bc53750116e59c",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/11/history",
+            "status": 200,
+            "durationMs": 152.08
+          },
+          {
+            "traceId": "fa1d2f0f8d074128a20618da173e46d0",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 148.06
+          },
+          {
+            "traceId": "8beb4741113743cd844a1d6b0c362f3d",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 194.35
+          },
+          {
+            "traceId": "d2b70787ec174cfda08d27b7ae84109a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/19/history",
+            "status": 200,
+            "durationMs": 160.6
+          },
+          {
+            "traceId": "b9af5ccedb454cf7abf76b027686dce6",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/13/history",
+            "status": 200,
+            "durationMs": 124.8
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-11T08:13:45.6744872Z",
+            "name": "Actual Feign resource response matches numeric identifier",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:46.2097759Z",
+            "name": "Existing Event 16 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:46.7118090Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:46.9321867Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:47.2463088Z",
+            "name": "Existing Event 21 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:47.5567689Z",
+            "name": "Existing Event 18 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:47.9663658Z",
+            "name": "Existing Event 12 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:48.2857672Z",
+            "name": "Existing Event 10 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:48.6982184Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:49.0251509Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:49.3376190Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:49.8515461Z",
+            "name": "Existing Event 17 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:50.2457818Z",
+            "name": "Existing Event 15 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:50.6150604Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:50.8618786Z",
+            "name": "Existing Event 9 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:51.1252807Z",
+            "name": "Existing Event 14 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:51.3539435Z",
+            "name": "Existing Event 20 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:52.0136884Z",
+            "name": "Existing Event 11 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:52.3208402Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:52.6641457Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:52.9583525Z",
+            "name": "Existing Event 19 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:13:53.1711074Z",
+            "name": "Existing Event 13 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED"
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          },
+          {
+            "restored": true,
+            "name": "Actual Axon, Grafana and Zipkin health"
+          }
+        ],
+        "traces": []
+      },
+      {
+        "id": "0d03c185-089f-456c-8dd0-d00f310c9f67",
+        "scenario": "balance",
+        "status": "PASSED",
+        "source": "FRESH_LIVE",
+        "sourceRevision": {
+          "runtimeArtifacts": {
+            "api-gateway": "1A82382B39A232855F4800D0FDB8D29A3FA0C1210284837D6FFD8A5532C9BF27",
+            "logistics-client": "D775CEAA24ACD8D1D7FBF298A95A612BEB9E451E5D7AEB68AE13F587BD82A898",
+            "logistics-service": "5A84708B1528EFC072BA9BA414C4FE9343C2E0B8D666F78F6BA0F8BA1285ECBA",
+            "events-service": "A0C8415F9B2E285F248086D380B60993AACA8B2490B31F5BBA0795CC88A10BF4"
+          },
+          "scenarioScriptSha256": "11A64476304B96546C194EAA6BAA6A8367218B72796E83F4571D346D0CA83688",
+          "commit": "b817c6abd318f586ef1ee64b0d06e4544fe619f9",
+          "workingTreeDirty": false
+        },
+        "started": "2026-12-11T08:13:56.7441962Z",
+        "finished": "2026-12-11T08:14:15.5763807Z",
+        "durationMs": 18827,
+        "requests": [
+          {
+            "traceId": "772db56a168f4bcf8395419f94e61570",
+            "method": "GET",
+            "path": "/logistics",
+            "status": 200,
+            "durationMs": 156.95
+          },
+          {
+            "traceId": "86f751324eea42c4b6ad2e153297363e",
+            "method": "GET",
+            "path": "/api/v1/events",
+            "status": 200,
+            "durationMs": 130.67
+          },
+          {
+            "traceId": "b9ca837f1f464b1181f4a1ab341b154a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 126.4
+          },
+          {
+            "traceId": "c1ad4b454f4e4d088b6475f00c67c31a",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/9/history",
+            "status": 200,
+            "durationMs": 157.32
+          },
+          {
+            "traceId": "9a9a33bd0278404fbce602864325e925",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 128.32
+          },
+          {
+            "traceId": "0e37d80920644cd4b61fff27043de7a3",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 131.33
+          },
+          {
+            "traceId": "67ee120cc891403a9bf8ce87fe4bfb32",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 128.13
+          },
+          {
+            "traceId": "187b3b7e977f42878a4b2c00647a7fd3",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 151.06
+          },
+          {
+            "traceId": "cd2595e84c04445db5fd801a8896c664",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/10/history",
+            "status": 200,
+            "durationMs": 338.66
+          },
+          {
+            "traceId": "dfba864b6fd94eec87844107428b63e4",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/11/history",
+            "status": 200,
+            "durationMs": 114.66
+          },
+          {
+            "traceId": "5456167cef7340bc8b4b78133b758117",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/12/history",
+            "status": 200,
+            "durationMs": 127.8
+          },
+          {
+            "traceId": "4ad87e2e07504f66b5113aa4051a1f57",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/13/history",
+            "status": 200,
+            "durationMs": 122.25
+          },
+          {
+            "traceId": "fe8349c9ffdb442eb267141dbde512ca",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/14/history",
+            "status": 200,
+            "durationMs": 150.94
+          },
+          {
+            "traceId": "b0af42ce93494d2283c43e93878e4654",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/15/history",
+            "status": 200,
+            "durationMs": 122.33
+          },
+          {
+            "traceId": "9577093794ae40ad80ccacd26c0b7964",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/16/history",
+            "status": 200,
+            "durationMs": 121.49
+          },
+          {
+            "traceId": "34139f574f7543868b4980fa39a5f138",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/17/history",
+            "status": 200,
+            "durationMs": 103.97
+          },
+          {
+            "traceId": "ccac48f23690493f9eb6df3e42d889c4",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/18/history",
+            "status": 200,
+            "durationMs": 110.37
+          },
+          {
+            "traceId": "c47ef09302d44367aa5be66ba662759f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/19/history",
+            "status": 200,
+            "durationMs": 100.65
+          },
+          {
+            "traceId": "2d95482cbea84958a830b2bc4e0994a5",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/20/history",
+            "status": 200,
+            "durationMs": 120.92
+          },
+          {
+            "traceId": "a31c11e344254f72b1e07b9891739075",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/21/history",
+            "status": 200,
+            "durationMs": 153.86
+          },
+          {
+            "traceId": "2456c831131a43edb1609322bb1220a4",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 127.95
+          },
+          {
+            "traceId": "267b8b48a9024a219ca8df7b4799416f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 189.26
+          },
+          {
+            "traceId": "b4fb852897a946b0ac3f3585188453e9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 233.85
+          },
+          {
+            "traceId": "4147e3b94866424cbafe3f5fcc24e031",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 115.38
+          },
+          {
+            "traceId": "5a5e962736cc462e84fbc1e0f555ad25",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 248.03
+          },
+          {
+            "traceId": "1e12824814db470b8859c715096edf4c",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 113.86
+          },
+          {
+            "traceId": "3440e8371f9a41ae8670caaf7fe1b28d",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 132.82
+          },
+          {
+            "traceId": "5227554f6e0341af95c8cb4003626d96",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 110.63
+          },
+          {
+            "traceId": "cdc71dfecab14a428eaaf7451c6a11dc",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 112.08
+          },
+          {
+            "traceId": "c0c4789b754e4cf88f712ca7986a178b",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 112.29
+          },
+          {
+            "traceId": "065c10a9c7d04e12a1399272422d9242",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 117.5
+          },
+          {
+            "traceId": "e3036bf5ff20490eaa4d60ff4b8aab34",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 120.4
+          },
+          {
+            "traceId": "1f72cf864cf842b1a013b7ce1ee4c368",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 145.81
+          },
+          {
+            "traceId": "eaae43a3159d45d7bdb1db0f223d1517",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 145.47
+          },
+          {
+            "traceId": "eb27d04d072b42a79f11aef78eed69e6",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 120.82
+          },
+          {
+            "traceId": "ef8fe3e109a049e8b3ed86fed8dc81b7",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 122.72
+          },
+          {
+            "traceId": "b670d619871d491bb703de4cfb2c6993",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 113.01
+          },
+          {
+            "traceId": "b8b66050f0294e9eb3f4fcfb50f4a834",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 115.01
+          },
+          {
+            "traceId": "1e5c13f11eb340158c63d201e3365e6a",
+            "method": "GET",
+            "path": "/instance",
+            "status": 200,
+            "durationMs": 117.7
+          },
+          {
+            "traceId": "5a505977e7c149bebe4b085fbeb33d1f",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/16/history",
+            "status": 200,
+            "durationMs": 114.21
+          },
+          {
+            "traceId": "c480369f49d94126851f37252f9b4253",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/7/history",
+            "status": 200,
+            "durationMs": 125.38
+          },
+          {
+            "traceId": "d093802338b14d0aa165b4ac190be1f9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/5/history",
+            "status": 200,
+            "durationMs": 132.94
+          },
+          {
+            "traceId": "dc3f185ca6ff464587c4679d85ab3cd5",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/21/history",
+            "status": 200,
+            "durationMs": 109.95
+          },
+          {
+            "traceId": "51c5a0f904564a3b81b145c24ee1a248",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/18/history",
+            "status": 200,
+            "durationMs": 127.17
+          },
+          {
+            "traceId": "ef4ddd77871e4c1884bf42cfa2408be6",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/12/history",
+            "status": 200,
+            "durationMs": 125.04
+          },
+          {
+            "traceId": "b18b9a6a9f4b4eb9928e6f9eaae38551",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/10/history",
+            "status": 200,
+            "durationMs": 120.97
+          },
+          {
+            "traceId": "58ecb6f36851405ca9749f304d7daed9",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/2/history",
+            "status": 200,
+            "durationMs": 124.26
+          },
+          {
+            "traceId": "9ac11f6e01124a269ef0e1ce62dbb3e8",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/3/history",
+            "status": 200,
+            "durationMs": 119.38
+          },
+          {
+            "traceId": "f4df692527f84997865f0ada0c1c2c89",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/8/history",
+            "status": 200,
+            "durationMs": 124.92
+          },
+          {
+            "traceId": "3156e417daa2423d9d79b38ffb1afb51",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/17/history",
+            "status": 200,
+            "durationMs": 127.51
+          },
+          {
+            "traceId": "e7da8bf245484c11adfb93df2f24c33e",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/15/history",
+            "status": 200,
+            "durationMs": 143.89
+          },
+          {
+            "traceId": "5f1ceeb21c8e42f8af57d5a8b678ad44",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/1/history",
+            "status": 200,
+            "durationMs": 117.94
+          },
+          {
+            "traceId": "a9d0f5a9fef84f18ade4c8daae556317",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/9/history",
+            "status": 200,
+            "durationMs": 123.1
+          },
+          {
+            "traceId": "353b0de397014f5ea8abfa7dbd5c90ec",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/14/history",
+            "status": 200,
+            "durationMs": 119.17
+          },
+          {
+            "traceId": "a041b8a244ba46c3854ef9ae59bd5868",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/20/history",
+            "status": 200,
+            "durationMs": 130.76
+          },
+          {
+            "traceId": "99ac2358a9e9444299e2bb3d5289d33b",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/11/history",
+            "status": 200,
+            "durationMs": 129.56
+          },
+          {
+            "traceId": "11648a12c27f49cca9ddb08dfdaeb2f1",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/6/history",
+            "status": 200,
+            "durationMs": 120.28
+          },
+          {
+            "traceId": "ab4b326b15ff43d5a120ea7fd9e3af34",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/4/history",
+            "status": 200,
+            "durationMs": 122
+          },
+          {
+            "traceId": "66f1166a75564f0485b4c8c30d262033",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/19/history",
+            "status": 200,
+            "durationMs": 142.61
+          },
+          {
+            "traceId": "ca200c28f79949f78e078ba9d3789117",
+            "method": "GET",
+            "path": "/api/v1/events/cqrs/queries/13/history",
+            "status": 200,
+            "durationMs": 137.57
+          }
+        ],
+        "assertions": [
+          {
+            "at": "2026-12-11T08:14:03.0187174Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:03.7828237Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:04.3636662Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:04.8684503Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:05.3700534Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:05.8398107Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:06.3470660Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:06.8979666Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:07.3993018Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:07.9604917Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:08.5015157Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:09.1759721Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:09.6679458Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:10.2236809Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:10.7887817Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:11.3790505Z",
+            "name": "Gateway instance response succeeds",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:11.4037614Z",
+            "name": "Both real Logistics instances serve requests",
+            "details": {
+              "18081": 8,
+              "18082": 8
+            },
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:11.6213274Z",
+            "name": "Existing Event 16 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:11.8070347Z",
+            "name": "Existing Event 7 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:12.0869881Z",
+            "name": "Existing Event 5 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:12.2610646Z",
+            "name": "Existing Event 21 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:12.4296008Z",
+            "name": "Existing Event 18 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:12.7435611Z",
+            "name": "Existing Event 12 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:12.9126933Z",
+            "name": "Existing Event 10 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:13.0784715Z",
+            "name": "Existing Event 2 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:13.2336120Z",
+            "name": "Existing Event 3 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:13.4628295Z",
+            "name": "Existing Event 8 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:13.6458135Z",
+            "name": "Existing Event 17 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:13.8377472Z",
+            "name": "Existing Event 15 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:13.9942894Z",
+            "name": "Existing Event 1 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:14.1558654Z",
+            "name": "Existing Event 9 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:14.3149089Z",
+            "name": "Existing Event 14 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:14.4808638Z",
+            "name": "Existing Event 20 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:14.6482487Z",
+            "name": "Existing Event 11 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:14.8082968Z",
+            "name": "Existing Event 6 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:14.9624959Z",
+            "name": "Existing Event 4 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:15.2176638Z",
+            "name": "Existing Event 19 history preserved",
+            "details": null,
+            "passed": true
+          },
+          {
+            "at": "2026-12-11T08:14:15.4101040Z",
+            "name": "Existing Event 13 history preserved",
+            "details": null,
+            "passed": true
+          }
+        ],
+        "details": {
+          "phase": "RESTORED",
+          "distribution": {
+            "18081": 8,
+            "18082": 8
+          }
+        },
+        "createdEventIds": [],
+        "error": null,
+        "cleanup": [
+          {
+            "restored": true,
+            "name": "Business service health"
+          },
+          {
+            "restored": true,
+            "name": "Ten actual Prometheus scrape targets"
+          },
+          {
+            "restored": true,
+            "name": "Actual Axon, Grafana and Zipkin health"
+          }
+        ],
+        "traces": []
+      }
+    ],
+    "success": true,
+    "finished": "2026-12-11T08:14:18.688Z"
+  },
+  "health": {
+    "prometheusTargetsUp": 10,
+    "healthyNodes": 20,
+    "recoveryEnabled": true,
+    "observedUtc": "2026-12-11T08:16:24.0914282Z"
+  },
+  "repeatProof": {
+    "fullSeederExecutedTwice": true,
+    "businessWritesOnRepeat": 0,
+    "signatureUnchanged": true,
+    "before": "1bdac67c059d83ae154d2e5fca2a33afb8f27af5bdf1e9504844cb7346a4c5b4",
+    "after": "1bdac67c059d83ae154d2e5fca2a33afb8f27af5bdf1e9504844cb7346a4c5b4"
+  },
+  "isolatedSafetyTests": 9,
+  "earlierVerificationFailures": [
+    "Initial verifier incorrectly counted inactive Participants using Logistics archived semantics; corrected to actual Participant active contract; no data repair or duplicate seeding occurred.",
+    "Initial browser feedback locator matched registration/resource badges as well as review count; narrowed locator; no application change."
+  ],
+  "scope": [
+    "All business writes through authenticated Gateway APIs; twelve Axon creates and six updates, no legacy CRUD bypass.",
+    "Nine pre-existing Events, their histories and associations, Feedback and eleven inactive Participants retained and API-hash checked.",
+    "No database SQL, schema reset, volume deletion, service restart, destructive Lab scenario or frontend redesign.",
+    "Angular/Maven regressions were not rerun for these seeding-only changes; nine isolated seeder tests plus actual API and browser assertions were executed.",
+    "Private manifest/baseline and local credential bundles are excluded from Git."
+  ]
+}

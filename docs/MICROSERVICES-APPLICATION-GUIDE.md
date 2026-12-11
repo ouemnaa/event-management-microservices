@@ -195,3 +195,8 @@ Final verification totals for this milestone: **25 Angular tests + 31 Events/CQR
 ## Interactive Architecture Lab
 
 The opt-in local demonstration workspace is at `/architecture-lab`. See [MICROSERVICES-ARCHITECTURE-LAB.md](MICROSERVICES-ARCHITECTURE-LAB.md) for the allowlisted scenario catalog, actual acceptance evidence, safety boundary and approved activation commands. Normal startup keeps privileged execution disabled. Never run disruptive experiments during unrelated application use.
+
+
+## University soutenance data
+
+Use `Initialize-DemoData.ps1 -Dataset University` for the tracked realistic portfolio, and `-VerifyOnly -Browser` for actual API/UI reconciliation. See [MICROSERVICES-UNIVERSITY-DEMO.md](MICROSERVICES-UNIVERSITY-DEMO.md) for commands, frozen dates, current IDs/statistics and verified rerun evidence. The original minimal mode remains available.

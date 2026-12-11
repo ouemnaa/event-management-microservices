@@ -1,5 +1,11 @@
-param([string]$GatewayUrl='http://127.0.0.1:18080',[string]$Manifest=(Join-Path $PSScriptRoot '../../target/application-demo-records.json'),[switch]$PlanOnly)
+﻿param([string]$GatewayUrl='http://127.0.0.1:18080',[string]$Manifest=(Join-Path $PSScriptRoot '../../target/application-demo-records.json'),[switch]$PlanOnly,[ValidateSet('Minimal','University')][string]$Dataset='Minimal',[string]$AnchorDate,[switch]$VerifyOnly,[switch]$Browser)
 $ErrorActionPreference='Stop'
+if($Dataset -eq 'University'){
+ $universityManifest=if($PSBoundParameters.ContainsKey('Manifest')){$Manifest}else{Join-Path $PSScriptRoot '../../.application/university-demo/manifest.json'}
+ & (Join-Path $PSScriptRoot 'Initialize-UniversityDemo.ps1') -GatewayUrl $GatewayUrl -Manifest $universityManifest -AnchorDate $AnchorDate -PlanOnly:$PlanOnly -VerifyOnly:$VerifyOnly -Browser:$Browser
+ return
+}
+if($VerifyOnly -or $Browser -or $AnchorDate){throw 'Verification, browser and anchor options require -Dataset University'}
 $GatewayUrl=$GatewayUrl.TrimEnd('/')
 . (Join-Path $PSScriptRoot 'GatewayAuthentication.ps1')
 $gatewaySession=New-Object Microsoft.PowerShell.Commands.WebRequestSession
